@@ -6,7 +6,7 @@
 import { mask } from './mask.js';
 import { parseThread, clientRanges, inRanges, guessMine } from './thread.js';
 import { findQuote } from './quotes.js';
-import { findFloor, WHY, isBidder, keywordType, looksLikeProject, slotFromContext, INJECTION, WEAK_TIME, DEADLINE_CUE } from './lexicon.js';
+import { findFloor, WHY, isBidder, keywordType, looksLikeProject, slotFromContext, INJECTION, WEAK_TIME, DEADLINE_CUE, BIDDER_HEADING } from './lexicon.js';
 import { agree, singleValueKey, parseTime } from './canon.js';
 import { PACKS, TYPE_LABEL, SLOT_LABEL } from './packs.js';
 import { sanitizeReading } from './contract.js';
@@ -20,7 +20,7 @@ const SINGLE_VALUED = ['budget', 'deadline', 'pages', 'revisions'];
 const NOT_SCOPE = new Set(['bidder']);
 const LIST_SLOTS = new Set(['pages', 'features', 'deliverables']);
 // words that carry no requirement once a vague word is removed ("modern sa design" -> "sa design")
-const GENERIC = new Set(['design', 'look', 'feel', 'style', 'sa', 'si', 'se', 'type', 'wala', 'wali', 'ui', 'theme', 'layout', 'vibe', 'kind', 'chahiy', 'chahiye', 'hona', 'hai']);
+const GENERIC = new Set(['design', 'look', 'feel', 'style', 'sa', 'si', 'se', 'type', 'wala', 'wali', 'ui', 'theme', 'layout', 'vibe', 'kind', 'chahiy', 'chahiye', 'hona', 'hai', 'appearance', 'appear', 'quality', 'overall', 'experience', 'website', 'site', 'app']);
 const LIST_GENERIC = new Set(['page', 'pag', 'screen', 'section', 'aur', 'and', 'us']);
 const APP_WORD = /\bapps?\b|\bapplication\b/i;
 const PLATFORM_WORDS = /\b(android|ios|iphone|ipad|play ?store|app ?store|mobile|phone|smartphones?|web ?apps?|webapp|web application|website|web ?site|browser|pwa|flutter|react native|kotlin|swift|desktop|windows|macos)\b/i;
@@ -69,6 +69,10 @@ function contextQuote(t, s, e, n = 3, accept = () => true) {
   return [a, b];
 }
 
+function sentStartOf(t, s) {
+  return Math.max(t.lastIndexOf('.', s - 1), t.lastIndexOf('\n', s - 1)) + 1;
+}
+
 function sentenceAround(t, s, e) {
   const a = Math.max(t.lastIndexOf('.', s - 1), t.lastIndexOf('\n', s - 1)) + 1;
   const nx = t.slice(e).search(/[.\n]/);
@@ -90,7 +94,12 @@ function verify(reading, reader, prep, stats) {
     if (slot !== 'project' && slot !== 'budget' && slot !== 'bidder') {
       const sentStart = Math.max(t.lastIndexOf('\n', loc.start - 1), t.lastIndexOf('.', loc.start - 1), t.lastIndexOf('!', loc.start - 1), t.lastIndexOf('?', loc.start - 1)) + 1;
       const ctx = t.slice(Math.max(sentStart, loc.start - 40), loc.end);
-      if (isBidder(ctx)) slot = 'bidder';
+      const paraStart = Math.max(t.lastIndexOf('\n\n', loc.start), 0);
+      const before = t.slice(paraStart, loc.start);
+      const heading = before.match(new RegExp(BIDDER_HEADING.source, 'gi'));
+      // a bidder heading counts until the next sentence that is about the project again
+      const headingOpen = heading && !/[.!?]\s+(?:the|our|we|i|it|this|you will|must build|need)\b[^.]*$/i.test(before.slice(before.toLowerCase().lastIndexOf(heading[heading.length - 1].toLowerCase())));
+      if (isBidder(ctx) || headingOpen) slot = 'bidder';
     }
     out.push({ reader, slot, value: p.value, quote: t.slice(loc.start, loc.end), ms: [loc.start, loc.end], how: loc.how });
   }
@@ -118,6 +127,16 @@ function pairUp(X, Y) {
 }
 
 const READER_NAME = { A: 'Reader A', B: 'Reader B', R: 'the rule reader' };
+
+/** Clean a value after a vague word is cut out: no ", ,", no dangling "and" or punctuation. */
+function tidy(v) {
+  let s = v.replace(/\s*,\s*(?:,\s*)+/g, ', ').replace(/\s{2,}/g, ' ').trim();
+  for (let k = 0; k < 3; k++) {
+    s = s.replace(/^(?:and|or|aur|ya|with|sa|si|in|of)\b\s*/i, '').replace(/\s*\b(?:and|or|aur|ya|with|sa|si|in|of)$/i, '')
+      .replace(/^[\s,;:/&.\-]+|[\s,;:/&\-]+$/g, '').replace(/\s+,/g, ',').trim();
+  }
+  return s;
+}
 
 /** Which of two agreeing values to show: never an empty one; the more specific one for the project;
  *  otherwise the shorter one; an AI reader's wording over the rule reader's. */
@@ -272,6 +291,16 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
       (norm(it.value).includes(phraseN) && h.end >= it.ms[0] - 30 && h.start <= it.ms[1] + 30)));
     if (items.some((it) => it.label === 'bidder' && it.ms && it.ms[0] <= h.start && it.ms[1] >= h.end)) continue;
     let used = false;
+    if (h.sentence) {
+      // governs everything after it in the same sentence
+      const sentEnd = (() => { const k = t.slice(h.end).search(/[.!?\n]/); return k === -1 ? t.length : h.end + k; })();
+      for (const it of items) {
+        if (it.label !== 'confirmed' || !it.ms || it.ms[0] < h.start || it.ms[0] > sentEnd) continue;
+        if (h.onlySlots && !h.onlySlots.includes(it.slot)) continue;
+        it.value = it.value0; it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind;
+      }
+      continue;
+    }
     for (const it of covering) {
       const valueHas = norm(it.value).includes(phraseN);
       if (it.label === 'check') {
@@ -289,8 +318,9 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
         it.value = it.value0; it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true;
       } else if (valueHas) {
         // phrase-level split: "modern website" -> "website" stays, "modern" becomes its own Unclear item
-        const rest = it.value.replace(new RegExp(h.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), ' ')
-          .replace(/\s{2,}/g, ' ').trim().replace(/^(?:and|or|aur|ya|&|,|with|sa|si)\b\s*|\s*\b(?:and|or|aur|ya|&|,|with|sa|si)$/gi, '').trim();
+        // take the list separator with the word: "new, modern, bold look" -> "new, bold look" -> "new look"
+        const esc = h.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const rest = tidy(it.value.replace(new RegExp(`(\\s*,\\s*)?${esc}(\\s*,)?`, 'i'), (m, pre, post) => (pre && post ? ', ' : ' ')));
         const meaningful = contentTokens(rest).filter((w) => it.slot === 'project' || !GENERIC.has(w));
         if (meaningful.length) it.value = rest;
         else { it.value = it.value0; it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true; }
@@ -362,6 +392,8 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
       it.label = 'unclear'; it.kind = 'alternative'; it.phrase = it.value; it.why = WHY.alternative(it.value);
     } else if (it.slot === 'platform' && /\b(current|existing|old|previous|present)\b/i.test(`${it.value} ${it.quote}`)) {
       it.label = 'check'; it.tag = undefined; it.why = 'This names the platform they have now, which may not be the one to build on.';
+    } else if (it.slot === 'platform' && /\b(developer|designer|expert|specialist|engineer|programmer|freelancer)s?\b/i.test(sentenceAround(t, it.ms[0], it.ms[1]).slice(Math.max(0, it.ms[0] - sentStartOf(t, it.ms[0])), it.ms[1] - sentStartOf(t, it.ms[0]) + 25))) {
+      it.label = 'check'; it.tag = undefined; it.why = 'This names the kind of developer wanted, not necessarily what the project must be built with.';
     }
   }
 

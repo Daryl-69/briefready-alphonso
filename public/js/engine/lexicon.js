@@ -15,6 +15,10 @@ export const FLOOR = [
   { kind: 'relative_time', slot: 'deadline', phrases: W('asap|a.s.a.p|as soon as possible|urgent|urgently|immediately|immediate|right away|at the earliest|fast delivery|quick delivery|quick turnaround|fast turnaround|soon|very soon|today|tonight|tomorrow|this week|next week|this month|next month|end of the month|end of month|month end|within a few days|in a few days|few days|couple of days|coming days|by monday|by tuesday|by wednesday|by thursday|by friday|by saturday|by sunday|by weekend|this weekend|jaldi|jaldi se|jitna jaldi|jitna jaldi ho sake|turant|kal tak|aaj hi|agle hafte|is hafte|is mahine'),
     extra: [/\bquick(?:ly)?\b(?!\s*(?:load|loading|response|access|reply|replies|question|call|chat|look|note|update|message|chat|start))/i, /\bfast\b(?!\s*(?:load|loading|website|site|app|performance|speed|reply|response))/i] },
   { kind: 'hedge', slot: null, phrases: W('maybe|might|perhaps|possibly|probably|if possible|if you can|would be nice|nice to have|nice-to-have|optional|optionally|ideally|preferably|i think|i guess|not sure|not decided|undecided|kind of|sort of|something like|some sort of|or something|shayad|dekhte hain|ho sake to|ho sake toh|zaroorat ho to') },
+  // a hedge that governs the whole list after it: "work may include A, B and C"
+  { kind: 'hedge', slot: null, sentence: true, phrases: W('may include|might include|could include|can include|may involve|might involve|may also|might also|may need|might need|potentially|if needed|if required|as needed|depending on|things like|stuff like') },
+  // examples are not choices: "a CMS such as WordPress"
+  { kind: 'alternative', slot: null, sentence: true, onlySlots: ['platform', 'design', 'deadline', 'budget', 'project'], phrases: W('such as|for example|for instance|e.g.|e.g|eg.|similar to|something similar') },
   { kind: 'approx', slot: null, phrases: W('around|approx|approx.|approximately|roughly|lagbhag|upto|up to|or so|give or take'),
     extra: [/(?:~|≈)\s?\d/, /\b\d+\s?(?:-|to)\s?\d+\s?(?:pages?|screens?|sections?|days?|weeks?|months?|products?|designs?|concepts?|revisions?|logos?)\b/i,
       /\b(?:a few|few|several|some|multiple|many|various|couple of|a couple of|kuch|thode)\s+(?:\w+\s)?(?:pages?|screens?|features?|sections?|products?|items?|changes?|revisions?|days?|weeks?|designs?|options?|concepts?|languages?)\b/i] },
@@ -23,7 +27,8 @@ export const FLOOR = [
   },
 ];
 
-const compile = (p) => new RegExp(`(?<![\\p{L}\\p{N}])${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')}(?![\\p{L}\\p{N}])`, 'giu');
+// whole words only, and not part of a hyphenated word ("clean-up", "pop-up")
+const compile = (p) => new RegExp(`(?<![\\p{L}\\p{N}]|[\\p{L}]-)${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')}(?![\\p{L}\\p{N}]|-[\\p{L}])`, 'giu');
 for (const f of FLOOR) f.res = [...f.phrases.map(compile), ...(f.extra || []).map((r) => new RegExp(r.source, 'giu'))];
 
 export const WHY = {
@@ -49,7 +54,7 @@ export function findFloor(text) {
       let m;
       while ((m = re.exec(text))) {
         if (!m[0].trim()) { re.lastIndex++; continue; }
-        hits.push({ start: m.index, end: m.index + m[0].length, phrase: m[0], kind: f.kind, slot: f.slot });
+        hits.push({ start: m.index, end: m.index + m[0].length, phrase: m[0], kind: f.kind, slot: f.slot, sentence: !!f.sentence, onlySlots: f.onlySlots || null });
       }
     }
   }
@@ -73,7 +78,14 @@ export const BIDDER = [
   /\bsamples? of (?:your )?(?:previous |past )?work\b/i, /\bshare your (?:response|approach|quote|portfolio|work|cv|resume)\b/i,
   /\b(?:must|should) (?:be|have)(?: an?)? (?:expert|experienced|skilled|proficient|strong knowledge)\b/i,
   /\bfreelancers? (?:only|from)\b/i, /\bno agencies\b/i, /\bnative (?:english )?speaker\b/i,
+  /\b(?:extensive|proven|strong|solid|relevant|prior|hands-on)\s+(?:experience|knowledge|expertise)\b/i,
+  /\b(?:must|should) be able to (?:show|demonstrate|prove)\b/i, /\bable to show\b.*\bexperience\b/i,
+  /\b(?:required|desired|preferred|must[- ]have)\s+(?:expertise|skills|experience|qualifications)\b/i,
+  /\b(?:expertise|skills|experience|qualifications)\s+(?:required|needed|preferred)\b/i,
+  /\botherwise (?:your|the) bid\b/i, /\bbid will be rejected\b/i,
 ];
+/** Headings that start a list of requirements on the freelancer ("Required expertise:"). */
+export const BIDDER_HEADING = /\b(?:(?:required|desired|preferred|must[- ]have|key)\s+(?:expertise|skills|experience|qualifications)|(?:expertise|skills|experience|qualifications)\s+(?:required|needed|preferred)|about you|who we(?:'re| are) looking for|ideal candidate)\s*:/i;
 export const isBidder = (s) => BIDDER.some((re) => re.test(s));
 
 export const PROJECT_TYPES = [

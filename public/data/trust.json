@@ -1,0 +1,187 @@
+{
+  "updated": "2026-12-20",
+  "engine": "2.0.0",
+  "pilot": {
+    "date": "2026-12-20",
+    "requests": 60,
+    "labels": {
+      "confirmed": 152,
+      "unclear": 73,
+      "check": 141,
+      "bidder": 11
+    },
+    "overReads": {
+      "total": 8,
+      "passQuoteExists": 8,
+      "reachConfirmed": 0
+    },
+    "agreedValues": {
+      "supported": {
+        "total": 78,
+        "confirmed": 63
+      },
+      "partly": {
+        "total": 4,
+        "confirmed": 2
+      },
+      "not_supported": {
+        "total": 1,
+        "confirmed": 0
+      }
+    }
+  },
+  "live": {
+    "date": "2026-12-20",
+    "engine": "2.0.0",
+    "requests": 60,
+    "runs": 2,
+    "models": {
+      "A": [
+        "gemini-3.5-flash-lite"
+      ],
+      "B": [
+        "gemini-3.1-flash-lite"
+      ]
+    },
+    "reliability": {
+      "bothReaders": 119,
+      "reads": 120,
+      "pct": 99.2
+    },
+    "latencyMs": {
+      "p50": 1203,
+      "p90": 1797,
+      "max": 2446
+    },
+    "labels": {
+      "confirmed": 173,
+      "unclear": 92,
+      "check": 81,
+      "bidder": 34,
+      "missing": 552
+    },
+    "perRequest": {
+      "confirmed": 2.9,
+      "unclear": 1.5,
+      "check": 1.4,
+      "missing": 9.2
+    },
+    "agreement": {
+      "agreed": 211,
+      "differ": 9,
+      "single": 74,
+      "agreedPct": 71.8
+    },
+    "quotes": {
+      "verified": 554,
+      "unverified": 1,
+      "notClientLine": 0,
+      "unverifiedPct": 0.2
+    },
+    "singleReadingLines": 70,
+    "rerun": {
+      "slotsCompared": 667,
+      "slotFlips": 26,
+      "slotFlipPct": 3.9,
+      "confirmedCompared": 76,
+      "confirmedFlips": 16,
+      "confirmedFlipPct": 21.1
+    },
+    "vsAudit": {
+      "deadline_concrete": {
+        "slot": "deadline",
+        "n": 60,
+        "agreement": 93.3,
+        "auditNotStated": 56,
+        "confirmedAnyway": 0,
+        "auditStated": 4,
+        "foundByBriefReady": 0
+      },
+      "content_owner_stated": {
+        "slot": "content",
+        "n": 60,
+        "agreement": 76.7,
+        "auditNotStated": 43,
+        "confirmedAnyway": 0,
+        "auditStated": 17,
+        "foundByBriefReady": 4
+      },
+      "done_criteria_stated": {
+        "slot": "done",
+        "n": 60,
+        "agreement": 76.7,
+        "auditNotStated": 51,
+        "confirmedAnyway": 0,
+        "auditStated": 9,
+        "foundByBriefReady": 3
+      },
+      "platform_tech_stated": {
+        "slot": "platform",
+        "n": 52,
+        "agreement": 63.5,
+        "auditNotStated": 23,
+        "confirmedAnyway": 1,
+        "auditStated": 29,
+        "foundByBriefReady": 13
+      },
+      "features_stated": {
+        "slot": "features",
+        "n": 52,
+        "agreement": 73.1,
+        "auditNotStated": 19,
+        "confirmedAnyway": 7,
+        "auditStated": 33,
+        "foundByBriefReady": 29
+      }
+    }
+  },
+  "adjudication": {
+    "judged": 498,
+    "claims": 498,
+    "sources": {
+      "briefready_confirmed": {
+        "total": 183,
+        "supported": 162,
+        "partly": 19,
+        "not_supported": 2
+      },
+      "baseline_confirmed": {
+        "total": 241,
+        "supported": 217,
+        "partly": 17,
+        "not_supported": 7
+      },
+      "single_reader": {
+        "total": 74,
+        "supported": 64,
+        "partly": 5,
+        "not_supported": 5
+      }
+    },
+    "notSupportedPct": {
+      "briefready_confirmed": 1.1,
+      "baseline_confirmed": 2.9,
+      "single_reader": 6.8
+    },
+    "partlyPct": {
+      "briefready_confirmed": 10.4,
+      "baseline_confirmed": 7.1,
+      "single_reader": 6.8
+    }
+  },
+  "afterFix": {
+    "confirmed": 173,
+    "judged": 173,
+    "supported": 165,
+    "partly": 7,
+    "not_supported": 1,
+    "notSupportedPct": 0.6,
+    "partlyPct": 4
+  },
+  "notes": {
+    "data": "60 real public client requests from Freelancer.com, PeoplePerHour, Guru and Truelancer (collected 17-18 Dec 2026), first ~300 characters of each, names redacted.",
+    "readers": "Reader A: Gemini 3.5 Flash-Lite. Reader B: Gemini 3.1 Flash-Lite. Both on Google's free tier, temperature 0.",
+    "adjudicator": "Blind adjudication by Claude (a different model family from the readers), claims shuffled with their source hidden. AI judgement, not human; human double-coding is planned for Round 3.",
+    "baseline": "One prompt to the same model as Reader A: \"turn this request into a brief with confirmed, unclear and missing lists\"."
+  }
+}

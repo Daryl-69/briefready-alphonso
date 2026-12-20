@@ -1,0 +1,8 @@
+[
+ {"n": 499, "verdict": "supported", "reason": "Text states this nearly verbatim; omitting 'modern' does not overstate."},
+ {"n": 500, "verdict": "supported", "reason": "Text says a modern, professional, fully responsive website; 'professional' is stated."},
+ {"n": 501, "verdict": "supported", "reason": "Text says the site should feel professional."},
+ {"n": 502, "verdict": "supported", "reason": "Text says the WordPress site needs a careful clean-up and improvement."},
+ {"n": 503, "verdict": "supported", "reason": "Verbatim: functionality will share some of the functions from divvydiary.com."},
+ {"n": 504, "verdict": "partly", "reason": "Garbled fragment of 'completely new, modern, eye-catching look'; adjectives dropped, stray comma."}
+]

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust report: how accurate is BriefReady?</title>
+<meta name="description" content="Measured error rates for BriefReady on 60 real client requests: what reaches Confirmed, how often readings agree, and how it compares with a one-prompt baseline.">
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/trust.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="wordmark" href="./" aria-label="BriefReady home"><span class="w-brief">Brief</span><span class="w-ready">Ready</span></a>
+  <nav aria-label="Main">
+    <a href="./" class="hide-sm">Analyze a request</a>
+    <a href="trust.html" aria-current="page">Trust report</a>
+    <a href="https://github.com/Daryl-69/briefready-alphonso" rel="noopener">Source code</a>
+  </nav>
+</header>
+<main id="main" class="trust">
+  <article class="panel trust-doc">
+    <h1>How accurate is BriefReady?</h1>
+    <p class="lede" id="lede">Measured on 60 real client requests. Every number on this page can be re-run from the repository.</p>
+    <div id="trust-body"><p class="empty">Loading the numbers...</p></div>
+  </article>
+</main>
+<footer>BriefReady by Team Alphonso. Numbers come from <code>bench/</code> in the repository; the page reads <code>data/trust.json</code>.</footer>
+</body>
+</html>

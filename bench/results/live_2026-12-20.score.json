@@ -22,23 +22,23 @@
     "max": 2446
   },
   "labels": {
-    "confirmed": 183,
-    "unclear": 87,
-    "check": 83,
-    "bidder": 31,
-    "missing": 548
+    "confirmed": 173,
+    "unclear": 92,
+    "check": 81,
+    "bidder": 34,
+    "missing": 552
   },
   "perRequest": {
-    "confirmed": 3,
-    "unclear": 1.4,
+    "confirmed": 2.9,
+    "unclear": 1.5,
     "check": 1.4,
-    "missing": 9.1
+    "missing": 9.2
   },
   "agreement": {
-    "agreed": 212,
+    "agreed": 211,
     "differ": 9,
-    "single": 78,
-    "agreedPct": 70.9
+    "single": 74,
+    "agreedPct": 71.8
   },
   "quotes": {
     "verified": 554,
@@ -46,14 +46,14 @@
     "notClientLine": 0,
     "unverifiedPct": 0.2
   },
-  "singleReadingLines": 74,
+  "singleReadingLines": 70,
   "rerun": {
     "slotsCompared": 667,
-    "slotFlips": 27,
-    "slotFlipPct": 4,
-    "confirmedCompared": 82,
-    "confirmedFlips": 17,
-    "confirmedFlipPct": 20.7
+    "slotFlips": 26,
+    "slotFlipPct": 3.9,
+    "confirmedCompared": 76,
+    "confirmedFlips": 16,
+    "confirmedFlipPct": 21.1
   },
   "vsAudit": {
     "deadline_concrete": {
@@ -86,18 +86,18 @@
     "platform_tech_stated": {
       "slot": "platform",
       "n": 52,
-      "agreement": 69.2,
+      "agreement": 63.5,
       "auditNotStated": 23,
       "confirmedAnyway": 1,
       "auditStated": 29,
-      "foundByBriefReady": 16
+      "foundByBriefReady": 13
     },
     "features_stated": {
       "slot": "features",
       "n": 52,
       "agreement": 73.1,
       "auditNotStated": 19,
-      "confirmedAnyway": 8,
+      "confirmedAnyway": 7,
       "auditStated": 33,
       "foundByBriefReady": 29
     }

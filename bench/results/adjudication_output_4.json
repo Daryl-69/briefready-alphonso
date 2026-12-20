@@ -1,0 +1,5 @@
+[
+ {"n": 4000, "verdict": "supported", "reason": "Text says professional, modern and fully responsive website; only dropped vague adjective 'modern'."},
+ {"n": 4001, "verdict": "supported", "reason": "Text says 'bold, eye-catching logo'; omitting vague 'eye-catching' is fine."},
+ {"n": 4002, "verdict": "supported", "reason": "Text asks for 'completely new, modern, eye-catching look'; subset stated verbatim."}
+]

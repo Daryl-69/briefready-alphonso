@@ -231,3 +231,22 @@ test('a Confirmed deadline must be a date; "X or Y" is not a choice; the current
   const an = analyze({ text, mode: 'ai', readings: two(R(pts), R(pts)) });
   assert.equal(an.items.filter((i) => i.label === 'confirmed').length, 0, labels(an).join(' | '));
 });
+
+test('adjudication fixes: no holes after a split, clean-up is not vague, list hedges, developer roles, bidder headings', () => {
+  const text = 'We want a completely new, modern, eye-catching look. The site needs a careful clean-up. Work may include resolving bugs and improving speed. Looking for a WordPress developer. Required expertise: Flutter, Firebase.';
+  const pts = [
+    { slot: 'design', value: 'completely new, modern, eye-catching look', quote: 'completely new, modern, eye-catching look' },
+    { slot: 'project', value: 'site clean-up', quote: 'careful clean-up' },
+    { slot: 'features', value: 'resolving bugs', quote: 'resolving bugs' },
+    { slot: 'platform', value: 'WordPress', quote: 'WordPress' },
+    { slot: 'platform', value: 'Flutter', quote: 'Flutter' },
+  ];
+  const an = analyze({ text, mode: 'ai', readings: two(R(pts), R(pts)) });
+  const v = compose(an);
+  const design = v.items.find((i) => i.slot === 'design' && i.label === 'confirmed');
+  assert.equal(design?.value, 'completely new look');
+  assert.ok(v.items.some((i) => i.slot === 'project' && i.label === 'confirmed' && /clean-up/.test(i.value)));
+  assert.ok(v.items.some((i) => i.value === 'resolving bugs' && i.label === 'unclear'));
+  assert.ok(v.items.some((i) => i.value === 'WordPress' && i.label === 'check'));
+  assert.ok(v.items.some((i) => i.value === 'Flutter' && i.label === 'bidder'));
+});
