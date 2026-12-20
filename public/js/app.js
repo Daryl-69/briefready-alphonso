@@ -291,9 +291,9 @@ function renderAll(animate) {
 
 function renderSummary() {
   const c = state.view.counts;
-  fill($('#summary'), 
-    tag('confirmed', `${c.confirmed} confirmed`), tag('unclear', `${c.unclear} unclear`),
-    tag('missing', `${c.missing} missing`), tag('check', `${c.check} to check`));
+  const pill = (kind, n, label) => { const el = tag(kind, `${n} ${label}`); if (!n) el.classList.add('zero'); return el; };
+  fill($('#summary'), pill('confirmed', c.confirmed, 'confirmed'), pill('unclear', c.unclear, 'unclear'),
+    pill('missing', c.missing, 'missing'), pill('check', c.check, 'to check'));
 }
 
 function renderReaders() {

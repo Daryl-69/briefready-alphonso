@@ -386,3 +386,5 @@ table.data td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .readers { flex-wrap: wrap; gap: 4px 12px; font-size: .82rem; }
   .readers .reader { white-space: normal; }
 }
+
+@media (max-width: 520px) { .summary .tag.zero { display: none; } }

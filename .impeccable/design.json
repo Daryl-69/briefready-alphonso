@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T09:25:23.746Z",
+  "title": "Design System: BriefReady",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Deck Navy",
+        "canonical": "#1f2a44",
+        "tonalRamp": [
+          "#090d14",
+          "#101522",
+          "#161d30",
+          "#1c263d",
+          "#4c5569",
+          "#848a98",
+          "#bcbfc7",
+          "#e9eaec"
+        ]
+      },
+      "navy-hover": {
+        "role": "primary",
+        "displayName": "Pressed Navy",
+        "canonical": "#2c3a5c",
+        "tonalRamp": [
+          "#0d111c",
+          "#161d2e",
+          "#1f2940",
+          "#283453",
+          "#56617d",
+          "#8b93a5",
+          "#c0c4ce",
+          "#eaebef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#26303f",
+        "tonalRamp": [
+          "#0b0e13",
+          "#131820",
+          "#1b222c",
+          "#222b39",
+          "#515965",
+          "#888d95",
+          "#bec1c5",
+          "#e9eaec"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#5b6475",
+        "tonalRamp": [
+          "#1b1e23",
+          "#2e323b",
+          "#404652",
+          "#525a69",
+          "#7c8391",
+          "#a5aab3",
+          "#ced1d6",
+          "#eff0f1"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#aeb9cc",
+        "tonalRamp": [
+          "#34383d",
+          "#575d66",
+          "#7a828f",
+          "#9da7b8",
+          "#bec7d6",
+          "#d2d9e3",
+          "#e7eaf0",
+          "#f7f8fa"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#d6deea",
+        "tonalRamp": [
+          "#404346",
+          "#6b6f75",
+          "#969ba4",
+          "#c1c8d3",
+          "#dee5ee",
+          "#e8edf3",
+          "#f3f5f9",
+          "#fbfcfd"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#eef3fa",
+        "tonalRamp": [
+          "#47494b",
+          "#777a7d",
+          "#a7aaaf",
+          "#d6dbe1",
+          "#f1f5fb",
+          "#f6f8fc",
+          "#fafbfe",
+          "#fdfeff"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#4d4d4d",
+          "#808080",
+          "#b3b3b3",
+          "#e6e6e6",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f6f9fd",
+        "tonalRamp": [
+          "#4a4b4c",
+          "#7b7d7f",
+          "#acaeb1",
+          "#dde0e4",
+          "#f8fafd",
+          "#fafcfe",
+          "#fcfdfe",
+          "#fefeff"
+        ]
+      },
+      "link-blue": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "canonical": "#2b4c7e",
+        "tonalRamp": [
+          "#0d1726",
+          "#16263f",
+          "#1e3558",
+          "#274471",
+          "#557098",
+          "#8a9db8",
+          "#bfc9d8",
+          "#eaedf2"
+        ]
+      },
+      "blue-bg": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e7eef9",
+        "tonalRamp": [
+          "#45474b",
+          "#74777d",
+          "#a2a7ae",
+          "#d0d6e0",
+          "#ecf1fa",
+          "#f2f6fc",
+          "#f8fafd",
+          "#fdfdfe"
+        ]
+      },
+      "blue-line": {
+        "role": "primary",
+        "displayName": "Blue Rule",
+        "canonical": "#a9bcd9",
+        "tonalRamp": [
+          "#333841",
+          "#555e6d",
+          "#768498",
+          "#98a9c3",
+          "#bac9e1",
+          "#d0daea",
+          "#e5ebf4",
+          "#f6f8fb"
+        ]
+      },
+      "ready-mint": {
+        "role": "primary",
+        "displayName": "Ready Mint",
+        "canonical": "#8fd7b0",
+        "tonalRamp": [
+          "#2b4135",
+          "#486c58",
+          "#64977b",
+          "#81c29e",
+          "#a5dfc0",
+          "#c1e9d4",
+          "#ddf3e7",
+          "#f4fbf7"
+        ]
+      },
+      "confirmed-green": {
+        "role": "secondary",
+        "displayName": "Confirmed Green",
+        "canonical": "#1e7b4f",
+        "tonalRamp": [
+          "#092518",
+          "#0f3e28",
+          "#155637",
+          "#1b6f47",
+          "#4b9572",
+          "#83b69e",
+          "#bcd7ca",
+          "#e9f2ed"
+        ]
+      },
+      "confirmed-bg": {
+        "role": "secondary",
+        "displayName": "Confirmed Bg",
+        "canonical": "#e3f3ea",
+        "tonalRamp": [
+          "#444946",
+          "#727a75",
+          "#9faaa4",
+          "#ccdbd3",
+          "#e9f5ee",
+          "#f0f8f3",
+          "#f7fbf9",
+          "#fcfefd"
+        ]
+      },
+      "confirmed-line": {
+        "role": "secondary",
+        "displayName": "Confirmed Line",
+        "canonical": "#8cc7a7",
+        "tonalRamp": [
+          "#2a3c32",
+          "#466454",
+          "#628b75",
+          "#7eb396",
+          "#a3d2b9",
+          "#c0e0cf",
+          "#ddeee5",
+          "#f4f9f6"
+        ]
+      },
+      "unclear-amber": {
+        "role": "secondary",
+        "displayName": "Unclear Amber",
+        "canonical": "#8a5300",
+        "tonalRamp": [
+          "#291900",
+          "#452a00",
+          "#613a00",
+          "#7c4b00",
+          "#a17533",
+          "#bfa073",
+          "#dccbb3",
+          "#f3eee6"
+        ]
+      },
+      "unclear-bg": {
+        "role": "secondary",
+        "displayName": "Unclear Bg",
+        "canonical": "#fff0d2",
+        "tonalRamp": [
+          "#4d483f",
+          "#807869",
+          "#b3a893",
+          "#e6d8bd",
+          "#fff3db",
+          "#fff7e6",
+          "#fffbf2",
+          "#fffefb"
+        ]
+      },
+      "unclear-mark": {
+        "role": "secondary",
+        "displayName": "Highlighter",
+        "canonical": "#ffe0a1",
+        "tonalRamp": [
+          "#4d4330",
+          "#807051",
+          "#b39d71",
+          "#e6ca91",
+          "#ffe6b4",
+          "#ffeecb",
+          "#fff6e3",
+          "#fffcf6"
+        ]
+      },
+      "unclear-line": {
+        "role": "secondary",
+        "displayName": "Unclear Line",
+        "canonical": "#e9b44c",
+        "tonalRamp": [
+          "#463617",
+          "#755a26",
+          "#a37e35",
+          "#d2a244",
+          "#edc370",
+          "#f3d69d",
+          "#f8e9c9",
+          "#fdf8ed"
+        ]
+      },
+      "missing-red": {
+        "role": "secondary",
+        "displayName": "Missing Red",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#360b09",
+          "#5a130f",
+          "#7d1b15",
+          "#a1221b",
+          "#c2514b",
+          "#d58883",
+          "#e8bebc",
+          "#f7e9e9"
+        ]
+      },
+      "missing-bg": {
+        "role": "secondary",
+        "displayName": "Missing Bg",
+        "canonical": "#fce6e4",
+        "tonalRamp": [
+          "#4c4544",
+          "#7e7372",
+          "#b0a1a0",
+          "#e3cfcd",
+          "#fdebe9",
+          "#fdf1f0",
+          "#fef8f7",
+          "#fffdfc"
+        ]
+      },
+      "missing-line": {
+        "role": "secondary",
+        "displayName": "Missing Line",
+        "canonical": "#e7a29c",
+        "tonalRamp": [
+          "#45312f",
+          "#74514e",
+          "#a2716d",
+          "#d0928c",
+          "#ecb5b0",
+          "#f2ccc9",
+          "#f8e3e1",
+          "#fdf6f5"
+        ]
+      },
+      "check-purple": {
+        "role": "secondary",
+        "displayName": "Check Purple",
+        "canonical": "#6a3fa0",
+        "tonalRamp": [
+          "#201330",
+          "#352050",
+          "#4a2c70",
+          "#5f3990",
+          "#8865b3",
+          "#ad95cb",
+          "#d2c5e3",
+          "#f0ecf6"
+        ]
+      },
+      "check-bg": {
+        "role": "secondary",
+        "displayName": "Check Bg",
+        "canonical": "#efe8f8",
+        "tonalRamp": [
+          "#48464a",
+          "#78747c",
+          "#a7a2ae",
+          "#d7d1df",
+          "#f2edf9",
+          "#f6f2fb",
+          "#faf8fd",
+          "#fdfdfe"
+        ]
+      },
+      "check-line": {
+        "role": "secondary",
+        "displayName": "Check Line",
+        "canonical": "#b9a1dc",
+        "tonalRamp": [
+          "#383042",
+          "#5d516e",
+          "#82719a",
+          "#a791c6",
+          "#c7b4e3",
+          "#d9cbec",
+          "#eae3f5",
+          "#f8f6fc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page h1 in navy Martel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and section headings, editable brief title."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Group and step headings."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Comparison numbers on the Trust report."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All UI text, tabular figures on."
+      },
+      "document": {
+        "displayName": "Document",
+        "purpose": "The client's original text; tall leading for the marks."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tags, provenance badges, counts. Never uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-ambient",
+        "value": "0 1px 2px rgba(31, 42, 68, .06), 0 6px 18px -10px rgba(31, 42, 68, .25)",
+        "purpose": "Top-level panels and the toast only."
+      },
+      {
+        "name": "focus-glow",
+        "value": "0 0 0 3px rgba(43, 76, 126, .18)",
+        "purpose": "Focused inputs; .25 alpha on the item linked from the text."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": ".15s ease-out",
+        "purpose": "Colour and border transitions on buttons, chips, inputs, cards."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Underline draw-in (.5s) and toast rise (.2s)."
+      },
+      {
+        "name": "focus-ring",
+        "value": "2px solid #2b4c7e, offset 2px",
+        "purpose": "Global :focus-visible outline."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "899px"
+      },
+      {
+        "name": "report-narrow",
+        "value": "720px"
+      },
+      {
+        "name": "small-phone",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view (Analyze request, copy message).",
+      "html": "<button class=\"ds-btn ds-primary\" type=\"button\">Analyze request</button>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--navy);font:600 16px/1.55 var(--body);cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out}.ds-btn:hover{background:var(--wash);border-color:var(--navy)}.ds-btn:active{background:var(--blue-bg)}.ds-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-primary{background:var(--navy);border-color:var(--navy);color:#fff}.ds-primary:hover{background:#2c3a5c;border-color:var(--navy)}"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Bordered white button for secondary actions.",
+      "html": "<button class=\"ds-btn\" type=\"button\"><svg class=\"ds-icon\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5.5\"/><path d=\"M11 6l-6 6 6 6\"/></svg>New request</button>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--navy);font:600 16px/1.55 var(--body);cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out}.ds-btn:hover{background:var(--wash);border-color:var(--navy)}.ds-btn:active{background:var(--blue-bg)}.ds-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Link Button",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Borderless inline action inside cards (See questions, Show in text).",
+      "html": "<button class=\"ds-link\" type=\"button\">See questions</button>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-link{border:1px solid transparent;background:transparent;padding:4px 6px;min-height:28px;border-radius:var(--r);color:var(--blue);font:500 16px/1.55 var(--body);cursor:pointer}.ds-link:hover{background:var(--blue-bg)}.ds-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Bordered field; focus shifts to Link Blue with a soft glow.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Add a field\">",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-input{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:8px 10px;font:400 16px/1.55 var(--body);color:var(--ink);transition:border-color .15s ease-out,box-shadow .15s ease-out}.ds-input::placeholder{color:#6b7385}.ds-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,76,126,.18)}"
+    },
+    {
+      "name": "Sample Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill toggles for sample requests; selected goes solid navy.",
+      "html": "<button class=\"ds-chip\" type=\"button\">Bakery website</button> <button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">Wedding shoot</button>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-chip{border:1px solid var(--line);background:var(--wash);border-radius:999px;padding:4px 12px;cursor:pointer;font:500 .9rem/1.55 var(--body);color:var(--navy);transition:background-color .15s ease-out,border-color .15s ease-out}.ds-chip:hover{border-color:var(--navy);background:var(--blue-bg)}.ds-chip[aria-pressed=\"true\"]{background:var(--navy);border-color:var(--navy);color:#fff}.ds-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "State Tags",
+      "kind": "chip",
+      "refersTo": "tag-confirmed",
+      "description": "The four labels: word plus drawn icon, Missing dashed.",
+      "html": "<span class=\"ds-tag ds-t-confirmed\"><svg class=\"ds-icon\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.8 12.8l4.1 4.1L15.4 8.3\"/><path d=\"M10.6 16.2l.8.8 9.8-9.8\"/></svg>Confirmed</span> <span class=\"ds-tag ds-t-unclear\"><svg class=\"ds-icon\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M12 7.4v5.4\"/><path d=\"M12 16.4v.2\"/></svg>Unclear</span> <span class=\"ds-tag ds-t-missing\"><svg class=\"ds-icon\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.6\" stroke-dasharray=\"2.6 2.9\"/></svg>Missing</span> <span class=\"ds-tag ds-t-check\"><svg class=\"ds-icon\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.6 12s3.4-6.4 9.4-6.4S21.4 12 21.4 12 18 18.4 12 18.4 2.6 12 2.6 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/></svg>Check</span>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-tag{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 6px;border-radius:999px;font:600 .8rem/1.6 var(--body);border:1px solid;white-space:nowrap}.ds-t-confirmed{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}.ds-t-unclear{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}.ds-t-missing{color:var(--red);background:var(--red-bg);border-color:var(--red-line);border-style:dashed}.ds-t-check{color:var(--purple);background:var(--purple-bg);border-color:var(--purple-line)}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Slim navy bar with the serif wordmark and plain links.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-word\" href=\"#\">Brief<span>Ready</span></a><nav><a href=\"#\">How it works</a><a href=\"#\" aria-current=\"page\">Trust report</a></nav></header>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;height:56px;background:var(--navy)}.ds-word{font:800 1.3rem/1 var(--head);color:#fff;text-decoration:none}.ds-word span{color:#8fd7b0}.ds-top nav{display:flex;gap:4px}.ds-top nav a{color:#dfe6f2;text-decoration:none;padding:6px 10px;border-radius:var(--r);font:500 16px/1.55 var(--body)}.ds-top nav a:hover{background:rgba(255,255,255,.1);color:#fff}.ds-top nav a[aria-current=\"page\"]{background:rgba(255,255,255,.14);color:#fff}.ds-top a:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Finding Card",
+      "kind": "card",
+      "refersTo": "item-card",
+      "description": "A flat bordered item tinted by its state, quoting the client.",
+      "html": "<div class=\"ds-item\"><div class=\"ds-head\"><span class=\"ds-slot\">Budget</span><span class=\"ds-meta\">read twice</span></div><p class=\"ds-quote\">around 15k</p><p class=\"ds-why\">\"around\" gives a rough amount, not an exact one.</p></div>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-item{border:1px solid var(--amber-line);background:#fffaf0;border-radius:var(--r);padding:10px 12px;display:grid;gap:6px;font:400 16px/1.55 var(--body);color:var(--ink);transition:border-color .15s ease-out,box-shadow .2s ease-out}.ds-item:hover{border-color:var(--amber)}.ds-item:focus-within{box-shadow:0 0 0 3px rgba(43,76,126,.25);border-color:var(--blue)}.ds-head{display:flex;gap:8px;align-items:center}.ds-slot{font-weight:600;color:var(--navy)}.ds-meta{margin-left:auto;color:var(--muted);font-size:.82rem}.ds-quote{margin:0;font-size:.92rem;background:var(--wash);border:1px solid var(--line-soft);border-radius:4px;padding:4px 8px}.ds-quote::before{content:\"\\201C\";color:var(--muted)}.ds-quote::after{content:\"\\201D\";color:var(--muted)}.ds-why{margin:0;color:var(--muted);font-size:.92rem}"
+    },
+    {
+      "name": "Text Marks",
+      "kind": "custom",
+      "refersTo": "document",
+      "description": "The signature: marks drawn on the client's own words.",
+      "html": "<p class=\"ds-doc\">Build a <span class=\"ds-m-unclear\">modern</span> <span class=\"ds-m-confirmed\">website</span> <span class=\"ds-m-check\">with a blog</span> <span class=\"ds-m-unclear\">quickly</span>.</p>",
+      "css": ":host{--navy:#1f2a44;--ink:#26303f;--muted:#5b6475;--line:#aeb9cc;--line-soft:#d6deea;--surface:#fff;--wash:#f6f9fd;--blue:#2b4c7e;--blue-bg:#e7eef9;--green:#1e7b4f;--green-bg:#e3f3ea;--green-line:#8cc7a7;--amber:#8a5300;--amber-bg:#fff0d2;--amber-mark:#ffe0a1;--amber-line:#e9b44c;--red:#b3261e;--red-bg:#fce6e4;--red-line:#e7a29c;--purple:#6a3fa0;--purple-bg:#efe8f8;--purple-line:#b9a1dc;--head:\"Martel\",Cambria,Georgia,serif;--body:\"Mukta\",\"Segoe UI\",system-ui,sans-serif;--r:6px;--r-lg:10px} .ds-doc{font:700 1.35rem/1.9 var(--head);color:var(--navy);margin:0;padding:14px 16px;border:1px solid var(--line-soft);border-radius:var(--r);background:var(--wash)}.ds-m-confirmed{background-image:linear-gradient(var(--green),var(--green)),linear-gradient(var(--green),var(--green));background-repeat:no-repeat;background-size:100% 1.5px,100% 1.5px;background-position:0 calc(100% - 4px),0 calc(100% - .5px);padding-bottom:5px}.ds-m-check{border-bottom:2px dashed var(--purple)}.ds-m-unclear{background-color:var(--amber-mark);border-radius:3px;padding:0 1px}.ds-doc span{cursor:pointer}.ds-doc span:hover{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Second Reader's Margin",
+    "overview": "BriefReady is a working tool, and its look is a careful colleague's markup on someone else's text. The client's message stays on screen as the document; everything the app says points back into it with an underline, a dashed underline or a highlighter stroke. The identity extends the team's Round 1 deck: navy serif headings, white bordered panels on a soft blue-grey ground, and four label pastels that each mean exactly one thing. The user has not yet confirmed this deck identity for the app, so treat the system as provisional where it goes beyond the deck.\n\nDensity is medium: an Operate shell with a slim navy top bar, two work areas side by side on desktop, and tabs that stack everything into one column on a phone. Panels are flat white cards with a 1px rule and a faint ambient shadow. Colour is almost all neutral; the pastels appear only where a claim is being labelled.",
+    "keyCharacteristics": [
+      "Navy serif (Martel) for headings, Mukta for every word of UI and every word of the client's text.",
+      "White panels with 1px blue-grey rules on a pale blue-grey ground.",
+      "Four state colours (Confirmed green, Unclear amber, Missing red, Check purple), each always paired with a word and a drawn icon.",
+      "The signature: marks drawn on the client's own text (double green underline, dashed purple underline, amber highlighter).",
+      "One drawn SVG icon set: 24px grid, 1.75 stroke, round caps."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Rule",
+        "body": "Green, amber, red and purple belong to the four labels and nothing else. A chart or decoration never borrows them. Green alone extends to \"settled or safe\" states in the build: pressed toggles, ticked checklist boxes, the ready-to-send message field, and the check icons in the privacy disclosure and how-it-works steps.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word-and-Icon Rule",
+        "body": "A state colour never appears alone: every tag carries its word and its drawn icon, and Missing adds a dashed border so the state survives without colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks For Us Rule",
+        "body": "Martel is used for headings, the wordmark, the legend example and big figures. Client text, values and controls are always Mukta.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule-Not-Lift Rule",
+        "body": "Cards inside panels have borders, never shadows. Hover changes a border colour, never elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the client's original text visible next to every finding, and point each finding back into it.",
+      "**Do** pair every state colour with its word and its drawn icon; give Missing a dashed border.",
+      "**Do** use Martel only for headings, the wordmark and big figures; keep client text and controls in Mukta.",
+      "**Do** draw new icons in the existing set's grammar: 24px grid, 1.75 stroke, round caps, inline SVG.",
+      "**Do** keep cards flat with 1px rules; reserve the ambient shadow for top-level panels and the toast.",
+      "**Do** respect reduced motion: the underline draw, shimmer and reader pulse all switch off."
+    ],
+    "donts": [
+      "**Don't** use amber or purple for anything except their labels, red outside Missing and error text, or green outside labels and settled states.",
+      "**Don't** show a state by colour alone.",
+      "**Don't** add shadows or lift to cards inside panels; hover changes borders only.",
+      "**Don't** set labels in uppercase or tracked-out small caps.",
+      "**Don't** put the mint \"Ready\" colour on a light background."
+    ]
+  }
+}
