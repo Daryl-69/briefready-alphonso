@@ -79,6 +79,14 @@ paste ──► mask (browser) ──► Reader A ┐                      ┌�
 | Trust Report numbers from human double-coding | AI-run numbers now (live run, baseline, blind adjudication); human double-coding in Round 3 | The team has not double-coded yet; the page says so. |
 | (not planned) | Prompt-injection guard, "X or Y", deadline-must-be-a-date, developer-role and bidder-heading rules | Found by the blind adjudication of our own live run. |
 
+## Round 3 plan
+
+1. **Content Plan (new):** what the client must send for each Confirmed page and feature, who sends it, and a launch date tied to the last item arriving ("You proposed" until the client agrees). It runs on rules, with no AI.
+2. **Promise Check, two-way:** checks the freelancer's draft quote against the client's words in both directions. It flags skipped asks, extras, values the client never set, silent terms and payment tied to an undefined "done".
+3. **Trust Report, final:** human double-coding of 60 fresh requests, receipts per label and field on the review screen, a comparison of one prompt, one reader and two readers, and a non-Google Reader B.
+
+Chosen from 18 candidates after a scan of about 850 rival repos and three rounds of independent critique. Two earlier picks were dropped because rival teams already ship them.
+
 ## Run it locally
 
 ```bash
