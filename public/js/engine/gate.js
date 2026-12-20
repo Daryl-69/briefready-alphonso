@@ -21,7 +21,7 @@ const NOT_SCOPE = new Set(['bidder']);
 const LIST_SLOTS = new Set(['pages', 'features', 'deliverables']);
 // words that carry no requirement once a vague word is removed ("modern sa design" -> "sa design")
 const GENERIC = new Set(['design', 'look', 'feel', 'style', 'sa', 'si', 'se', 'type', 'wala', 'wali', 'ui', 'theme', 'layout', 'vibe', 'kind', 'chahiy', 'chahiye', 'hona', 'hai']);
-const LIST_GENERIC = new Set(['page', 'screen', 'section', 'aur', 'and', 'us']);
+const LIST_GENERIC = new Set(['page', 'pag', 'screen', 'section', 'aur', 'and', 'us']);
 const APP_WORD = /\bapps?\b|\bapplication\b/i;
 const PLATFORM_WORDS = /\b(android|ios|iphone|ipad|play ?store|app ?store|mobile|phone|smartphones?|web ?apps?|webapp|web application|website|web ?site|browser|pwa|flutter|react native|kotlin|swift|desktop|windows|macos)\b/i;
 
@@ -366,6 +366,16 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
   }
   if (injection || INJECTION.test(clientText)) {
     banners.push({ level: 'warn', text: 'This request contains text that looks like instructions to an AI tool. BriefReady treats it as plain text and confirms nothing from it.' });
+  }
+
+  // --- "call me on [phone 1]" is contact info, not a requirement
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i];
+    if (!it.ms || !['other', 'constraints'].includes(it.slot)) continue;
+    const rest = it.value.replace(/\[(?:email|phone|UPI|link) \d+\]/g, ' ').toLowerCase();
+    if (/\[(?:email|phone|UPI|link) \d+\]/.test(it.quote) && !contentTokens(rest).filter((w) => !/^(call|me|on|at|whatsapp|contact|email|mail|reach|number|phone|mobile|ping|msg|message|text)$/.test(w)).length) {
+      items.splice(i, 1); stats.contactDropped = (stats.contactDropped || 0) + 1;
+    }
   }
 
   // --- vague words map onto pack slots

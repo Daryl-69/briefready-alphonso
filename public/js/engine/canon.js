@@ -101,7 +101,7 @@ export function agree(slot, a, b) {
   if (j >= 0.5) return { agree: true, how: 'words' };
   if (slot === 'pages' || slot === 'features' || slot === 'deliverables') {
     // "Home" inside "Home, menu, about and contact": the shorter reading names part of the longer list
-    const drop = new Set(['page', 'screen', 'section', 'aur', 'us']);
+    const drop = new Set(['page', 'pag', 'screen', 'section', 'aur', 'us']);
     const sa = ta.filter((w) => !drop.has(w)), sb = tb.filter((w) => !drop.has(w));
     const [small, big] = sa.length <= sb.length ? [sa, new Set(sb)] : [sb, new Set(sa)];
     if (small.length && small.every((w) => big.has(w))) return { agree: true, how: 'list' };

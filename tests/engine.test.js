@@ -214,3 +214,9 @@ test('instructions aimed at an AI are never confirmed', () => {
   assert.equal(find(an, 'confirmed', 'pages').length, 1);
   assert.ok(an.banners.some((b) => /instructions to an AI/.test(b.text)));
 });
+
+test('a bare "app" asks phone or web early', () => {
+  const v = compose(analyze({ text: 'I need an app for my gym. Members book classes.', mode: 'rules' }));
+  assert.equal(v.status.platform, 'unclear');
+  assert.ok(v.questions.slice(0, 5).some((q) => q.key === 'platform'));
+});

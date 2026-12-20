@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: read twice, ask once</title>
+<meta name="description" content="Paste a client's project request and get an editable brief where every confirmed line was read the same way twice, plus the questions to send the client.">
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mukta-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martel-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="wordmark" href="./" aria-label="BriefReady home"><span class="w-brief">Brief</span><span class="w-ready">Ready</span></a>
+  <nav aria-label="Main">
+    <a href="#how" class="hide-sm">How it works</a>
+    <a href="trust.html">Trust report</a>
+    <a href="https://github.com/Daryl-69/briefready-alphonso" rel="noopener">Source code</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1. paste -->
+  <section id="compose" aria-labelledby="h-compose">
+    <div class="compose-grid">
+      <div class="panel paste-panel">
+        <div>
+          <h1 id="h-compose">Paste the client's message</h1>
+          <p class="sub">One request, an email, or a whole WhatsApp chat. Hinglish is fine.</p>
+        </div>
+        <div class="samples" role="group" aria-label="Try a sample request">
+          <span class="samples-label">Try a sample:</span>
+          <span id="sample-chips" class="contents"></span>
+        </div>
+        <label for="input" class="sr-only">Client's message</label>
+        <textarea id="input" spellcheck="false" placeholder="Hi, I need a website for my bakery. Something modern, quickly..."></textarea>
+        <div class="speakers" id="speakers" hidden>
+          <p>Chat detected. Tick your own name, so only the client's lines count.</p>
+          <div class="speaker-list" id="speaker-list"></div>
+        </div>
+        <div class="compose-foot">
+          <fieldset class="mode">
+            <legend class="sr-only">How should BriefReady read it?</legend>
+            <label><input type="radio" name="mode" value="ai" checked> Two AI readers</label>
+            <label><input type="radio" name="mode" value="rules"> Rules only, offline</label>
+          </fieldset>
+          <p class="disclosure" id="disclosure"></p>
+          <div class="actions">
+            <span class="count" id="count" aria-live="polite">0 / 12,000 characters</span>
+            <span class="error" id="compose-error" role="alert"></span>
+            <button class="btn primary" id="analyze" type="button">Analyze request</button>
+          </div>
+          <p id="resume-row" hidden><button class="btn link" id="resume" type="button">Open the brief you were working on</button></p>
+        </div>
+      </div>
+
+      <aside class="panel legend" aria-labelledby="h-legend">
+        <h2 id="h-legend">How to read the result</h2>
+        <p class="legend-example" aria-label="Example: Build a modern website quickly. Website is confirmed; modern and quickly are unclear.">
+          Build a <span class="m-unclear">modern</span> <span class="m-confirmed">website</span> <span class="m-unclear">quickly</span>
+          <span class="note">The problem statement's own example, as BriefReady marks it.</span>
+        </p>
+        <ul class="legend-list" id="legend-list"></ul>
+        <p class="fineprint">BriefReady never fills a gap with a guess. Anything you add yourself is tagged "You added" and goes into the client message as an assumption to confirm.</p>
+      </aside>
+    </div>
+
+    <section class="panel how" id="how" aria-labelledby="h-how">
+      <h2 id="h-how">How it works: read twice, ask once</h2>
+      <ol class="steps" id="steps"></ol>
+    </section>
+  </section>
+
+  <!-- 2. result -->
+  <section id="result" aria-label="Brief review" hidden>
+    <div class="result-bar">
+      <button class="btn small" id="back" type="button"></button>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="readers" id="readers" aria-live="polite"></div>
+    </div>
+    <div class="banners" id="banners"></div>
+    <div class="result-grid" id="result-grid">
+      <section class="panel original" aria-labelledby="h-original">
+        <header><h2 id="h-original">Original request</h2><span class="hint">Tap a marked phrase to see its item.</span></header>
+        <div class="doc" id="doc"></div>
+        <div class="doc-key" id="doc-key"></div>
+      </section>
+      <section class="panel work" aria-label="Review, brief and questions">
+        <div class="tabs" role="tablist" aria-label="Result" id="tabs">
+          <button role="tab" class="tab-original" id="t-original" aria-controls="result-grid" aria-selected="false" data-tab="original" type="button">Original</button>
+          <button role="tab" id="t-review" aria-controls="tab-review" aria-selected="true" data-tab="review" type="button">Review</button>
+          <button role="tab" id="t-brief" aria-controls="tab-brief" aria-selected="false" data-tab="brief" type="button">Brief</button>
+          <button role="tab" id="t-questions" aria-controls="tab-questions" aria-selected="false" data-tab="questions" type="button">Questions</button>
+        </div>
+        <div class="tabpanel" id="tab-review" role="tabpanel" aria-labelledby="t-review"></div>
+        <div class="tabpanel" id="tab-brief" role="tabpanel" aria-labelledby="t-brief" hidden></div>
+        <div class="tabpanel" id="tab-questions" role="tabpanel" aria-labelledby="t-questions" hidden></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  BriefReady by Team Alphonso (Deep Dasgupta and Gaurav Tripathi). Sample requests are made up. AI readings can be wrong: every Confirmed line shows the client's words so you can check it.
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">BriefReady needs JavaScript to read the request in your browser.</p></noscript>
+</body>
+</html>

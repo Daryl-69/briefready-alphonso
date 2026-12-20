@@ -59,7 +59,9 @@ export function compose(analysis, d = newDecisions(), unmask = (s) => s) {
   const type = analysis.type;
   let cands = open.map((slot) => {
     const unclear = by(slot).find((it) => it.label === 'unclear');
-    const w = (WEIGHT[slot] ?? 0.1) * (status[slot] === 'unclear' ? 1.25 : status[slot] === 'check' ? 0.8 : 1);
+    // "app" alone: phone or web changes the whole quote, so it is asked early
+    const base = slot === 'platform' && type === 'app' ? 0.95 : (WEIGHT[slot] ?? 0.1);
+    const w = base * (status[slot] === 'unclear' ? 1.25 : status[slot] === 'check' ? 0.8 : 1);
     const lead = !unclear ? null
       : unclear.kind === 'contradiction' ? unclear.why.replace('The request says both', 'You mentioned both')
       : unclearLead(unclear.quote && unclear.quote.length <= 50 ? unclear.quote : (unclear.phrase || unclear.value));
@@ -94,7 +96,7 @@ export function compose(analysis, d = newDecisions(), unmask = (s) => s) {
     if (!['pages', 'features', 'deliverables'].includes(it.slot)) continue;
     const parts = it.slot === 'pages' && /,|\band\b|&/.test(it.value) && !/\d/.test(it.value)
       ? it.value.split(/\s*(?:,|\band\b|&)\s*/).filter(Boolean).map((p) => (/page$/i.test(p) ? p : `${p} page`))
-      : [it.value];
+      : [it.slot === 'pages' && !/\d/.test(it.value) ? it.value.replace(/\s*pages?$/i, '') + ' page' : it.value];
     parts.forEach((p, k) => {
       const id = `${it.id}:${k}`;
       checklist.push({ id, text: capital(p), tag: it.tag, ticked: !!d.ticked[id] });
@@ -104,7 +106,8 @@ export function compose(analysis, d = newDecisions(), unmask = (s) => s) {
   const tbc = pack.filter((s) => status[s] !== 'confirmed').map((slot) => {
     const u = by(slot).find((it) => it.label === 'unclear');
     const a = by(slot).find((it) => it.tag === 'added');
-    return { slot, label: SLOT_LABEL[slot], status: status[slot], note: a ? `my assumption: ${a.value}` : u ? `client wrote "${u.phrase || u.value}"` : '' };
+    const said = u ? (u.quote && u.quote.length <= 50 ? u.quote : (u.phrase || u.value)) : '';
+    return { slot, label: SLOT_LABEL[slot], status: status[slot], note: a ? `my assumption: ${a.value}` : u ? `client wrote "${said}"` : '' };
   });
 
   const view = {
