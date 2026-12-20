@@ -307,8 +307,9 @@ function renderReaders() {
   if (!state.analysis) { fill(el, ); return; }
   if (state.mode === 'rules') { fill(el, icon('shield'), 'Rules only. Nothing left your browser.'); return; }
   const A = state.readings.A, B = state.readings.B;
-  const part = (r, k) => (r ? `${k}: ${modelName(r.model)}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}` : `${k}: no answer`);
-  const bits = [dot(A ? 'ok' : 'off'), part(A, 'Reader A'), dot(B ? 'ok' : 'off'), part(B, 'Reader B')];
+  const part = (r, k) => h('span', { class: 'reader' }, dot(r ? 'ok' : 'off'),
+    r ? `${k}: ${modelName(r.model)}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}` : `${k}: no answer`);
+  const bits = [part(A, 'Reader A'), part(B, 'Reader B')];
   if (state.source === 'recorded') bits.push(h('button', { class: 'btn link', type: 'button', onclick: () => run({ live: true }) }, icon('reset'), 'Run live'));
   if (state.source === 'cache') bits.push(h('span', null, ' (saved on this device)'), h('button', { class: 'btn link', type: 'button', onclick: () => run({ live: true }) }, icon('reset'), 'Read again'));
   fill(el, ...bits);
@@ -430,7 +431,7 @@ function renderReview() {
   groups.push(group('unclear', 'Unclear wording', v.unclear.length, 'The client said these, but in words that can mean different things.',
     v.unclear.map((it) => card(it, 'unclear', qRank))));
   groups.push(group('missing', 'Missing decisions', v.missing.length, 'Decisions the request never settles. Each one becomes a question for the client.',
-    v.missing.length ? [h('div', { class: 'rows' }, v.missing.map((it) => {
+    v.missing.length ? [h('div', { class: 'rows missing-rows' }, v.missing.map((it) => {
       const r = qRank.get(it.slot);
       return h('div', { class: 'row missing-row' }, h('div', { class: 'k' }, slotName(it.slot)),
         h('div', { class: 'v' }, h('span', null, 'Not stated')),
@@ -487,14 +488,19 @@ function card(it, kind, qRank) {
   if (it.span) actions.push(h('button', { class: 'btn link', type: 'button', onclick: () => focusItem(it.id, 'card') }, icon('locate'), 'Show in text'));
   return h('article', { class: `item i-${kind}${state.focus === it.id ? ' is-focus' : ''}`, id: `item-${it.id}`, tabindex: '-1' },
     h('div', { class: 'item-head' }, h('span', { class: 'slot' }, slotName(it.slot)), kind === 'confirmed' ? prov(it.tag) : null, readersText(it)),
-    kind === 'missing' ? h('p', { class: 'value' }, 'Not stated') : h('p', { class: 'value' }, it.value, it.alt && kind === 'check' ? h('span', { class: 'why' }, ` / other reading: ${it.alt}`) : null),
-    it.quote && kind !== 'missing' ? h('p', { class: 'quote' }, it.quote) : null,
+    kind === 'missing' ? h('p', { class: 'value' }, 'Not stated')
+      : same(it.value, it.quote) ? h('p', { class: 'quote' }, it.quote)
+        : h('p', { class: 'value' }, it.value, it.alt && kind === 'check' ? h('span', { class: 'why' }, ` / other reading: ${it.alt}`) : null),
+    it.quote && kind !== 'missing' && !same(it.value, it.quote) ? h('p', { class: 'quote' }, it.quote) : null,
     it.why ? h('p', { class: 'why' }, it.why) : null,
     actions.length ? h('div', { class: 'item-actions' }, actions) : null);
 }
 
+const squash = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const same = (a, b) => !!a && !!b && squash(a) === squash(b);
+
 function slotCard(slot, list) {
-  const quotes = [...new Set(list.map((it) => it.quote).filter(Boolean))];
+  const quotes = [...new Set(list.filter((it) => !same(it.value, it.quote)).map((it) => it.quote).filter(Boolean))];
   return h('article', { class: `item i-confirmed${list.some((it) => it.id === state.focus) ? ' is-focus' : ''}`, id: `item-${list[0].id}`, tabindex: '-1' },
     h('div', { class: 'item-head' }, h('span', { class: 'slot' }, slotName(slot)), readersText(list[0])),
     h('ul', { class: 'values' }, list.map((it) => h('li', { id: `item-${it.id}`, tabindex: '-1' }, h('span', null, it.value), prov(it.tag),
@@ -623,15 +629,17 @@ function downloadBrief() {
 
 // ---------- questions tab ----------
 function renderQuestions() {
+  queueMicrotask(() => autosizeAll($('#tab-questions')));
   const v = state.view;
   let n = 0;
   const cards = v.questions.map((q) => {
     const rank = q.include ? ++n : null;
     const setQ = (patch) => { state.d.questions[q.key] = { ...(state.d.questions[q.key] || {}), ...patch }; };
     const text = h('textarea', { class: 'q-text', rows: '2', value: q.text, 'aria-label': `Question about ${slotName(q.slots[0]).toLowerCase()}`,
-      oninput: (e) => { setQ({ text: e.target.value }); softUpdate(); } });
+      oninput: (e) => { autosize(e.target); setQ({ text: e.target.value }); softUpdate(); } });
     const opts = h('div', { class: 'opts' }, q.options.map((o, k) => h('label', null, `${'ABC'[k]})`,
-      h('input', { type: 'text', value: o, 'aria-label': `Option ${'ABC'[k]}`, oninput: (e) => {
+      h('textarea', { class: 'opt', rows: '1', value: o, 'aria-label': `Option ${'ABC'[k]}`, oninput: (e) => {
+        autosize(e.target);
         const options = [...(state.d.questions[q.key]?.options || q.options)]; options[k] = e.target.value; setQ({ options }); softUpdate();
       } }))));
     if (!q.include) {
@@ -671,6 +679,18 @@ function renderQuestions() {
           onclick: () => { delete state.d.clientMessage; update(); } }, icon('reset'), 'Rebuild from the questions'))));
 }
 
+// Grow a textarea to its content (fallback for browsers without CSS field-sizing, e.g. iOS Safari).
+const fieldSizing = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('field-sizing', 'content');
+function autosize(el) {
+  if (fieldSizing || !el) return;
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight + 2}px`;
+}
+function autosizeAll(root) {
+  if (fieldSizing) return;
+  requestAnimationFrame(() => root.querySelectorAll('textarea.q-text, textarea.opt').forEach(autosize));
+}
+
 // Update the generated message while the user types in a question, without re-rendering the input they are in.
 function softUpdate() {
   recompute();
@@ -694,6 +714,7 @@ function setTab(name) {
   });
   for (const p of ['review', 'brief', 'questions']) $(`#tab-${p}`).hidden = name !== p && !(name === 'original' && p === 'review');
   $('#result-grid').classList.toggle('show-original', name === 'original');
+  if (name === 'questions') autosizeAll($('#tab-questions'));
 }
 
 function renderTabBadges() {

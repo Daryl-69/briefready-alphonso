@@ -15,7 +15,7 @@ async function main() {
   let d;
   try { d = await (await fetch('data/trust.json', { cache: 'no-store' })).json(); } catch { $('#trust-body').textContent = 'Could not load the numbers.'; return; }
   const out = [];
-  $('#lede').textContent = `Measured on 60 real client requests. Last updated ${d.updated}, engine ${d.engine}. Every number here can be re-run from the repository.`;
+  $('#lede').textContent = `Measured on the first ~300 characters of 60 real client requests (the readers saw excerpts, not whole posts). Last updated ${d.updated}, engine ${d.engine}. Every number here can be re-run from the repository.`;
 
   const a = d.adjudication;
   if (a) {
