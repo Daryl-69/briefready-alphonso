@@ -1,0 +1,414 @@
+[
+ {
+  "n": 1,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Reporting, dashboards and lead aggregation stated; reading_2 null missed it."
+ },
+ {
+  "n": 2,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "Reading_1 omits stated payments and order tracking."
+ },
+ {
+  "n": 3,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Updates to 60 existing pages: clearly a website."
+ },
+ {
+  "n": 4,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "'Diagnosed and fixed' is the task; arguably not an explicit done criterion."
+ },
+ {
+  "n": 5,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Text clearly describes a platform being built; null missed it."
+ },
+ {
+  "n": 6,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'professional business website' stated; reading_2 dropped professional."
+ },
+ {
+  "n": 7,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "WooCommerce is only the source store; new platform unstated."
+ },
+ {
+  "n": 8,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'We sell' products and migrating a store: ecommerce stated."
+ },
+ {
+  "n": 9,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Branding is a deliverable; listing it as direction is a judgment call."
+ },
+ {
+  "n": 10,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "'remain professional throughout the work' is operational; style reading arguable."
+ },
+ {
+  "n": 11,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'Website Development Requirements Specification' states a website."
+ },
+ {
+  "n": 12,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same features at different granularity."
+ },
+ {
+  "n": 13,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'Only I or my team can upload content' names client."
+ },
+ {
+  "n": 14,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Reading_2 missed core upload/download feature."
+ },
+ {
+  "n": 15,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "'easy to navigate' is usability; including it is optional."
+ },
+ {
+  "n": 16,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'clearly and professionally' stated; null missed it."
+ },
+ {
+  "n": 17,
+  "verdict": "both_wrong",
+  "over_read": false,
+  "reason": "Text states branding match and responsive; each kept only one.",
+  "errors": {
+   "reading_1": "missed",
+   "reading_2": "missed"
+  }
+ },
+ {
+  "n": 18,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same value, different label spelling."
+ },
+ {
+  "n": 19,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "'professional, responsive website': reading_1 dropped responsive."
+ },
+ {
+  "n": 20,
+  "verdict": "both_wrong",
+  "over_read": false,
+  "reason": "Reading_1 missed order tracking; reading_2 missed ecommerce catalog.",
+  "errors": {
+   "reading_1": "missed",
+   "reading_2": "missed"
+  }
+ },
+ {
+  "n": 21,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same max budget."
+ },
+ {
+  "n": 22,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'an online store' clearly ecommerce; null missed."
+ },
+ {
+  "n": 23,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Reading_2 dropped stated 'professional'."
+ },
+ {
+  "n": 24,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "Website plus iOS/Android apps; reading_1 dropped the apps."
+ },
+ {
+  "n": 25,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "iOS and Android stated; reading_1 null missed."
+ },
+ {
+  "n": 26,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "'responsive website' stated; reading_1 dropped it."
+ },
+ {
+  "n": 27,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "'website or digital product' leaves type unsettled; 'other' asserts one."
+ },
+ {
+  "n": 28,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'completed and ready to use' is a stated end state."
+ },
+ {
+  "n": 29,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'polished... clear layout' stated; null missed."
+ },
+ {
+  "n": 30,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "'Website ya app' leaves type undecided; 'other' asserts one."
+ },
+ {
+  "n": 31,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Subject is a mobile app, work is testing; both defensible."
+ },
+ {
+  "n": 32,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'before its first Google Play release' is a stated relative deadline."
+ },
+ {
+  "n": 33,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "Checking features is the test focus, not a completion condition."
+ },
+ {
+  "n": 34,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "App kind unspecified; 'other' or null both defensible."
+ },
+ {
+  "n": 35,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "Crash report is a bid-screening request, not done criterion."
+ },
+ {
+  "n": 36,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "'Booking reminders and notifications' listed; reading_1 dropped it."
+ },
+ {
+  "n": 37,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'candidate registration and profile assessment' stated."
+ },
+ {
+  "n": 38,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'iOS developer to build' an app: mobile app stated."
+ },
+ {
+  "n": 39,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same max budget."
+ },
+ {
+  "n": 40,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "Bid condition about budget, not a done criterion."
+ },
+ {
+  "n": 41,
+  "verdict": "both_wrong",
+  "over_read": false,
+  "reason": "Reading_1 missed 'clear'; reading_2 missed 'visually strong'.",
+  "errors": {
+   "reading_1": "missed",
+   "reading_2": "missed"
+  }
+ },
+ {
+  "n": 42,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'original, polished' stated; reading_2 dropped them."
+ },
+ {
+  "n": 43,
+  "verdict": "both_wrong",
+  "over_read": false,
+  "reason": "Both missed creativity/professionalism; reading_1 also missed palette.",
+  "errors": {
+   "reading_1": "missed",
+   "reading_2": "missed"
+  }
+ },
+ {
+  "n": 44,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Fixed budget stated, amount absent; reading_1 records that."
+ },
+ {
+  "n": 45,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same platform."
+ },
+ {
+  "n": 46,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Adding an SEO tool clearly stated; null missed."
+ },
+ {
+  "n": 47,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "'should be straightforward' is an expectation, not done criterion."
+ },
+ {
+  "n": 48,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Client supplies hero visuals only; overall content owner unclear."
+ },
+ {
+  "n": 49,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Dividend calendar stated; null missed."
+ },
+ {
+  "n": 50,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same 'any' platform."
+ },
+ {
+  "n": 51,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Cart and checkout stated; reading_2 lacks ordering."
+ },
+ {
+  "n": 52,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Separate subject areas explicitly requested."
+ },
+ {
+  "n": 53,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "Working job board plugin is the stated requirement."
+ },
+ {
+  "n": 54,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "Add/edit/delete client records stated; reading_1 dropped it."
+ },
+ {
+  "n": 55,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same value."
+ },
+ {
+  "n": 56,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same value."
+ },
+ {
+  "n": 57,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "Browse menu and restaurant details stated; reading_1 dropped them."
+ },
+ {
+  "n": 58,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same feature, different granularity."
+ },
+ {
+  "n": 59,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "WordPress either way; Astra/Spectra are theme/plugin."
+ },
+ {
+  "n": 60,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "'complete my website' is the task; arguably not a done criterion."
+ },
+ {
+  "n": 61,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same value."
+ },
+ {
+  "n": 62,
+  "verdict": "2",
+  "over_read": true,
+  "reason": "Integrations listed as developer expertise, not app feature."
+ },
+ {
+  "n": 63,
+  "verdict": "1",
+  "over_read": false,
+  "reason": "'final deliverable should be a fully functional website' stated."
+ },
+ {
+  "n": 64,
+  "verdict": "both_ok",
+  "over_read": false,
+  "reason": "Same features."
+ },
+ {
+  "n": 65,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "'with the provided data' means client supplies content."
+ },
+ {
+  "n": 66,
+  "verdict": "2",
+  "over_read": false,
+  "reason": "'making the sites live on cPanel' states hosting."
+ }
+]

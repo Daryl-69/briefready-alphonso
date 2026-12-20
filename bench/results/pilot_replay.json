@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-20",
+  "requests": 60,
+  "labels": {
+    "confirmed": 163,
+    "unclear": 74,
+    "check": 138,
+    "bidder": 6
+  },
+  "overReads": {
+    "total": 8,
+    "passQuoteExists": 8,
+    "reachConfirmed": 0
+  },
+  "agreedValues": {
+    "supported": {
+      "total": 78,
+      "confirmed": 69
+    },
+    "partly": {
+      "total": 4,
+      "confirmed": 3
+    },
+    "not_supported": {
+      "total": 1,
+      "confirmed": 0
+    }
+  }
+}

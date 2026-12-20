@@ -1,0 +1,1860 @@
+[
+ {
+  "id": "R01",
+  "project_type": {
+   "value": "other",
+   "quote": "AI-powered lead automation and reporting system"
+  },
+  "other_requirements": [
+   {
+    "value": "bring lead data together from website forms and live chat, email and spreadsheets, social media and advertising leads",
+    "quote": "brings lead data together from Website forms and live chat, Email and spreadsheets, and Social media and advertising leads"
+   },
+   {
+    "value": "clear reporting and dashboards",
+    "quote": "provide clear reporting and dashboards"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R02",
+  "project_type": {
+   "value": "website",
+   "quote": "user-friendly eCommerce website"
+  },
+  "features": {
+   "value": [
+    "ecommerce_catalog",
+    "other:cart",
+    "payments",
+    "login_accounts",
+    "other:order_tracking"
+   ],
+   "quote": "browse products, add items to their cart, complete purchases online, create an account, and track their orders"
+  },
+  "design_direction": {
+   "value": [
+    "user-friendly"
+   ],
+   "quote": "user-friendly eCommerce website"
+  },
+  "other_requirements": [
+   {
+    "value": "sells toys and learning products for kids",
+    "quote": "selling toys and learning products for kids"
+   },
+   {
+    "value": "supports credit/debit cards and PayPal",
+    "quote": "Credit or debit cards, PayPal"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R03",
+  "other_requirements": [
+   {
+    "value": "image, logo and section updates on 60 existing pages",
+    "quote": "image, logo and section updates on 60 existing pages"
+   },
+   {
+    "value": "finish 5 partly built pages to match wireframes",
+    "quote": "finishing 5 partly built pages to match their wireframes"
+   }
+  ],
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R04",
+  "project_type": {
+   "value": "website",
+   "quote": "professional, modern and fully responsive website"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "freelance WordPress Developer"
+  },
+  "design_direction": {
+   "value": [
+    "professional",
+    "modern",
+    "fully responsive"
+   ],
+   "quote": "professional, modern and fully responsive website"
+  },
+  "other_requirements": [
+   {
+    "value": "website for Swankiz Limited",
+    "quote": "for Swankiz Limited"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R05",
+  "project_type": {
+   "value": "website",
+   "quote": "WordPress website diagnosed and fixed"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "WordPress website"
+  },
+  "other_requirements": [
+   {
+    "value": "site shows blank page after PHP 8.3 update",
+    "quote": "The whole site now shows a blank page"
+   },
+   {
+    "value": "no error message or screenshot available",
+    "quote": "I do not have an exact error message or screenshot available"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R06",
+  "features": {
+   "value": [
+    "other:job_listings",
+    "other:job_applications",
+    "other:employer_profiles",
+    "search"
+   ],
+   "quote": "Job listings and job applications - Employer profiles and job posting tools - Professional search by job title, skills, and location"
+  },
+  "other_requirements": [
+   {
+    "value": "first version of a professional networking community",
+    "quote": "build the first version of a professional networking community"
+   }
+  ],
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R07",
+  "project_type": {
+   "value": "website",
+   "quote": "professional business website"
+  },
+  "features": {
+   "value": [
+    "booking"
+   ],
+   "quote": "allows customers to book services or appointments online"
+  },
+  "design_direction": {
+   "value": [
+    "clean",
+    "user-friendly"
+   ],
+   "quote": "clean, user-friendly website"
+  },
+  "other_requirements": [
+   {
+    "value": "works across desktop and mobile",
+    "quote": "across desktop and mobile devices"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R08",
+  "project_type": {
+   "value": "website",
+   "quote": "build new website for Ritz Fashion Trendz India"
+  },
+  "platform": {
+   "value": "woocommerce (existing store to migrate)",
+   "quote": "Migrate WooCommerce store"
+  },
+  "design_direction": {
+   "value": [
+    "mobile-friendly"
+   ],
+   "quote": "New mobile-friendly design and branding"
+  },
+  "other_requirements": [
+   {
+    "value": "sells blouses, sarees, jewellery and shapewear",
+    "quote": "We sell blouses, sarees, jewellery and shapewear"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R09",
+  "project_type": {
+   "value": "website",
+   "quote": "live Wix smart wearables website"
+  },
+  "platform": {
+   "value": "wix",
+   "quote": "live Wix smart wearables website"
+  },
+  "deadline": {
+   "value": "immediate",
+   "kind": "vague",
+   "quote": "I need immediate updates"
+  },
+  "other_requirements": [
+   {
+    "value": "minor enhancements to convert more visitors",
+    "quote": "minor enhancements made directly in my live Wix smart wearables website to turn more existing visitors into customers"
+   },
+   {
+    "value": "site stays functional and professional throughout",
+    "quote": "The site should remain functional and professional throughout the work"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R10",
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R11",
+  "project_type": {
+   "value": "website",
+   "quote": "replace my current HTML website with a modern, AI-generated website"
+  },
+  "design_direction": {
+   "value": [
+    "modern"
+   ],
+   "quote": "modern, AI-generated website"
+  },
+  "other_requirements": [
+   {
+    "value": "use an existing AI-generated site as design and feature template",
+    "quote": "using an existing AI-generated site as the design and feature template"
+   },
+   {
+    "value": "generate qualified leads for roofing, gutters, siding",
+    "quote": "generate qualified leads for home improvement services, including roofing, gutters, and siding"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R12",
+  "project_type": {
+   "value": "website",
+   "quote": "website or landing page for my cookie brand"
+  },
+  "features": {
+   "value": [
+    "online_ordering",
+    "other:ready_made_cookie_boxes",
+    "other:checkout"
+   ],
+   "quote": "order cookies online"
+  },
+  "design_direction": {
+   "value": [
+    "polished",
+    "mobile-friendly"
+   ],
+   "quote": "polished, mobile-friendly website"
+  },
+  "other_requirements": [
+   {
+    "value": "customers select ready-made cookie boxes, add to order, check out",
+    "quote": "select from ready-made cookie boxes, add them to their order, and complete checkout"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R13",
+  "project_type": {
+   "value": "website",
+   "quote": "healthcare e-report management website"
+  },
+  "features": {
+   "value": [
+    "login_accounts"
+   ],
+   "quote": "register themselves using a phone number or email, securely log in"
+  },
+  "design_direction": {
+   "value": [
+    "modern",
+    "professional",
+    "fully responsive"
+   ],
+   "quote": "modern, professional, fully responsive"
+  },
+  "other_requirements": [
+   {
+    "value": "for MediReport clinic management and digital medical reporting platform",
+    "quote": "for MediReport, a multi-specialty clinic management and digital medical reporting platform"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R14",
+  "project_type": {
+   "value": "website",
+   "quote": "improvements to the website"
+  },
+  "design_direction": {
+   "value": [
+    "professional",
+    "attractive",
+    "easy to navigate"
+   ],
+   "quote": "professional, attractive, and easy to navigate"
+  },
+  "other_requirements": [
+   {
+    "value": "site promotes marketing and promotional services",
+    "quote": "clearly promotes my marketing and promotional services"
+   },
+   {
+    "value": "messaging encourages visitors to contact or request services",
+    "quote": "messaging that encourages visitors to contact me or request my services"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R15",
+  "project_type": {
+   "value": "website",
+   "quote": "I'm looking for a website"
+  },
+  "features": {
+   "value": [
+    "search"
+   ],
+   "quote": "Search and filter by artist, genre, or title"
+  },
+  "other_requirements": [
+   {
+    "value": "only owner or team can upload content",
+    "quote": "Only I or my team can upload content"
+   },
+   {
+    "value": "visitors download without an account",
+    "quote": "Visitors can download without creating an account"
+   },
+   {
+    "value": "stream or watch before downloading",
+    "quote": "Stream or watch before downloading"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R16",
+  "project_type": {
+   "value": "website",
+   "quote": "I need a website or online page"
+  },
+  "design_direction": {
+   "value": [
+    "clean",
+    "responsive",
+    "professional",
+    "easy to navigate"
+   ],
+   "quote": "clean, responsive website"
+  },
+  "other_requirements": [
+   {
+    "value": "presents information about business or service",
+    "quote": "clearly presents information about my business or service"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R17",
+  "project_type": {
+   "value": "website",
+   "quote": "I need a website that presents my tour package business"
+  },
+  "other_requirements": [
+   {
+    "value": "show services and tour packages with relevant prices",
+    "quote": "the services and tour packages I offer, including relevant prices"
+   },
+   {
+    "value": "include clear contact details and location information",
+    "quote": "include clear contact details and location information"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R18",
+  "project_type": {
+   "value": "website",
+   "quote": "existing four-page website recreated"
+  },
+  "page_count": {
+   "value": 4,
+   "quote": "four-page website"
+  },
+  "platform": {
+   "value": "client's current website platform (not named)",
+   "quote": "my current website platform"
+  },
+  "design_direction": {
+   "value": [
+    "responsive"
+   ],
+   "quote": "responsive across desktop and mobile"
+  },
+  "other_requirements": [
+   {
+    "value": "closely reflect studio design and branding structure",
+    "quote": "closely reflect studio design and branding structure"
+   }
+  ],
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R19",
+  "project_type": {
+   "value": "website",
+   "quote": "professional, responsive website"
+  },
+  "features": {
+   "value": [
+    "other:request_quote"
+   ],
+   "quote": "request a quote easily"
+  },
+  "design_direction": {
+   "value": [
+    "professional",
+    "responsive",
+    "clean",
+    "modern",
+    "attractive"
+   ],
+   "quote": "professional, responsive website with a clean, modern, and attractive design"
+  },
+  "other_requirements": [
+   {
+    "value": "works across desktop, tablet, and mobile",
+    "quote": "across desktop, tablet, and mobile devices"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R20",
+  "project_type": {
+   "value": "website",
+   "quote": "ecommerce website for selling physical products directly to customers"
+  },
+  "features": {
+   "value": [
+    "search",
+    "login_accounts",
+    "other:order_tracking",
+    "other:reviews_ratings"
+   ],
+   "quote": "Product search and filters - Customer accounts with order tracking - Product reviews and ratings"
+  },
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R21",
+  "project_type": {
+   "value": "website",
+   "quote": "an online store for advanced technology products"
+  },
+  "budget": {
+   "value": "3,000",
+   "kind": "max",
+   "quote": "fixed price, 3,000 maximum for the full installation"
+  },
+  "other_requirements": [
+   {
+    "value": "paid by milestones",
+    "quote": "paid by milestones"
+   },
+   {
+    "value": "run by a team of AI agents with a person approving prices, refunds",
+    "quote": "to be run by a team of AI agents, with a person approving only what matters: prices, refunds"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R22",
+  "project_type": {
+   "value": "website",
+   "quote": "B2B/B2C website for a peptide and research products distribution company"
+  },
+  "features": {
+   "value": [
+    "login_accounts"
+   ],
+   "quote": "private client portal"
+  },
+  "design_direction": {
+   "value": [
+    "modern",
+    "secure",
+    "scalable",
+    "mobile-friendly"
+   ],
+   "quote": "modern, secure, scalable, and mobile-friendly platform"
+  },
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R23",
+  "project_type": {
+   "value": "other",
+   "quote": "both a full-width, responsive website and companion mobile apps for iOS and Android"
+  },
+  "platform": {
+   "value": "iOS and Android plus web",
+   "quote": "mobile apps for iOS and Android"
+  },
+  "design_direction": {
+   "value": [
+    "sharp",
+    "intuitive",
+    "responsive"
+   ],
+   "quote": "sharp and intuitive on every screen"
+  },
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R24",
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R25",
+  "deadline": {
+   "value": "urgently",
+   "kind": "vague",
+   "quote": "urgently"
+  },
+  "other_requirements": [
+   {
+    "value": "bidder to share relevant experience, available timeline and how they will handle it quickly",
+    "quote": "Apna relevant experience, available timeline, aur aap is requirement ko jaldi kaise handle karenge"
+   }
+  ],
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R26",
+  "project_type": {
+   "value": "other",
+   "quote": "I need my Android app tested"
+  },
+  "platform": {
+   "value": "android",
+   "quote": "Android app"
+  },
+  "other_requirements": [
+   {
+    "value": "test before first Google Play release",
+    "quote": "before its first Google Play release"
+   },
+   {
+    "value": "test on a mix of Android phones and tablets",
+    "quote": "a mix of Android phones and tablets"
+   },
+   {
+    "value": "clear feedback including device used and steps to reproduce",
+    "quote": "clear feedback on any issues you find, including the device used, steps to reproduce the problem"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R27",
+  "other_requirements": [
+   {
+    "value": "app made with ChatGPT Codex is crashing in many places",
+    "quote": "I made this applictaion using chatgpt codex"
+   },
+   {
+    "value": "bidder must install app and report where it crashes",
+    "quote": "Try installing the app and share your rsponse on where its crashing"
+   }
+  ],
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R28",
+  "project_type": {
+   "value": "mobile_app",
+   "quote": "app developer to create a shopping or booking app"
+  },
+  "features": {
+   "value": [
+    "booking",
+    "payments",
+    "other:reminders_notifications"
+   ],
+   "quote": "Users can choose a date and time from available slots - Integrated payment system to pay for appointments within the app - Booking reminders and notifications"
+  },
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R29",
+  "project_type": {
+   "value": "mobile_app",
+   "quote": "Android mobile application"
+  },
+  "platform": {
+   "value": "android",
+   "quote": "Android mobile application"
+  },
+  "other_requirements": [
+   {
+    "value": "manage candidates enrolling in job projects for international markets",
+    "quote": "manage candidates enrolling in job projects for international markets"
+   },
+   {
+    "value": "first version focuses on candidate registration and profile assessment",
+    "quote": "The first version should focus primarily on candidate registration and profile assessment"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R30",
+  "budget": {
+   "value": "A$500",
+   "kind": "max",
+   "quote": "Under A$500 fixed price for the first version (MVP)"
+  },
+  "platform": {
+   "value": "ios",
+   "quote": "experienced iOS developer"
+  },
+  "other_requirements": [
+   {
+    "value": "data/API subscription costs paid separately by client, monthly costs stated in bid",
+    "quote": "Data/API subscription costs are separate and paid by me directly"
+   }
+  ],
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R31",
+  "project_type": {
+   "value": "design",
+   "quote": "I need a modern and simple logo"
+  },
+  "design_direction": {
+   "value": [
+    "modern",
+    "simple",
+    "clear",
+    "visually strong"
+   ],
+   "quote": "modern and simple logo"
+  },
+  "other_requirements": [
+   {
+    "value": "logo includes business name and slogan",
+    "quote": "featuring my business name and slogan"
+   },
+   {
+    "value": "final logo in high-resolution files for web",
+    "quote": "final logo in high-resolution files suitable for web"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R32",
+  "project_type": {
+   "value": "design",
+   "quote": "bold, eye-catching logo"
+  },
+  "design_direction": {
+   "value": [
+    "bold",
+    "eye-catching",
+    "clear",
+    "memorable"
+   ],
+   "quote": "bold, eye-catching logo"
+  },
+  "other_requirements": [
+   {
+    "value": "combine a symbol or icon with brand name",
+    "quote": "combines a symbol or icon with my brand name"
+   },
+   {
+    "value": "final logo in high-resolution, web-ready formats",
+    "quote": "final logo in high-resolution, web-ready formats"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R33",
+  "project_type": {
+   "value": "design",
+   "quote": "I need to make a logo for my business"
+  },
+  "design_direction": {
+   "value": [
+    "western",
+    "neutral colours"
+   ],
+   "quote": "western but neutral colours"
+  },
+  "other_requirements": [
+   {
+    "value": "business is Wild Outlaw Goods, handmade sewn bags, female owned, western inspired",
+    "quote": "Wild Outlaw Goods where i sell handmade sewn makeup bags"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R34",
+  "project_type": {
+   "value": "design",
+   "quote": "I need a unique logo"
+  },
+  "design_direction": {
+   "value": [
+    "unique",
+    "memorable symbol or icon"
+   ],
+   "quote": "memorable symbol or icon"
+  },
+  "other_requirements": [
+   {
+    "value": "original, polished logo for use across relevant platforms",
+    "quote": "original, polished logo"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R35",
+  "project_type": {
+   "value": "design",
+   "quote": "minimalist logo"
+  },
+  "design_direction": {
+   "value": [
+    "minimalist",
+    "simple",
+    "clean",
+    "black, white and gray"
+   ],
+   "quote": "A simple and clean design - Use of black, white, and gray color palette"
+  },
+  "other_requirements": [
+   {
+    "value": "must reflect creativity and professionalism",
+    "quote": "Must reflect creativity and professionalism"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R36",
+  "project_type": {
+   "value": "website",
+   "quote": "custom coded CMS website"
+  },
+  "platform": {
+   "value": "custom coded CMS",
+   "quote": "custom coded CMS website"
+  },
+  "other_requirements": [
+   {
+    "value": "add an SEO tool so content, videos etc can be SEOed",
+    "quote": "needs to have an SEO tool to be added"
+   },
+   {
+    "value": "SEO upgrade of the site itself",
+    "quote": "The site also needs an SEO upgrade itself"
+   },
+   {
+    "value": "fixed budget, price set by buyer",
+    "quote": "THIS JOB IS A FIXED BUDGET"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R37",
+  "project_type": {
+   "value": "website",
+   "quote": "upgrade our website to 12.0"
+  },
+  "hosting_domain": {
+   "value": "client_has",
+   "quote": "hosting requirements are ready (php, database...)"
+  },
+  "other_requirements": [
+   {
+    "value": "a few custom modules and theme",
+    "quote": "a few custom modules and theme"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null
+ },
+ {
+  "id": "R38",
+  "project_type": {
+   "value": "website",
+   "quote": "Our WordPress site needs a careful clean-up and improvement"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "WordPress, Elementor and Elementor Pro"
+  },
+  "deadline": {
+   "value": "before spring",
+   "kind": "relative",
+   "quote": "before spring"
+  },
+  "other_requirements": [
+   {
+    "value": "site uses Elementor Pro, ElementsKit Lite and Pro, Yoast SEO, UpdraftPlus",
+    "quote": "WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R39",
+  "project_type": {
+   "value": "website",
+   "quote": "complete and refine an existing website"
+  },
+  "other_requirements": [
+   {
+    "value": "improve usability and increase conversions",
+    "quote": "improve its usability, and increase conversions"
+   },
+   {
+    "value": "may include finishing incomplete pages, fixing bugs, mobile responsiveness",
+    "quote": "finishing incomplete pages and features, resolving bugs, improving mobile responsiveness"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R40",
+  "project_type": {
+   "value": "website",
+   "quote": "1 Page wordpress website"
+  },
+  "page_count": {
+   "value": 1,
+   "quote": "1 Page wordpress website"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "1 Page wordpress website"
+  },
+  "other_requirements": [
+   {
+    "value": "replicate the user interface of another of their sites",
+    "quote": "a User interface for from one of our other sites for you to kind of replicate"
+   },
+   {
+    "value": "hero section visuals already available",
+    "quote": "Hero Section (we already have the visuals)"
+   }
+  ],
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R41",
+  "project_type": {
+   "value": "website",
+   "quote": "create a professional website for my consulting services"
+  },
+  "design_direction": {
+   "value": [
+    "professional"
+   ],
+   "quote": "professional website"
+  },
+  "other_requirements": [
+   {
+    "value": "bidders send examples of work and pricing",
+    "quote": "reach out to me with examples of your work and your pricing"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R42",
+  "project_type": {
+   "value": "website",
+   "quote": "I have a Wordpress website"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "I have a Wordpress website"
+  },
+  "features": {
+   "value": [
+    "cms_editing"
+   ],
+   "quote": "get the website ‘dynamic’’ so I can update and access the website myself"
+  },
+  "other_requirements": [
+   {
+    "value": "SEO without black hat techniques",
+    "quote": "It also needs SEO, no black hat techniques"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R43",
+  "project_type": {
+   "value": "website",
+   "quote": "the website will show a calendar"
+  },
+  "other_requirements": [
+   {
+    "value": "platform tracking passive income",
+    "quote": "develop a platform tracking passive income"
+   },
+   {
+    "value": "share some functions with divvydiary.com",
+    "quote": "it will share some of the functions from divvydiary.com"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R44",
+  "project_type": {
+   "value": "website",
+   "quote": "new e-commerce website for a small UK retail business"
+  },
+  "features": {
+   "value": [
+    "ecommerce_catalog",
+    "payments",
+    "admin_dashboard"
+   ],
+   "quote": "product listings, a cart, secure checkout (Stripe/PayPal) and an easy admin area for managing products and stock"
+  },
+  "platform": {
+   "value": "any (Shopify, WooCommerce or other)",
+   "quote": "I'm happy to use Shopify, WooCommerce"
+  },
+  "design_direction": {
+   "value": [
+    "mobile-friendly"
+   ],
+   "quote": "mobile-friendly"
+  },
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R45",
+  "project_type": {
+   "value": "website",
+   "quote": "I want to start an educational website"
+  },
+  "other_requirements": [
+   {
+    "value": "revision and learning material for GCSE and A-Level students",
+    "quote": "revision and learning material for GCSE and A-Level students"
+   },
+   {
+    "value": "subjects English, History, Psychology, Sociology",
+    "quote": "English, History, Psychology, and Sociology"
+   },
+   {
+    "value": "each subject in its own area",
+    "quote": "divide each subject into it's own area on the website"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R46",
+  "project_type": {
+   "value": "website",
+   "quote": "speed up my website"
+  },
+  "other_requirements": [
+   {
+    "value": "freelancer with years of experience",
+    "quote": "freelancer with years of experience"
+   },
+   {
+    "value": "UK based",
+    "quote": "UK based"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R47",
+  "project_type": {
+   "value": "website",
+   "quote": "redesign and improve the website of our coffee shop"
+  },
+  "design_direction": {
+   "value": [
+    "modern",
+    "visually appealing",
+    "user-friendly"
+   ],
+   "quote": "modern, visually appealing, and user-friendly website"
+  },
+  "other_requirements": [
+   {
+    "value": "coffee shop based in Frankfurt am Main, Germany",
+    "quote": "coffee shop based in Frankfurt am Main, Germany"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R48",
+  "project_type": {
+   "value": "web_app",
+   "quote": "I have a wordpress web application"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "wordpress web application"
+  },
+  "other_requirements": [
+   {
+    "value": "fix the Job Board plugin",
+    "quote": "I need somebody to fix the Plugin"
+   },
+   {
+    "value": "currently must enter complete details manually on both Plugin and Theme page",
+    "quote": "enter the complete details manually on both Plugin and Theme page"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R49",
+  "project_type": {
+   "value": "website",
+   "quote": "new/revised pages for our website"
+  },
+  "page_count": {
+   "value": 6,
+   "quote": "Approx 6 new or revised pages"
+  },
+  "platform": {
+   "value": "umbraco",
+   "quote": "Must be able to show Umbraco extensive experience"
+  },
+  "features": {
+   "value": [
+    "other:video_image_uploads"
+   ],
+   "quote": "incl video and image uploads"
+  },
+  "other_requirements": [
+   {
+    "value": "basic design done, needs replicating on site",
+    "quote": "basic design done but just needs to be replicated and created on our site"
+   }
+  ],
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R50",
+  "project_type": {
+   "value": "web_app",
+   "quote": "very simple, clean web application to store and manage our client list"
+  },
+  "features": {
+   "value": [
+    "login_accounts",
+    "search",
+    "other:client_records_crud"
+   ],
+   "quote": "Simple login page for admin/managers. • Ability to add, edit, search, and delete client records"
+  },
+  "design_direction": {
+   "value": [
+    "simple",
+    "clean"
+   ],
+   "quote": "very simple, clean web application"
+  },
+  "other_requirements": [
+   {
+    "value": "Phase 1 of a custom CRM",
+    "quote": "Phase 1 of a custom CRM"
+   },
+   {
+    "value": "client record fields Name, Phone, Email, Notes, Status",
+    "quote": "Name, Phone, Email, Notes, Status"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R51",
+  "project_type": {
+   "value": "website",
+   "quote": "redevelop it as a static web"
+  },
+  "platform": {
+   "value": "wordpress (ideally, a CMS)",
+   "quote": "ideally in a CMS such as wordpress"
+  },
+  "other_requirements": [
+   {
+    "value": "updated content and structure",
+    "quote": "Will have updated content and structure"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R52",
+  "project_type": {
+   "value": "website",
+   "quote": "full redevelopment of"
+  },
+  "features": {
+   "value": [
+    "online_ordering",
+    "other:browse_menu",
+    "other:restaurant_details"
+   ],
+   "quote": "browse the menu, view restaurant details, order food online for delivery or collection"
+  },
+  "design_direction": {
+   "value": [
+    "completely new",
+    "modern",
+    "eye-catching"
+   ],
+   "quote": "completely new, modern, eye-catching look"
+  },
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R53",
+  "content_owner": {
+   "value": "client",
+   "quote": "I supply layouts, images, and text"
+  },
+  "other_requirements": [
+   {
+    "value": "8 segments, sample screenshots provided, raw text and assets available",
+    "quote": "I am uploading the 8 segments samples here"
+   },
+   {
+    "value": "wants a firm, solid price",
+    "quote": "firm this job up and get a solid price"
+   }
+  ],
+  "project_type": null,
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R54",
+  "project_type": {
+   "value": "web_app",
+   "quote": "confidential web application"
+  },
+  "features": {
+   "value": [
+    "api_integration",
+    "login_accounts"
+   ],
+   "quote": "third-party APi integration, secure user accounts"
+  },
+  "other_requirements": [
+   {
+    "value": "privacy-focused verification",
+    "quote": "privacy- focused verification"
+   },
+   {
+    "value": "bidders share examples of similar work",
+    "quote": "Please share examples of your similar work"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R55",
+  "project_type": {
+   "value": "website",
+   "quote": "i need a website that does not cost money every month"
+  },
+  "features": {
+   "value": [
+    "other:sell_courses",
+    "other:video_pdf_mp3_content"
+   ],
+   "quote": "sell courses that includes video, pdf's and mp3's"
+  },
+  "other_requirements": [
+   {
+    "value": "no recurring monthly cost",
+    "quote": "does not cost money every month"
+   },
+   {
+    "value": "stream videos from YouTube or somewhere free",
+    "quote": "stream the videos from youtube or somewhere else free"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R56",
+  "project_type": {
+   "value": "website",
+   "quote": "complete my recording and rehearsal studio and music agency website"
+  },
+  "platform": {
+   "value": "wordpress, astra, spectra",
+   "quote": "The website is already set up with WordPress, Astra and Spectra"
+  },
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R57",
+  "project_type": {
+   "value": "mobile_app",
+   "quote": "Full-Stack Mobile App Developer to build an AI-enabled healthcare application from scratch"
+  },
+  "platform": {
+   "value": "android, flutter or react native",
+   "quote": "Android, Flutter or React Native development"
+  },
+  "other_requirements": [
+   {
+    "value": "backend, REST APIs and databases",
+    "quote": "Backend development, REST APIs and databases"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R58",
+  "project_type": {
+   "value": "website",
+   "quote": "create a Model United Nations (MUN) registration website"
+  },
+  "features": {
+   "value": [
+    "payments",
+    "other:registration"
+   ],
+   "quote": "user-friendly registration system and integrate a secure payment gateway for processing fees"
+  },
+  "page_count": null,
+  "pages": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "platform": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null,
+  "other_requirements": []
+ },
+ {
+  "id": "R59",
+  "project_type": {
+   "value": "other",
+   "quote": "AI-powered lead generation and marketing automation system"
+  },
+  "platform": {
+   "value": "n8n or similar automation tools",
+   "quote": "using n8n or similar automation tools"
+  },
+  "other_requirements": [
+   {
+    "value": "automate lead collection and AI-based lead analysis",
+    "quote": "automate lead collection, perform AI-based lead analysis"
+   },
+   {
+    "value": "store data in Google Sheets",
+    "quote": "store data in Google Sheets"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "content_owner": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null,
+  "hosting_domain": null
+ },
+ {
+  "id": "R60",
+  "project_type": {
+   "value": "website",
+   "quote": "update two WordPress websites"
+  },
+  "platform": {
+   "value": "wordpress",
+   "quote": "two WordPress websites"
+  },
+  "content_owner": {
+   "value": "client",
+   "quote": "with the provided data"
+  },
+  "hosting_domain": {
+   "value": "other",
+   "quote": "making the sites live on cPanel"
+  },
+  "other_requirements": [
+   {
+    "value": "update images and text on two sites",
+    "quote": "image and text updates"
+   }
+  ],
+  "page_count": null,
+  "pages": null,
+  "features": null,
+  "deadline": null,
+  "budget": null,
+  "design_direction": null,
+  "done_criteria": null,
+  "revisions": null
+ }
+]

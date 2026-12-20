@@ -1,0 +1,417 @@
+[
+ {
+  "n": 1,
+  "verdict": "supported",
+  "reason": "Lead automation/reporting system; not a site or app"
+ },
+ {
+  "n": 2,
+  "verdict": "supported",
+  "reason": "'create an account' stated"
+ },
+ {
+  "n": 3,
+  "verdict": "supported",
+  "reason": "Browse products, cart, purchase stated"
+ },
+ {
+  "n": 4,
+  "verdict": "supported",
+  "reason": "Hires WordPress developer to develop the website"
+ },
+ {
+  "n": 5,
+  "verdict": "supported",
+  "reason": "Existing website to fix"
+ },
+ {
+  "n": 6,
+  "verdict": "supported",
+  "reason": "'my WordPress website' stated"
+ },
+ {
+  "n": 7,
+  "verdict": "supported",
+  "reason": "Online booking of services/appointments stated"
+ },
+ {
+  "n": 8,
+  "verdict": "supported",
+  "reason": "'build new website' stated"
+ },
+ {
+  "n": 9,
+  "verdict": "supported",
+  "reason": "'mobile-friendly design' stated"
+ },
+ {
+  "n": 10,
+  "verdict": "supported",
+  "reason": "Live Wix website stated"
+ },
+ {
+  "n": 11,
+  "verdict": "partly",
+  "reason": "Urgency stated; 'immediate' is vague, no actual date"
+ },
+ {
+  "n": 12,
+  "verdict": "supported",
+  "reason": "Wix stated"
+ },
+ {
+  "n": 13,
+  "verdict": "supported",
+  "reason": "Website or landing page, both web"
+ },
+ {
+  "n": 14,
+  "verdict": "supported",
+  "reason": "Order cookies online stated"
+ },
+ {
+  "n": 15,
+  "verdict": "supported",
+  "reason": "'polished' stated"
+ },
+ {
+  "n": 16,
+  "verdict": "supported",
+  "reason": "'mobile-friendly' stated"
+ },
+ {
+  "n": 17,
+  "verdict": "supported",
+  "reason": "Register and log in stated"
+ },
+ {
+  "n": 18,
+  "verdict": "supported",
+  "reason": "Improve existing website"
+ },
+ {
+  "n": 19,
+  "verdict": "supported",
+  "reason": "'a website' stated"
+ },
+ {
+  "n": 20,
+  "verdict": "supported",
+  "reason": "Search/filter listed in text; cited quote is wrong"
+ },
+ {
+  "n": 21,
+  "verdict": "supported",
+  "reason": "'website or online page' stated"
+ },
+ {
+  "n": 22,
+  "verdict": "supported",
+  "reason": "'a website' stated"
+ },
+ {
+  "n": 23,
+  "verdict": "supported",
+  "reason": "Recreate four-page website stated"
+ },
+ {
+  "n": 24,
+  "verdict": "supported",
+  "reason": "Current platform stated, correctly left unnamed"
+ },
+ {
+  "n": 25,
+  "verdict": "supported",
+  "reason": "Ecommerce website stated"
+ },
+ {
+  "n": 26,
+  "verdict": "supported",
+  "reason": "'Product search and filters' stated"
+ },
+ {
+  "n": 27,
+  "verdict": "supported",
+  "reason": "'Customer accounts' in text; cited quote is wrong"
+ },
+ {
+  "n": 28,
+  "verdict": "supported",
+  "reason": "Online store stated"
+ },
+ {
+  "n": 29,
+  "verdict": "supported",
+  "reason": "Private client portal implies login"
+ },
+ {
+  "n": 30,
+  "verdict": "supported",
+  "reason": "'intuitive' stated"
+ },
+ {
+  "n": 31,
+  "verdict": "supported",
+  "reason": "'sharp' stated"
+ },
+ {
+  "n": 32,
+  "verdict": "supported",
+  "reason": "'my Android app' stated"
+ },
+ {
+  "n": 33,
+  "verdict": "not_supported",
+  "reason": "'App' only; mobile vs web left open"
+ },
+ {
+  "n": 34,
+  "verdict": "supported",
+  "reason": "Choose date/time slots stated"
+ },
+ {
+  "n": 35,
+  "verdict": "supported",
+  "reason": "Payment system in text; cited quote is wrong"
+ },
+ {
+  "n": 36,
+  "verdict": "supported",
+  "reason": "Android mobile application stated"
+ },
+ {
+  "n": 37,
+  "verdict": "supported",
+  "reason": "Android stated"
+ },
+ {
+  "n": 38,
+  "verdict": "supported",
+  "reason": "iOS developer to build the app"
+ },
+ {
+  "n": 39,
+  "verdict": "supported",
+  "reason": "Logo is a design job"
+ },
+ {
+  "n": 40,
+  "verdict": "supported",
+  "reason": "'eye-catching' stated"
+ },
+ {
+  "n": 41,
+  "verdict": "supported",
+  "reason": "'memorable' in text; cited quote is wrong"
+ },
+ {
+  "n": 42,
+  "verdict": "supported",
+  "reason": "'bold' stated"
+ },
+ {
+  "n": 43,
+  "verdict": "supported",
+  "reason": "Logo is a design job"
+ },
+ {
+  "n": 44,
+  "verdict": "supported",
+  "reason": "'neutral colours' stated; claim string truncated"
+ },
+ {
+  "n": 45,
+  "verdict": "supported",
+  "reason": "'western inspired' and 'western' colours stated"
+ },
+ {
+  "n": 46,
+  "verdict": "supported",
+  "reason": "'unique logo' in text; cited quote is wrong"
+ },
+ {
+  "n": 47,
+  "verdict": "supported",
+  "reason": "Custom CMS website stated"
+ },
+ {
+  "n": 48,
+  "verdict": "supported",
+  "reason": "Upgrade our website stated"
+ },
+ {
+  "n": 49,
+  "verdict": "partly",
+  "reason": "Hosting ready stated; domain not mentioned"
+ },
+ {
+  "n": 50,
+  "verdict": "supported",
+  "reason": "'before spring' stated as timeframe"
+ },
+ {
+  "n": 51,
+  "verdict": "supported",
+  "reason": "WordPress site stated"
+ },
+ {
+  "n": 52,
+  "verdict": "supported",
+  "reason": "Existing website to complete"
+ },
+ {
+  "n": 53,
+  "verdict": "supported",
+  "reason": "1 page WordPress website stated"
+ },
+ {
+  "n": 54,
+  "verdict": "supported",
+  "reason": "'1 Page' stated"
+ },
+ {
+  "n": 55,
+  "verdict": "supported",
+  "reason": "WordPress stated"
+ },
+ {
+  "n": 56,
+  "verdict": "supported",
+  "reason": "WordPress website stated"
+ },
+ {
+  "n": 57,
+  "verdict": "supported",
+  "reason": "WordPress stated"
+ },
+ {
+  "n": 58,
+  "verdict": "supported",
+  "reason": "Wants to update site themselves"
+ },
+ {
+  "n": 59,
+  "verdict": "supported",
+  "reason": "'the website will show' stated"
+ },
+ {
+  "n": 60,
+  "verdict": "supported",
+  "reason": "E-commerce website stated"
+ },
+ {
+  "n": 61,
+  "verdict": "supported",
+  "reason": "'mobile-friendly' stated"
+ },
+ {
+  "n": 62,
+  "verdict": "supported",
+  "reason": "Educational website stated"
+ },
+ {
+  "n": 63,
+  "verdict": "supported",
+  "reason": "Speed up my website"
+ },
+ {
+  "n": 64,
+  "verdict": "supported",
+  "reason": "Redesign coffee shop website stated"
+ },
+ {
+  "n": 65,
+  "verdict": "supported",
+  "reason": "Literally 'wordpress web application'"
+ },
+ {
+  "n": 66,
+  "verdict": "supported",
+  "reason": "WordPress stated"
+ },
+ {
+  "n": 67,
+  "verdict": "partly",
+  "reason": "Bid qualification; site platform implied, not stated"
+ },
+ {
+  "n": 68,
+  "verdict": "partly",
+  "reason": "Ambiguous: page media content vs upload feature"
+ },
+ {
+  "n": 69,
+  "verdict": "supported",
+  "reason": "Static web/CMS stated"
+ },
+ {
+  "n": 70,
+  "verdict": "supported",
+  "reason": "New website redevelopment stated"
+ },
+ {
+  "n": 71,
+  "verdict": "supported",
+  "reason": "Order food online stated"
+ },
+ {
+  "n": 72,
+  "verdict": "supported",
+  "reason": "'I supply layouts, images, and text'"
+ },
+ {
+  "n": 73,
+  "verdict": "supported",
+  "reason": "Web application stated"
+ },
+ {
+  "n": 74,
+  "verdict": "supported",
+  "reason": "Third-party API integration stated"
+ },
+ {
+  "n": 75,
+  "verdict": "supported",
+  "reason": "Secure user accounts stated"
+ },
+ {
+  "n": 76,
+  "verdict": "supported",
+  "reason": "'I need a website' stated"
+ },
+ {
+  "n": 77,
+  "verdict": "supported",
+  "reason": "WordPress website redesign stated"
+ },
+ {
+  "n": 78,
+  "verdict": "supported",
+  "reason": "Mobile app developer to build application"
+ },
+ {
+  "n": 79,
+  "verdict": "supported",
+  "reason": "Registration website stated"
+ },
+ {
+  "n": 80,
+  "verdict": "supported",
+  "reason": "Automation system, not a site or app"
+ },
+ {
+  "n": 81,
+  "verdict": "supported",
+  "reason": "Stated with 'or similar' kept"
+ },
+ {
+  "n": 82,
+  "verdict": "supported",
+  "reason": "Two WordPress websites stated"
+ },
+ {
+  "n": 83,
+  "verdict": "supported",
+  "reason": "WordPress stated"
+ }
+]

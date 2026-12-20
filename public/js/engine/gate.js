@@ -1,0 +1,343 @@
+// The deterministic gate. Model output is untrusted input to this code.
+// 1) every quote must exist in a client line, 2) two independent readings must agree
+// (the Support Check), 3) floor rules demote vague, hedged or relative wording at phrase level,
+// 4) contradictions become Unclear, 5) the decision pack turns unsettled decisions into Missing.
+
+import { mask } from './mask.js';
+import { parseThread, clientRanges, inRanges, guessMine } from './thread.js';
+import { findQuote } from './quotes.js';
+import { findFloor, WHY, isBidder, keywordType, looksLikeProject, slotFromContext } from './lexicon.js';
+import { agree, singleValueKey } from './canon.js';
+import { PACKS, TYPE_LABEL, SLOT_LABEL } from './packs.js';
+import { sanitizeReading } from './contract.js';
+import { rulesRead } from './rules_reader.js';
+import { contentTokens, jaccard, spanOverlap, hash, norm } from './text.js';
+
+export const ENGINE_VERSION = '2.0.0';
+
+const CONTAMINATING = new Set(['relative_time', 'hedge', 'approx', 'alternative', 'delegation']);
+const SINGLE_VALUED = ['budget', 'deadline', 'pages', 'revisions'];
+const NOT_SCOPE = new Set(['bidder']);
+const APP_WORD = /\bapps?\b|\bapplication\b/i;
+const PLATFORM_WORDS = /\b(android|ios|iphone|ipad|play ?store|app ?store|mobile|phone|smartphones?|web ?apps?|webapp|web application|website|web ?site|browser|pwa|flutter|react native|kotlin|swift|desktop|windows|macos)\b/i;
+
+/** Everything about the pasted text that does not depend on the readers. */
+export function prepare(text, mine) {
+  const thread = parseThread(text);
+  const mineList = mine ?? guessMine(thread);
+  const ranges = clientRanges(thread, mineList);
+  const m = mask(text);
+  const acceptMasked = (s, e) => {
+    const [os, oe] = m.toOriginal(s, e);
+    return inRanges(ranges, os, oe);
+  };
+  const speakers = thread.isThread
+    ? { client: thread.speakers.map((s) => s.name).filter((n) => !mineList.includes(n)), mine: mineList }
+    : null;
+  return { text, thread, mine: mineList, ranges, m, acceptMasked, speakers };
+}
+
+function scopeSlotFor(type) {
+  if (type === 'website') return 'pages';
+  if (type === 'logo_branding' || type === 'other') return 'deliverables';
+  return 'features';
+}
+
+/** Expand a span to a readable quote: up to `n` words either side, inside one sentence/line. */
+function contextQuote(t, s, e, n = 3) {
+  let a = s, b = e;
+  const sentStart = Math.max(t.lastIndexOf('.', s - 1), t.lastIndexOf('\n', s - 1), t.lastIndexOf('!', s - 1), t.lastIndexOf('?', s - 1)) + 1;
+  const nextStop = t.slice(e).search(/[.!?\n]/);
+  const sentEnd = nextStop === -1 ? t.length : e + nextStop;
+  for (let k = 0; k < n; k++) {
+    const prev = t.slice(sentStart, a).search(/\S+\s*$/);
+    if (prev === -1) break;
+    a = sentStart + prev;
+  }
+  for (let k = 0; k < n; k++) {
+    const rest = t.slice(b, sentEnd);
+    const mm = rest.match(/^\s*\S+/);
+    if (!mm) break;
+    b += mm[0].length;
+  }
+  while (a < s && /\s/.test(t[a])) a++;
+  while (b > e && /[\s,;:]/.test(t[b - 1])) b--;
+  return [a, b];
+}
+
+function sentenceAround(t, s, e) {
+  const a = Math.max(t.lastIndexOf('.', s - 1), t.lastIndexOf('\n', s - 1)) + 1;
+  const nx = t.slice(e).search(/[.\n]/);
+  return t.slice(a, nx === -1 ? t.length : e + nx);
+}
+
+/** Verify one reading's points: quote exists, in a client line. */
+function verify(reading, reader, prep, stats) {
+  const out = [];
+  const t = prep.m.masked;
+  for (const p of reading.points) {
+    let loc = p.start != null ? { start: p.start, end: p.end, how: 'rule' } : findQuote(t, p.quote, prep.acceptMasked);
+    if (!loc) {
+      if (findQuote(t, p.quote)) stats.notClientLine[reader] = (stats.notClientLine[reader] || 0) + 1;
+      else stats.unverified[reader] = (stats.unverified[reader] || 0) + 1;
+      continue;
+    }
+    let slot = p.slot;
+    if (slot !== 'project' && slot !== 'budget' && slot !== 'bidder') {
+      const sentStart = Math.max(t.lastIndexOf('\n', loc.start - 1), t.lastIndexOf('.', loc.start - 1), t.lastIndexOf('!', loc.start - 1), t.lastIndexOf('?', loc.start - 1)) + 1;
+      const ctx = t.slice(Math.max(sentStart, loc.start - 40), loc.end);
+      if (isBidder(ctx)) slot = 'bidder';
+    }
+    out.push({ reader, slot, value: p.value, quote: t.slice(loc.start, loc.end), ms: [loc.start, loc.end], how: loc.how });
+  }
+  stats.verified[reader] = out.length;
+  return out;
+}
+
+/** Pair points of two readings that talk about the same thing. */
+function pairUp(X, Y) {
+  const cands = [];
+  X.forEach((x, i) => Y.forEach((y, j) => {
+    if (x.slot !== y.slot) return;
+    const ov = spanOverlap(x.ms, y.ms);
+    const sim = jaccard(contentTokens(x.value), contentTokens(y.value));
+    if (ov >= 0.3 || (ov > 0 && sim >= 0.5) || (sim >= 0.8 && x.slot !== 'other')) cands.push({ i, j, score: ov + sim });
+  }));
+  cands.sort((a, b) => b.score - a.score);
+  const usedX = new Set(), usedY = new Set(), pairs = [];
+  for (const c of cands) {
+    if (usedX.has(c.i) || usedY.has(c.j)) continue;
+    usedX.add(c.i); usedY.add(c.j);
+    pairs.push([X[c.i], Y[c.j]]);
+  }
+  return { pairs, onlyX: X.filter((_, i) => !usedX.has(i)), onlyY: Y.filter((_, j) => !usedY.has(j)) };
+}
+
+const READER_NAME = { A: 'Reader A', B: 'Reader B', R: 'the rule reader' };
+
+/**
+ * @param {object} args
+ * @param {string} args.text original pasted text
+ * @param {{A?: {model: string, reading: any}, B?: {model: string, reading: any}}} [args.readings]
+ * @param {'ai'|'rules'} [args.mode]
+ * @param {string[]} [args.mine] speakers who are the freelancer
+ * @param {boolean} [args.force] analyse even if it does not look like a project request
+ */
+export function analyze({ text, readings = {}, mode = 'ai', mine, force = false }) {
+  const prep = prepare(text, mine);
+  const t = prep.m.masked;
+  const stats = { verified: {}, unverified: {}, notClientLine: {}, agreed: 0, differ: 0, single: 0 };
+  const banners = [];
+
+  // --- which readings take part
+  const ai = [];
+  if (mode === 'ai') {
+    for (const k of ['A', 'B']) {
+      const r = readings[k];
+      const rd = r && sanitizeReading(r.reading);
+      if (rd) ai.push({ key: k, model: r.model || k, reading: rd });
+    }
+    if (ai.length === 2 && ai[0].model === ai[1].model) {
+      banners.push({ level: 'warn', text: 'Both readings came from the same model, so they are not independent. Nothing is marked Confirmed without your check.' });
+      ai.pop();
+    }
+  }
+  const rules = rulesRead(t, prep.acceptMasked);
+  let effectiveMode = mode;
+  let X, Y, xKey, yKey;
+  if (mode === 'rules' || ai.length === 0) {
+    if (mode === 'ai') banners.push({ level: 'warn', text: 'The AI readers did not answer, so this is a rules-only reading. Only exact patterns (numbers, money, dates, named platforms and features) can be Confirmed. Check every line.' });
+    effectiveMode = 'rules';
+  } else if (ai.length === 1) {
+    banners.push({ level: 'warn', text: `${READER_NAME[ai[0].key === 'A' ? 'B' : 'A']} did not answer. The rule reader stood in as the second reading, so more lines need your check.` });
+    effectiveMode = 'single';
+  }
+
+  const typeVotes = ai.map((r) => r.reading.project_type).filter((x) => x && x !== 'other');
+  const clientText = prep.ranges.map(([a, b]) => text.slice(a, b)).join('\n');
+  const kw = keywordType(clientText);
+  let type = typeVotes.length === 2 && typeVotes[0] === typeVotes[1] ? typeVotes[0] : (kw || typeVotes[0] || 'other');
+  if (type === 'app' && typeVotes.some((v) => v === 'mobile_app' || v === 'web_app') && typeVotes.every((v) => v === typeVotes[0])) type = typeVotes[0];
+  // "app" alone never settles phone app vs web app, even if both readers assume one
+  const appAmbiguous = APP_WORD.test(clientText) && !PLATFORM_WORDS.test(clientText) && ['app', 'mobile_app', 'web_app'].includes(type);
+  if (appAmbiguous) type = 'app';
+
+  // --- not-a-project gate
+  const rulesSay = looksLikeProject(clientText);
+  const aiNo = ai.length > 0 && ai.every((r) => r.reading.is_project_request === false);
+  const isProject = force || (effectiveMode === 'rules' ? rulesSay.ok : !(aiNo && (ai.length === 2 || !rulesSay.ok)));
+
+  // --- verify and pair
+  const items = [];
+  const push = (it) => {
+    it.id = hash(`${it.label}|${it.slot}|${it.ms?.[0]}|${it.ms?.[1]}|${it.value}|${items.length}`);
+    if (it.ms) it.span = prep.m.toOriginal(it.ms[0], it.ms[1]);
+    items.push(it);
+    return it;
+  };
+
+  if (effectiveMode === 'rules') {
+    for (const p of verify(rules, 'R', prep, stats)) {
+      push({ label: NOT_SCOPE.has(p.slot) ? 'bidder' : 'confirmed', slot: p.slot, value: p.value, quote: p.quote, ms: p.ms, readers: ['R'], tag: 'client' });
+    }
+  } else {
+    xKey = ai[0].key;
+    X = verify(ai[0].reading, xKey, prep, stats);
+    if (ai.length === 2) { yKey = ai[1].key; Y = verify(ai[1].reading, yKey, prep, stats); }
+    else { yKey = 'R'; Y = verify(rules, 'R', prep, stats); }
+    const { pairs, onlyX, onlyY } = pairUp(X, Y);
+    for (const [x, y] of pairs) {
+      const a = agree(x.slot, x, y);
+      const short = x.quote.length <= y.quote.length ? x : y;
+      const value = contentTokens(x.value).length <= contentTokens(y.value).length || yKey === 'R' ? x.value : y.value;
+      if (NOT_SCOPE.has(x.slot)) { push({ label: 'bidder', slot: x.slot, value: x.value, quote: short.quote, ms: short.ms, readers: [xKey, yKey] }); continue; }
+      if (a.agree) {
+        stats.agreed++;
+        push({ label: 'confirmed', slot: x.slot, value, quote: short.quote, ms: short.ms, readers: [xKey, yKey], tag: 'client' });
+      } else {
+        stats.differ++;
+        const ms = [Math.min(x.ms[0], y.ms[0]), Math.max(x.ms[1], y.ms[1])];
+        push({ label: 'check', slot: x.slot, value: x.value, alt: y.value, quote: t.slice(ms[0], ms[1]), ms, readers: [xKey, yKey],
+          why: `The two readings differ: "${x.value}" vs "${y.value}".` });
+      }
+    }
+    let leftovers = [...onlyX, ...onlyY];
+    if (yKey !== 'R') {
+      // A point only one AI reader found can still be confirmed if the rule reader read the same thing
+      // from an exact pattern (a number, an amount, a date, a named platform or feature).
+      const R = verify(rules, 'R', prep, stats);
+      const { pairs: rp, onlyX: rest } = pairUp(leftovers, R);
+      for (const [x, r] of rp) {
+        if (NOT_SCOPE.has(x.slot)) { push({ label: 'bidder', slot: x.slot, value: x.value, quote: x.quote, ms: x.ms, readers: [x.reader, 'R'] }); continue; }
+        if (agree(x.slot, x, r).agree) {
+          stats.agreed++; stats.agreedWithRules = (stats.agreedWithRules || 0) + 1;
+          push({ label: 'confirmed', slot: x.slot, value: x.value, quote: x.quote, ms: x.ms, readers: [x.reader, 'R'], tag: 'client' });
+        } else {
+          stats.differ++;
+          push({ label: 'check', slot: x.slot, value: x.value, alt: r.value, quote: x.quote, ms: x.ms, readers: [x.reader, 'R'],
+            why: `${READER_NAME[x.reader]} and the rule reader differ: "${x.value}" vs "${r.value}".` });
+        }
+      }
+      leftovers = rest;
+    }
+    for (const p of leftovers) {
+      if (NOT_SCOPE.has(p.slot)) { push({ label: 'bidder', slot: p.slot, value: p.value, quote: p.quote, ms: p.ms, readers: [p.reader] }); continue; }
+      stats.single++;
+      push({ label: 'check', slot: p.slot, value: p.value, quote: p.quote, ms: p.ms, readers: [p.reader],
+        why: `Only ${READER_NAME[p.reader]} found this, so it was not confirmed.` });
+    }
+  }
+
+  // --- floor rules at phrase level
+  const scopeSlot = scopeSlotFor(type === 'app' ? 'mobile_app' : type);
+  const floorHits = findFloor(t).filter((h) => prep.acceptMasked(h.start, h.end));
+  const seen = new Map();
+  for (const h of floorHits) {
+    const phraseN = norm(h.phrase);
+    const covering = items.filter((it) => it.ms && it.label !== 'bidder' && it.ms[0] <= h.start && it.ms[1] >= h.end);
+    if (items.some((it) => it.label === 'bidder' && it.ms && it.ms[0] <= h.start && it.ms[1] >= h.end)) continue;
+    let used = false;
+    for (const it of covering) {
+      const valueHas = norm(it.value).includes(phraseN);
+      if (it.label === 'check') {
+        // a lone vague word is Unclear whether or not the readers agreed on it
+        const rest = norm(it.value).replace(phraseN, ' ');
+        if (valueHas && !contentTokens(rest).length) { it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true; }
+        continue;
+      }
+      if (it.label !== 'confirmed') continue;
+      const near = (it.ms[1] - it.ms[0] <= 60) || valueHas;
+      if (CONTAMINATING.has(h.kind) && near) {
+        it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true;
+      } else if (valueHas) {
+        // phrase-level split: "modern website" -> "website" stays, "modern" becomes its own Unclear item
+        const rest = it.value.replace(new RegExp(h.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '').replace(/\s{2,}/g, ' ').trim();
+        if (contentTokens(rest).length) it.value = rest;
+        else { it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true; }
+      }
+    }
+    if (used) continue;
+    const sentence = sentenceAround(t, h.start, h.end);
+    let slot = h.slot || covering[0]?.slot || slotFromContext(sentence) || 'other';
+    if (h.kind === 'relative_time') {
+      const ctx = slotFromContext(sentence.replace(h.phrase, ' '));
+      const deadlineCue = /\b(need|needs|want|deliver\w*|done|ready|live|launch|complete\w*|finish\w*|deadline|by|before|time|timeline|start)\b/i.test(sentence);
+      if (ctx && ctx !== 'deadline' && !deadlineCue) slot = ctx;
+    }
+    if (slot === 'scope') slot = scopeSlot;
+    const key = `${slot}|${phraseN}`;
+    if (seen.has(key)) { seen.get(key).count++; continue; }
+    const [a, b] = contextQuote(t, h.start, h.end);
+    const it = push({ label: 'unclear', slot, value: h.phrase, quote: t.slice(a, b), ms: [a, b], phraseMs: [h.start, h.end], phrase: h.phrase,
+      kind: h.kind, why: WHY[h.kind](h.phrase), readers: ['rules'], count: 1 });
+    it.phraseSpan = prep.m.toOriginal(h.start, h.end);
+    seen.set(key, it);
+  }
+
+  // --- the type itself can be undecided ("website or app", "website ya app")
+  const alt = /\b(website|web ?site|site|app|application|portal|store|logo|software)\s*(?:or|ya|\/|or maybe|or an?)\s*(?:a |an )?(website|web ?site|site|app|application|portal|store|logo|software|digital product)\b/i.exec(t);
+  if (alt && prep.acceptMasked(alt.index, alt.index + alt[0].length) && alt[1].toLowerCase() !== alt[2].toLowerCase()) {
+    for (const it of items) if (it.slot === 'project' && it.label === 'confirmed' && it.ms && it.ms[0] <= alt.index + alt[0].length && it.ms[1] >= alt.index) { it.label = 'unclear'; it.why = WHY.alternative(alt[0]); }
+    if (!items.some((it) => it.slot === 'project' && it.label === 'unclear')) {
+      push({ label: 'unclear', slot: 'project', value: alt[0], quote: alt[0], ms: [alt.index, alt.index + alt[0].length], kind: 'alternative', why: WHY.alternative(alt[0]), readers: ['rules'] });
+    }
+    type = 'other';
+  }
+  if (appAmbiguous) {
+    for (const it of items) {
+      if (it.slot === 'project' && it.label === 'confirmed' && /\b(mobile|android|ios|iphone|phone|web)\b/i.test(it.value)) {
+        it.label = 'unclear'; it.kind = 'vague'; it.why = '"app" alone does not say phone app or web app.';
+      }
+    }
+  }
+  if (type === 'app' && !items.some((it) => it.slot === 'platform' && it.label === 'confirmed')) {
+    const am = /\bapp\b/i.exec(t);
+    if (am && prep.acceptMasked(am.index, am.index + 3)) {
+      push({ label: 'unclear', slot: 'platform', value: 'app', quote: 'app', ms: [am.index, am.index + 3], kind: 'vague', readers: ['rules'],
+        why: '"app" alone does not say phone app or web app.' });
+    }
+  }
+
+  // --- contradictions in single-valued slots
+  for (const slot of SINGLE_VALUED) {
+    const group = items.filter((it) => it.slot === slot && it.label === 'confirmed');
+    const keys = new Map();
+    for (const it of group) { const k = singleValueKey(slot, it.value, it.quote); if (k) keys.set(k, it); }
+    if (keys.size >= 2) {
+      const [a, b] = [...keys.values()];
+      for (const it of group) { it.label = 'unclear'; it.kind = 'contradiction'; it.why = WHY.contradiction(a.quote, b.quote); }
+    }
+  }
+
+  // --- vague words map onto pack slots
+  for (const it of items) if (it.slot === 'scope') it.slot = scopeSlot;
+
+  const packKey = PACKS[type] ? type : 'other';
+  const pack = PACKS[packKey];
+  return {
+    version: ENGINE_VERSION,
+    mode: effectiveMode,
+    type,
+    typeLabel: TYPE_LABEL[type] || 'Project',
+    pack,
+    items,
+    gate: { isProject, reason: isProject ? '' : (aiNo ? 'readers' : rulesSay.reason) },
+    readers: {
+      A: readings.A ? { model: readings.A.model, ok: ai.some((r) => r.key === 'A'), ms: readings.A.ms } : null,
+      B: readings.B ? { model: readings.B.model, ok: ai.some((r) => r.key === 'B'), ms: readings.B.ms } : null,
+      second: yKey || null,
+    },
+    stats,
+    banners,
+    thread: { isThread: prep.thread.isThread, format: prep.thread.format, speakers: prep.thread.speakers, mine: prep.mine },
+    masked: t,
+    maskTokens: prep.m.tokens.map((x) => ({ token: x.token, kind: x.kind })),
+    slotLabel: SLOT_LABEL,
+  };
+}
+
+/** What the API needs from the browser: masked text and who is who. */
+export function maskedForReaders(text, mine) {
+  const prep = prepare(text, mine);
+  return { masked: prep.m.masked, speakers: prep.speakers, tokens: prep.m.tokens.length };
+}

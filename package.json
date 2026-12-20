@@ -1,0 +1,13 @@
+{
+  "name": "briefready",
+  "version": "2.0.0",
+  "private": true,
+  "description": "BriefReady: paste a client request, get a brief where every confirmed line was read the same way twice.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "dev": "node dev-server.mjs",
+    "bench:replay": "node bench/replay_pilot.mjs"
+  }
+}

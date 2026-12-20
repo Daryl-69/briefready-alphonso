@@ -1,0 +1,666 @@
+[
+{
+"n": 1,
+"id": "R01",
+"field": "project_type",
+"claim": "other",
+"quote": "I need an AI-powered lead automation and reporting system",
+"text": "I need an AI-powered lead automation and reporting system that brings lead data together from Website forms and live chat, Email and spreadsheets, and Social media and advertising leads. The system should organize incoming lead information reliably and provide clear reporting and dashboards so I…"
+},
+{
+"n": 2,
+"id": "R02",
+"field": "features",
+"claim": "login_accounts",
+"quote": "Customers should be able to browse products, add items to their cart, complete purchases online, create an account, and track their orders",
+"text": "I need a user-friendly eCommerce website for selling toys and learning products for kids. Customers should be able to browse products, add items to their cart, complete purchases online, create an account, and track their orders. The website should support Credit or debit cards, PayPal or digital…"
+},
+{
+"n": 3,
+"id": "R02",
+"field": "features",
+"claim": "ecommerce_catalog",
+"quote": "Customers should be able to browse products, add items to their cart, complete purchases online, create an account, and track their orders",
+"text": "I need a user-friendly eCommerce website for selling toys and learning products for kids. Customers should be able to browse products, add items to their cart, complete purchases online, create an account, and track their orders. The website should support Credit or debit cards, PayPal or digital…"
+},
+{
+"n": 4,
+"id": "R04",
+"field": "platform",
+"claim": "wordpress",
+"quote": "freelance WordPress Developer",
+"text": "We are looking for an experienced and reliable freelance WordPress Developer to design and develop a professional, modern and fully responsive website for Swankiz Limited. The project involves creating a clean, well-structured website with an attractive design, smooth navigation and a consistent…"
+},
+{
+"n": 5,
+"id": "R05",
+"field": "project_type",
+"claim": "website",
+"quote": "my WordPress website diagnosed and fixed",
+"text": "I need my WordPress website diagnosed and fixed after updating to PHP 8.3. The whole site now shows a blank page, and I do not have an exact error message or screenshot available. Please identify the PHP 8.3 compatibility issue, whether it is caused by WordPress core, the theme, a plugin, or…"
+},
+{
+"n": 6,
+"id": "R05",
+"field": "platform",
+"claim": "wordpress",
+"quote": "my WordPress website diagnosed and fixed",
+"text": "I need my WordPress website diagnosed and fixed after updating to PHP 8.3. The whole site now shows a blank page, and I do not have an exact error message or screenshot available. Please identify the PHP 8.3 compatibility issue, whether it is caused by WordPress core, the theme, a plugin, or…"
+},
+{
+"n": 7,
+"id": "R07",
+"field": "features",
+"claim": "booking",
+"quote": "allows customers to book services or appointments online",
+"text": "I need a professional business website that allows customers to book services or appointments online. The site should clearly present my offerings, build trust in the business, and provide a smooth booking experience across desktop and mobile devices. Please create a clean, user-friendly website…"
+},
+{
+"n": 8,
+"id": "R08",
+"field": "project_type",
+"claim": "website",
+"quote": "build new website for Ritz Fashion Trendz India",
+"text": "Migrate WooCommerce store and build new website for Ritz Fashion Trendz India We want to migrate our store [login to view URL] into a new website under the brand Ritz Fashion Trendz India. We sell blouses, sarees, jewellery and shapewear. Scope New mobile-friendly design and branding Migrate…"
+},
+{
+"n": 9,
+"id": "R08",
+"field": "design_direction",
+"claim": "mobile friendly",
+"quote": "New mobile-friendly design and branding",
+"text": "Migrate WooCommerce store and build new website for Ritz Fashion Trendz India We want to migrate our store [login to view URL] into a new website under the brand Ritz Fashion Trendz India. We sell blouses, sarees, jewellery and shapewear. Scope New mobile-friendly design and branding Migrate…"
+},
+{
+"n": 10,
+"id": "R09",
+"field": "project_type",
+"claim": "website",
+"quote": "my live Wix smart wearables website",
+"text": "I need immediate updates and minor enhancements made directly in my live Wix smart wearables website to turn more existing visitors into customers. The site should remain functional and professional throughout the work. My primary audience is fitness and health-focused adults."
+},
+{
+"n": 11,
+"id": "R09",
+"field": "deadline",
+"claim": "immediate",
+"quote": "I need immediate updates",
+"text": "I need immediate updates and minor enhancements made directly in my live Wix smart wearables website to turn more existing visitors into customers. The site should remain functional and professional throughout the work. My primary audience is fitness and health-focused adults."
+},
+{
+"n": 12,
+"id": "R09",
+"field": "platform",
+"claim": "wix",
+"quote": "my live Wix smart wearables website",
+"text": "I need immediate updates and minor enhancements made directly in my live Wix smart wearables website to turn more existing visitors into customers. The site should remain functional and professional throughout the work. My primary audience is fitness and health-focused adults."
+},
+{
+"n": 13,
+"id": "R12",
+"field": "project_type",
+"claim": "website",
+"quote": "a polished, mobile-friendly website or landing page",
+"text": "I need a polished, mobile-friendly website or landing page for my cookie brand that allows customers to order cookies online. The site should showcase my brand and make it easy for customers to select from ready-made cookie boxes, add them to their order, and complete checkout."
+},
+{
+"n": 14,
+"id": "R12",
+"field": "features",
+"claim": "online_ordering",
+"quote": "allows customers to order cookies online",
+"text": "I need a polished, mobile-friendly website or landing page for my cookie brand that allows customers to order cookies online. The site should showcase my brand and make it easy for customers to select from ready-made cookie boxes, add them to their order, and complete checkout."
+},
+{
+"n": 15,
+"id": "R12",
+"field": "design_direction",
+"claim": "polished",
+"quote": "polished, mobile-friendly website",
+"text": "I need a polished, mobile-friendly website or landing page for my cookie brand that allows customers to order cookies online. The site should showcase my brand and make it easy for customers to select from ready-made cookie boxes, add them to their order, and complete checkout."
+},
+{
+"n": 16,
+"id": "R12",
+"field": "design_direction",
+"claim": "mobile friendly",
+"quote": "polished, mobile-friendly website",
+"text": "I need a polished, mobile-friendly website or landing page for my cookie brand that allows customers to order cookies online. The site should showcase my brand and make it easy for customers to select from ready-made cookie boxes, add them to their order, and complete checkout."
+},
+{
+"n": 17,
+"id": "R13",
+"field": "features",
+"claim": "login_accounts",
+"quote": "register themselves using a phone number or email, securely log in",
+"text": "I need a modern, professional, fully responsive healthcare e-report management website for MediReport, a multi-specialty clinic management and digital medical reporting platform. Patients must be able to register themselves using a phone number or email, securely log in, and access their…"
+},
+{
+"n": 18,
+"id": "R14",
+"field": "project_type",
+"claim": "website",
+"quote": "improvements to the website at [login to view URL]",
+"text": "I need improvements to the website at [login to view URL] so it clearly promotes my marketing and promotional services. The site should feel professional, attractive, and easy to navigate, with messaging that encourages visitors to contact me or request my services."
+},
+{
+"n": 19,
+"id": "R15",
+"field": "project_type",
+"claim": "website",
+"quote": "a website where I can upload music and videos for others to download",
+"text": "I'm looking for a website where I can upload music and videos for others to download. Key features: - Only I or my team can upload content - Visitors can download without creating an account - Visitors can: - Search and filter by artist, genre, or title - Stream or watch before downloading - Leave…"
+},
+{
+"n": 20,
+"id": "R15",
+"field": "features",
+"claim": "search",
+"quote": "upload music and videos for others to download",
+"text": "I'm looking for a website where I can upload music and videos for others to download. Key features: - Only I or my team can upload content - Visitors can download without creating an account - Visitors can: - Search and filter by artist, genre, or title - Stream or watch before downloading - Leave…"
+},
+{
+"n": 21,
+"id": "R16",
+"field": "project_type",
+"claim": "website",
+"quote": "a website or online page",
+"text": "I need a website or online page that clearly presents information about my business or service. The site should be easy to navigate, professional in appearance, and structured so visitors can quickly understand what I offer. Please create a clean, responsive website that works well across desktop…"
+},
+{
+"n": 22,
+"id": "R17",
+"field": "project_type",
+"claim": "website",
+"quote": "a website that presents my tour package business",
+"text": "I need a website that presents my tour package business clearly and professionally. The site should help visitors understand the services and tour packages I offer, including relevant prices. Please include clear contact details and location information so potential customers can easily get in…"
+},
+{
+"n": 23,
+"id": "R18",
+"field": "project_type",
+"claim": "website",
+"quote": "an existing four-page website recreated on my current website platform",
+"text": "I need an existing four-page website recreated on my current website platform. The finished site should closely reflect studio design and branding structure while working properly within the existing platform. Please ensure all four pages are built cleanly, are responsive across desktop and mobile…"
+},
+{
+"n": 24,
+"id": "R18",
+"field": "platform",
+"claim": "client's current website platform (not named)",
+"quote": "my current website platform",
+"text": "I need an existing four-page website recreated on my current website platform. The finished site should closely reflect studio design and branding structure while working properly within the existing platform. Please ensure all four pages are built cleanly, are responsive across desktop and mobile…"
+},
+{
+"n": 25,
+"id": "R20",
+"field": "project_type",
+"claim": "website",
+"quote": "create an ecommerce website for selling physical products directly to customers",
+"text": "I need a skilled developer to create an ecommerce website for selling physical products directly to customers. Key Requirements: - Product search and filters - Customer accounts with order tracking - Product reviews and ratings Ideal Skills and Experience: - Proven experience in building ecommerce…"
+},
+{
+"n": 26,
+"id": "R20",
+"field": "features",
+"claim": "search",
+"quote": "Product search and filters",
+"text": "I need a skilled developer to create an ecommerce website for selling physical products directly to customers. Key Requirements: - Product search and filters - Customer accounts with order tracking - Product reviews and ratings Ideal Skills and Experience: - Proven experience in building ecommerce…"
+},
+{
+"n": 27,
+"id": "R20",
+"field": "features",
+"claim": "login_accounts",
+"quote": "Product search and filters",
+"text": "I need a skilled developer to create an ecommerce website for selling physical products directly to customers. Key Requirements: - Product search and filters - Customer accounts with order tracking - Product reviews and ratings Ideal Skills and Experience: - Proven experience in building ecommerce…"
+},
+{
+"n": 28,
+"id": "R21",
+"field": "project_type",
+"claim": "website",
+"quote": "an online store for advanced technology products",
+"text": "Budget: fixed price, 3,000 maximum for the full installation, paid by milestones. About the project We are Foster Swiss SA, a company in Geneva. We want an online store for advanced technology products to be run by a team of AI agents, with a person approving only what matters: prices, refunds,…"
+},
+{
+"n": 29,
+"id": "R22",
+"field": "features",
+"claim": "login_accounts",
+"quote": "a private client portal",
+"text": "We are looking for an experienced full-stack developer to develop and improve a professional B2B/B2C website for a peptide and research products distribution company. Our goal is to develop a modern, secure, scalable, and mobile-friendly platform with a private client portal and a comprehensive…"
+},
+{
+"n": 30,
+"id": "R23",
+"field": "design_direction",
+"claim": "intuitive",
+"quote": "must feel sharp and intuitive on every screen",
+"text": "I’m building a new digital product that must feel sharp and intuitive on every screen. The project covers both a full-width, responsive website and companion mobile apps for iOS and Android, so every component needs to translate smoothly across desktop, tablet, and phone breakpoints."
+},
+{
+"n": 31,
+"id": "R23",
+"field": "design_direction",
+"claim": "sharp",
+"quote": "must feel sharp and intuitive on every screen",
+"text": "I’m building a new digital product that must feel sharp and intuitive on every screen. The project covers both a full-width, responsive website and companion mobile apps for iOS and Android, so every component needs to translate smoothly across desktop, tablet, and phone breakpoints."
+},
+{
+"n": 32,
+"id": "R26",
+"field": "platform",
+"claim": "android",
+"quote": "my Android app tested",
+"text": "I need my Android app tested before its first Google Play release. Please test it on a mix of Android phones and tablets, with the main focus on checking that all app features work correctly. I need clear feedback on any issues you find, including the device used, steps to reproduce the problem,…"
+},
+{
+"n": 33,
+"id": "R28",
+"field": "project_type",
+"claim": "mobile_app",
+"quote": "create a shopping or booking app",
+"text": "I'm looking for a skilled app developer to create a shopping or booking app focused on booking appointments or services. Key Features: - Users can choose a date and time from available slots - Integrated payment system to pay for appointments within the app - Booking reminders and notifications"
+},
+{
+"n": 34,
+"id": "R28",
+"field": "features",
+"claim": "booking",
+"quote": "Users can choose a date and time from available slots",
+"text": "I'm looking for a skilled app developer to create a shopping or booking app focused on booking appointments or services. Key Features: - Users can choose a date and time from available slots - Integrated payment system to pay for appointments within the app - Booking reminders and notifications"
+},
+{
+"n": 35,
+"id": "R28",
+"field": "features",
+"claim": "payments",
+"quote": "Users can choose a date and time from available slots",
+"text": "I'm looking for a skilled app developer to create a shopping or booking app focused on booking appointments or services. Key Features: - Users can choose a date and time from available slots - Integrated payment system to pay for appointments within the app - Booking reminders and notifications"
+},
+{
+"n": 36,
+"id": "R29",
+"field": "project_type",
+"claim": "mobile_app",
+"quote": "an Android mobile application",
+"text": "I need an Android mobile application for my organisation to manage candidates enrolling in job projects for international markets. The first version should focus primarily on candidate registration and profile assessment. Candidates should be able to create a full profile with their education,…"
+},
+{
+"n": 37,
+"id": "R29",
+"field": "platform",
+"claim": "android",
+"quote": "an Android mobile application",
+"text": "I need an Android mobile application for my organisation to manage candidates enrolling in job projects for international markets. The first version should focus primarily on candidate registration and profile assessment. Candidates should be able to create a full profile with their education,…"
+},
+{
+"n": 38,
+"id": "R30",
+"field": "platform",
+"claim": "ios",
+"quote": "experienced iOS developer",
+"text": "BUDGET: Under A$500 fixed price for the first version (MVP). Please only bid if you can deliver the core app within this budget. Data/API subscription costs are separate and paid by me directly – please state those monthly costs clearly in your bid. I want an experienced iOS developer to build an…"
+},
+{
+"n": 39,
+"id": "R32",
+"field": "project_type",
+"claim": "design",
+"quote": "a bold, eye-catching logo",
+"text": "I need a bold, eye-catching logo that combines a symbol or icon with my brand name. The design will be used primarily on my website and social media, so it should be clear, memorable, and visually strong across digital formats. Please provide the final logo in high-resolution, web-ready formats,…"
+},
+{
+"n": 40,
+"id": "R32",
+"field": "design_direction",
+"claim": "eye catching",
+"quote": "a bold, eye-catching logo",
+"text": "I need a bold, eye-catching logo that combines a symbol or icon with my brand name. The design will be used primarily on my website and social media, so it should be clear, memorable, and visually strong across digital formats. Please provide the final logo in high-resolution, web-ready formats,…"
+},
+{
+"n": 41,
+"id": "R32",
+"field": "design_direction",
+"claim": "memorable",
+"quote": "a bold, eye-catching logo",
+"text": "I need a bold, eye-catching logo that combines a symbol or icon with my brand name. The design will be used primarily on my website and social media, so it should be clear, memorable, and visually strong across digital formats. Please provide the final logo in high-resolution, web-ready formats,…"
+},
+{
+"n": 42,
+"id": "R32",
+"field": "design_direction",
+"claim": "bold",
+"quote": "a bold, eye-catching logo",
+"text": "I need a bold, eye-catching logo that combines a symbol or icon with my brand name. The design will be used primarily on my website and social media, so it should be clear, memorable, and visually strong across digital formats. Please provide the final logo in high-resolution, web-ready formats,…"
+},
+{
+"n": 43,
+"id": "R33",
+"field": "project_type",
+"claim": "design",
+"quote": "I need to make a logo for my business called Wild Outlaw Goods",
+"text": "I need to make a logo for my business called Wild Outlaw Goods where i sell handmade sewn makeup bags, bookmarks, pencil bags, tote bags, etc its a female owned western inspired business and i like to use western but neutral colours"
+},
+{
+"n": 44,
+"id": "R33",
+"field": "design_direction",
+"claim": "neutral colou",
+"quote": "western but neutral colours",
+"text": "I need to make a logo for my business called Wild Outlaw Goods where i sell handmade sewn makeup bags, bookmarks, pencil bags, tote bags, etc its a female owned western inspired business and i like to use western but neutral colours"
+},
+{
+"n": 45,
+"id": "R33",
+"field": "design_direction",
+"claim": "western",
+"quote": "western but neutral colours",
+"text": "I need to make a logo for my business called Wild Outlaw Goods where i sell handmade sewn makeup bags, bookmarks, pencil bags, tote bags, etc its a female owned western inspired business and i like to use western but neutral colours"
+},
+{
+"n": 46,
+"id": "R34",
+"field": "design_direction",
+"claim": "unique",
+"quote": "an original, polished logo",
+"text": "I need a unique logo that presents my brand clearly and leaves a lasting impression. The design should feature a memorable symbol or icon that can become recognizable as part of my brand identity. Please create an original, polished logo suitable for representing my brand across relevant platforms…"
+},
+{
+"n": 47,
+"id": "R36",
+"field": "project_type",
+"claim": "website",
+"quote": "I have a custom coded CMS website",
+"text": "THIS JOB IS A FIXED BUDGET - NO HOLDING PLACEMENTS. THE BUYER SETS THE PRICE. THE SELLER HAS THE CHOICE WHETHER TO ACCEPT. I have a custom coded CMS website which needs to have an SEO tool to be added. So content, videos etc can be SEOed. The site also needs an SEO upgrade itself."
+},
+{
+"n": 48,
+"id": "R37",
+"field": "project_type",
+"claim": "website",
+"quote": "upgrade our website to 12.0",
+"text": "as the title says : upgrade our website to 12.0 - hosting requirements are ready (php, database...). a few custom modules and theme. should be straightforward. [url]"
+},
+{
+"n": 49,
+"id": "R37",
+"field": "hosting_domain",
+"claim": "client_has",
+"quote": "hosting requirements are ready",
+"text": "as the title says : upgrade our website to 12.0 - hosting requirements are ready (php, database...). a few custom modules and theme. should be straightforward. [url]"
+},
+{
+"n": 50,
+"id": "R38",
+"field": "deadline",
+"claim": "before spring",
+"quote": "before spring",
+"text": "We are a London air conditioning and heat pump installer working with homes and commercial buildings. Our WordPress site needs a careful clean-up and improvement before spring. The site: WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus."
+},
+{
+"n": 51,
+"id": "R38",
+"field": "platform",
+"claim": "wordpress",
+"quote": "Our WordPress site",
+"text": "We are a London air conditioning and heat pump installer working with homes and commercial buildings. Our WordPress site needs a careful clean-up and improvement before spring. The site: WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus."
+},
+{
+"n": 52,
+"id": "R39",
+"field": "project_type",
+"claim": "website",
+"quote": "complete and refine an existing website",
+"text": "I’m seeking an experienced web developer to complete and refine an existing website, improve its usability, and increase conversions. The work may include finishing incomplete pages and features, resolving bugs, improving mobile responsiveness, and optimising site speed, navigation, and calls to…"
+},
+{
+"n": 53,
+"id": "R40",
+"field": "project_type",
+"claim": "website",
+"quote": "a 1 Page wordpress website",
+"text": "Hi We require a 1 Page wordpress website with the following sections (we also have a User interface for from one of our other sites for you to kind of replicate): WORDPRESS WEBSITE Hero Section (we already have the visuals) Client Logos just laid out left to right Sectors we Specialise in (this…"
+},
+{
+"n": 54,
+"id": "R40",
+"field": "page_count",
+"claim": 1,
+"quote": "a 1 Page wordpress website",
+"text": "Hi We require a 1 Page wordpress website with the following sections (we also have a User interface for from one of our other sites for you to kind of replicate): WORDPRESS WEBSITE Hero Section (we already have the visuals) Client Logos just laid out left to right Sectors we Specialise in (this…"
+},
+{
+"n": 55,
+"id": "R40",
+"field": "platform",
+"claim": "wordpress",
+"quote": "a 1 Page wordpress website",
+"text": "Hi We require a 1 Page wordpress website with the following sections (we also have a User interface for from one of our other sites for you to kind of replicate): WORDPRESS WEBSITE Hero Section (we already have the visuals) Client Logos just laid out left to right Sectors we Specialise in (this…"
+},
+{
+"n": 56,
+"id": "R42",
+"field": "project_type",
+"claim": "website",
+"quote": "I have a Wordpress website",
+"text": "I have a Wordpress website that my friend kindly created. I think it requires coding. I’m not tech savvy. I was advised to use you to get the website ‘dynamic’’ so I can update and access the website myself. It also needs SEO, no black hat techniques. Not sure which of these to address first if…"
+},
+{
+"n": 57,
+"id": "R42",
+"field": "platform",
+"claim": "wordpress",
+"quote": "I have a Wordpress website",
+"text": "I have a Wordpress website that my friend kindly created. I think it requires coding. I’m not tech savvy. I was advised to use you to get the website ‘dynamic’’ so I can update and access the website myself. It also needs SEO, no black hat techniques. Not sure which of these to address first if…"
+},
+{
+"n": 58,
+"id": "R42",
+"field": "features",
+"claim": "cms_editing",
+"quote": "so I can update and access the website myself",
+"text": "I have a Wordpress website that my friend kindly created. I think it requires coding. I’m not tech savvy. I was advised to use you to get the website ‘dynamic’’ so I can update and access the website myself. It also needs SEO, no black hat techniques. Not sure which of these to address first if…"
+},
+{
+"n": 59,
+"id": "R43",
+"field": "project_type",
+"claim": "website",
+"quote": "the website will show a calendar with dividend",
+"text": "Please read the whole description or your proposal might simply be ignored. I need someone that is able to develop a platform tracking passive income. When it comes to funtionality it will share some of the functions from divvydiary.com Basically the website will show a calendar with dividend…"
+},
+{
+"n": 60,
+"id": "R44",
+"field": "project_type",
+"claim": "website",
+"quote": "build a new e-commerce website for a small UK retail business",
+"text": "I need a developer to build a new e-commerce website for a small UK retail business. It should be mobile-friendly and have product listings, a cart, secure checkout (Stripe/PayPal) and an easy admin area for managing products and stock. I'm happy to use Shopify, WooCommerce or whatever you…"
+},
+{
+"n": 61,
+"id": "R44",
+"field": "design_direction",
+"claim": "mobile friendly",
+"quote": "It should be mobile-friendly",
+"text": "I need a developer to build a new e-commerce website for a small UK retail business. It should be mobile-friendly and have product listings, a cart, secure checkout (Stripe/PayPal) and an easy admin area for managing products and stock. I'm happy to use Shopify, WooCommerce or whatever you…"
+},
+{
+"n": 62,
+"id": "R45",
+"field": "project_type",
+"claim": "website",
+"quote": "I want to start an educational website",
+"text": "I want to start an educational website. It will focus on revision and learning material for GCSE and A-Level students studying English, History, Psychology, and Sociology - with the intention of expanding to other subjects later. I want to divide each subject into it's own area on the website,"
+},
+{
+"n": 63,
+"id": "R46",
+"field": "project_type",
+"claim": "website",
+"quote": "speed up my website",
+"text": "I need a freelancer with years of experience and UK based to speed up my website."
+},
+{
+"n": 64,
+"id": "R47",
+"field": "project_type",
+"claim": "website",
+"quote": "redesign and improve the website of our coffee shop",
+"text": "We are looking for an experienced web developer to redesign and improve the website of our coffee shop based in Frankfurt am Main, Germany. Our goal is to create a modern, visually appealing, and user-friendly website that reflects our brand identity and provides an enjoyable browsing experience…"
+},
+{
+"n": 65,
+"id": "R48",
+"field": "project_type",
+"claim": "web_app",
+"quote": "I have a wordpress web application",
+"text": "I have a wordpress web application, and I have already installed the Job Board plugin, unfortunately it is not working perfectly and getting me necessary to enter the complete details manually on both Plugin and Theme page. I need somebody to fix the Plugin, so that I will add the Job details in…"
+},
+{
+"n": 66,
+"id": "R48",
+"field": "platform",
+"claim": "wordpress",
+"quote": "I have a wordpress web application",
+"text": "I have a wordpress web application, and I have already installed the Job Board plugin, unfortunately it is not working perfectly and getting me necessary to enter the complete details manually on both Plugin and Theme page. I need somebody to fix the Plugin, so that I will add the Job details in…"
+},
+{
+"n": 67,
+"id": "R49",
+"field": "platform",
+"claim": "umbraco",
+"quote": "Must be able to show Umbraco extensive experience",
+"text": "We need some new/revised pages for our website [url] incl video and image uploads - basic design done but just needs to be replicated and created on our site. Approx 6 new or revised pages to start. More work could follow. Must be able to show Umbraco extensive experience."
+},
+{
+"n": 68,
+"id": "R49",
+"field": "features",
+"claim": "other video_image_uploads",
+"quote": "incl video and image uploads",
+"text": "We need some new/revised pages for our website [url] incl video and image uploads - basic design done but just needs to be replicated and created on our site. Approx 6 new or revised pages to start. More work could follow. Must be able to show Umbraco extensive experience."
+},
+{
+"n": 69,
+"id": "R51",
+"field": "project_type",
+"claim": "website",
+"quote": "redevelop it as a static web",
+"text": "We have a web currently developed as a platform. I want to redevelop it as a static web, ideally in a CMS such as wordpress. Will have updated content and structure."
+},
+{
+"n": 70,
+"id": "R52",
+"field": "project_type",
+"claim": "website",
+"quote": "a full redevelopment of [login to view URL]",
+"text": "I need a full redevelopment of [login to view URL] with a completely new, modern, eye-catching look that strengthens the brand and creates a better customer experience. The new website should allow customers to browse the menu, view restaurant details, order food online for delivery or collection,…"
+},
+{
+"n": 71,
+"id": "R52",
+"field": "features",
+"claim": "online_ordering",
+"quote": "order food online for delivery or collection",
+"text": "I need a full redevelopment of [login to view URL] with a completely new, modern, eye-catching look that strengthens the brand and creates a better customer experience. The new website should allow customers to browse the menu, view restaurant details, order food online for delivery or collection,…"
+},
+{
+"n": 72,
+"id": "R53",
+"field": "content_owner",
+"claim": "client",
+"quote": "I supply layouts, images, and text",
+"text": "Hi Ok I need to firm this job up and get a solid price. Below is the scope of the job and work needed. I am uploading the 8 segments samples here so you can look at, but I do have the raw text and assets to build. These are only screen shots. Again, I supply layouts, images, and text to make the…"
+},
+{
+"n": 73,
+"id": "R54",
+"field": "project_type",
+"claim": "web_app",
+"quote": "a confidential web application",
+"text": "I am looking for an experienced developer for a confidential web application involving third-party APi integration, secure user accounts and privacy- focused verification. We will discuss suitable existing technologies and development costs. Please share examples of your similar work."
+},
+{
+"n": 74,
+"id": "R54",
+"field": "features",
+"claim": "api_integration",
+"quote": "third-party APi integration, secure user accounts",
+"text": "I am looking for an experienced developer for a confidential web application involving third-party APi integration, secure user accounts and privacy- focused verification. We will discuss suitable existing technologies and development costs. Please share examples of your similar work."
+},
+{
+"n": 75,
+"id": "R54",
+"field": "features",
+"claim": "login_accounts",
+"quote": "third-party APi integration, secure user accounts",
+"text": "I am looking for an experienced developer for a confidential web application involving third-party APi integration, secure user accounts and privacy- focused verification. We will discuss suitable existing technologies and development costs. Please share examples of your similar work."
+},
+{
+"n": 76,
+"id": "R55",
+"field": "project_type",
+"claim": "website",
+"quote": "i need a website that does not cost money every month",
+"text": "I used to have a teachable site but thats way too expensive, i need a website that does not cost money every month so my idea is that sell courses that includes video, pdf's and mp3's where I can either stream the videos from youtube or somewhere else free and of course have a system that makes…"
+},
+{
+"n": 77,
+"id": "R56",
+"field": "project_type",
+"claim": "website",
+"quote": "WordPress Website Redesign",
+"text": "WordPress Website Redesign – Music Studio & Talent Agency I am looking for an experienced WordPress designer and developer to complete my recording and rehearsal studio and music agency website. Website: [url] The website is already set up with WordPress, Astra and Spectra."
+},
+{
+"n": 78,
+"id": "R57",
+"field": "project_type",
+"claim": "mobile_app",
+"quote": "Full-Stack Mobile App Developer",
+"text": "Looking for an experienced Full-Stack Mobile App Developer to build an AI-enabled healthcare application from scratch. Required expertise: - Android, Flutter or React Native development - Backend development, REST APIs and databases - Cloud deployment and third-party integrations - AI/LLM…"
+},
+{
+"n": 79,
+"id": "R58",
+"field": "project_type",
+"claim": "website",
+"quote": "create a Model United Nations (MUN) registration website",
+"text": "We are looking for a skilled website builder to create a Model United Nations (MUN) registration website. The website should include a user-friendly registration system and integrate a secure payment gateway for processing fees. The final deliverable should be a fully functional website ready for…"
+},
+{
+"n": 80,
+"id": "R59",
+"field": "project_type",
+"claim": "other",
+"quote": "build an AI-powered lead generation and marketing automation system",
+"text": "We are looking for an experienced developer to build an AI-powered lead generation and marketing automation system using n8n or similar automation tools. The system should automate lead collection, perform AI-based lead analysis, store data in Google Sheets, send personalized email and WhatsApp…"
+},
+{
+"n": 81,
+"id": "R59",
+"field": "platform",
+"claim": "n8n or similar automation tools",
+"quote": "using n8n or similar automation tools",
+"text": "We are looking for an experienced developer to build an AI-powered lead generation and marketing automation system using n8n or similar automation tools. The system should automate lead collection, perform AI-based lead analysis, store data in Google Sheets, send personalized email and WhatsApp…"
+},
+{
+"n": 82,
+"id": "R60",
+"field": "project_type",
+"claim": "website",
+"quote": "update two WordPress websites",
+"text": "We are seeking an experienced WordPress developer to update two WordPress websites with basic data such as image and text updates. The developer will be responsible for making the sites live on cPanel with the provided data.Project Scope & Key Tasks:Update images and text content on two WordPress…"
+},
+{
+"n": 83,
+"id": "R60",
+"field": "platform",
+"claim": "wordpress",
+"quote": "update two WordPress websites",
+"text": "We are seeking an experienced WordPress developer to update two WordPress websites with basic data such as image and text updates. The developer will be responsible for making the sites live on cPanel with the provided data.Project Scope & Key Tasks:Update images and text content on two WordPress…"
+}
+]
