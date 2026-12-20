@@ -325,8 +325,10 @@ function renderBanners() {
     h('button', { class: 'btn small', type: 'button', onclick: () => run({ force: true }) }, 'Analyze anyway')));
   }
   if (state.mode === 'ai' && state.source === 'live' && (!state.readings.A || !state.readings.B)) {
-    const why = Object.values(state.errors).some((e) => /rate|429|unavailable|timeout/i.test(String(e)))
-      ? 'The free AI tier is busy right now.' : 'An AI reader could not be reached.';
+    const errs = Object.values(state.errors).map(String);
+    const why = errs.some((e) => e === 'no_key')
+      ? 'The AI readers are not switched on for this deployment yet (no API key), so this is a rules-only reading. The samples show recorded two-reader results.'
+      : errs.some((e) => /rate|429|unavailable|timeout/i.test(e)) ? 'The free AI tier is busy right now.' : 'An AI reader could not be reached.';
     out.push(h('div', { class: 'banner' }, icon('unclear'), h('span', null, `${why} Try again in a minute, or use Rules only.`),
       h('button', { class: 'btn small', type: 'button', onclick: () => run({ live: true }) }, icon('reset'), 'Try again')));
   }
