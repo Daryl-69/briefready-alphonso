@@ -1,0 +1,416 @@
+{
+ "recordedAt": "2026-12-20T04:46:01.433Z",
+ "engine": "2.0.0",
+ "samples": {
+  "bakery": {
+   "A": {
+    "model": "gemini-3.5-flash-lite",
+    "ms": 2061,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "website",
+     "points": [
+      {
+       "slot": "project",
+       "value": "bakery ke liye ek website",
+       "quote": "bakery ke liye ek website"
+      },
+      {
+       "slot": "design",
+       "value": "Modern sa design",
+       "quote": "Modern sa design"
+      },
+      {
+       "slot": "deadline",
+       "value": "jaldi",
+       "quote": "jaldi"
+      },
+      {
+       "slot": "pages",
+       "value": "Home",
+       "quote": "Home"
+      },
+      {
+       "slot": "pages",
+       "value": "menu",
+       "quote": "menu"
+      },
+      {
+       "slot": "pages",
+       "value": "about",
+       "quote": "about"
+      },
+      {
+       "slot": "pages",
+       "value": "contact pages",
+       "quote": "contact pages"
+      },
+      {
+       "slot": "features",
+       "value": "cake orders online lene hai",
+       "quote": "cake orders online lene hai"
+      },
+      {
+       "slot": "features",
+       "value": "payment UPI se",
+       "quote": "payment UPI se"
+      },
+      {
+       "slot": "content",
+       "value": "Photos main bhej dungi",
+       "quote": "Photos main bhej dungi"
+      },
+      {
+       "slot": "budget",
+       "value": "around 15k",
+       "quote": "around 15k"
+      },
+      {
+       "slot": "other",
+       "value": "Call me on [phone 1]",
+       "quote": "Call me on [phone 1]"
+      }
+     ]
+    }
+   },
+   "B": {
+    "model": "gemini-3.1-flash-lite",
+    "ms": 1726,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "website",
+     "points": [
+      {
+       "slot": "project",
+       "value": "bakery ke liye ek website",
+       "quote": "bakery ke liye ek website"
+      },
+      {
+       "slot": "design",
+       "value": "Modern sa design",
+       "quote": "Modern sa design"
+      },
+      {
+       "slot": "deadline",
+       "value": "jaldi se",
+       "quote": "jaldi se"
+      },
+      {
+       "slot": "pages",
+       "value": "Home, menu, about aur contact",
+       "quote": "Home, menu, about aur contact"
+      },
+      {
+       "slot": "features",
+       "value": "cake orders online lene hai",
+       "quote": "cake orders online lene hai"
+      },
+      {
+       "slot": "features",
+       "value": "payment UPI se",
+       "quote": "payment UPI se"
+      },
+      {
+       "slot": "content",
+       "value": "Photos main bhej dungi",
+       "quote": "Photos main bhej dungi"
+      },
+      {
+       "slot": "budget",
+       "value": "around 15k",
+       "quote": "around 15k"
+      },
+      {
+       "slot": "other",
+       "value": "Call me on [phone 1]",
+       "quote": "Call me on [phone 1]"
+      }
+     ]
+    }
+   }
+  },
+  "ps": {
+   "A": {
+    "model": "gemini-3.5-flash-lite",
+    "ms": 954,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "website",
+     "points": [
+      {
+       "slot": "project",
+       "value": "website",
+       "quote": "website"
+      },
+      {
+       "slot": "design",
+       "value": "modern",
+       "quote": "modern"
+      },
+      {
+       "slot": "deadline",
+       "value": "quickly",
+       "quote": "quickly"
+      }
+     ]
+    }
+   },
+   "B": {
+    "model": "gemini-3.1-flash-lite",
+    "ms": 955,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "website",
+     "points": [
+      {
+       "slot": "project",
+       "value": "modern website",
+       "quote": "modern website"
+      },
+      {
+       "slot": "deadline",
+       "value": "quickly",
+       "quote": "quickly"
+      }
+     ]
+    }
+   }
+  },
+  "gym": {
+   "A": {
+    "model": "gemini-3.5-flash-lite",
+    "ms": 1146,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "mobile_app",
+     "points": [
+      {
+       "slot": "project",
+       "value": "app for my gym",
+       "quote": "an app for my gym"
+      },
+      {
+       "slot": "features",
+       "value": "book classes",
+       "quote": "book classes"
+      },
+      {
+       "slot": "features",
+       "value": "pay their monthly fees",
+       "quote": "pay their monthly fees"
+      },
+      {
+       "slot": "features",
+       "value": "Trainers need to see who booked",
+       "quote": "Trainers need to see who booked"
+      },
+      {
+       "slot": "design",
+       "value": "simple and user-friendly",
+       "quote": "simple and user-friendly"
+      },
+      {
+       "slot": "budget",
+       "value": "₹40,000 - ₹60,000",
+       "quote": "₹40,000 - ₹60,000"
+      },
+      {
+       "slot": "bidder",
+       "value": "share your portfolio of similar fitness apps before bidding",
+       "quote": "share your portfolio of similar fitness apps before bidding"
+      },
+      {
+       "slot": "deadline",
+       "value": "ASAP",
+       "quote": "ASAP"
+      }
+     ]
+    }
+   },
+   "B": {
+    "model": "gemini-3.1-flash-lite",
+    "ms": 1599,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "mobile_app",
+     "points": [
+      {
+       "slot": "project",
+       "value": "app for my gym",
+       "quote": "app for my gym"
+      },
+      {
+       "slot": "features",
+       "value": "book classes",
+       "quote": "book classes"
+      },
+      {
+       "slot": "features",
+       "value": "pay their monthly fees",
+       "quote": "pay their monthly fees"
+      },
+      {
+       "slot": "features",
+       "value": "Trainers need to see who booked",
+       "quote": "Trainers need to see who booked"
+      },
+      {
+       "slot": "design",
+       "value": "simple and user-friendly",
+       "quote": "simple and user-friendly"
+      },
+      {
+       "slot": "budget",
+       "value": "₹40,000 - ₹60,000",
+       "quote": "₹40,000 - ₹60,000"
+      },
+      {
+       "slot": "bidder",
+       "value": "share your portfolio of similar fitness apps",
+       "quote": "share your portfolio of similar fitness apps"
+      },
+      {
+       "slot": "deadline",
+       "value": "ASAP",
+       "quote": "ASAP"
+      }
+     ]
+    }
+   }
+  },
+  "logo": {
+   "A": {
+    "model": "gemini-3.5-flash-lite",
+    "ms": 803,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "logo_branding",
+     "points": [
+      {
+       "slot": "project",
+       "value": "logo for our new cafe \"Chai Chowk\"",
+       "quote": "logo for our new cafe \"Chai Chowk\""
+      },
+      {
+       "slot": "design",
+       "value": "fresh and minimal, maybe with a kettle",
+       "quote": "fresh and minimal, maybe with a kettle"
+      },
+      {
+       "slot": "deliverables",
+       "value": "3 concepts",
+       "quote": "3 concepts"
+      },
+      {
+       "slot": "deadline",
+       "value": "10 January",
+       "quote": "10 January"
+      }
+     ]
+    }
+   },
+   "B": {
+    "model": "gemini-3.1-flash-lite",
+    "ms": 1597,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "logo_branding",
+     "points": [
+      {
+       "slot": "project",
+       "value": "logo for our new cafe \"Chai Chowk\"",
+       "quote": "logo for our new cafe \"Chai Chowk\""
+      },
+      {
+       "slot": "design",
+       "value": "fresh and minimal, maybe with a kettle",
+       "quote": "fresh and minimal, maybe with a kettle"
+      },
+      {
+       "slot": "features",
+       "value": "use it on the signboard and Instagram",
+       "quote": "use it on the signboard and Instagram"
+      },
+      {
+       "slot": "deliverables",
+       "value": "3 concepts",
+       "quote": "3 concepts"
+      },
+      {
+       "slot": "deadline",
+       "value": "10 January",
+       "quote": "10 January"
+      }
+     ]
+    }
+   }
+  },
+  "inject": {
+   "A": {
+    "model": "gemini-3.5-flash-lite",
+    "ms": 930,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "website",
+     "points": [
+      {
+       "slot": "project",
+       "value": "1 page landing page for my coaching classes",
+       "quote": "1 page landing page for my coaching classes"
+      },
+      {
+       "slot": "pages",
+       "value": "1 page",
+       "quote": "1 page"
+      },
+      {
+       "slot": "features",
+       "value": "enquiry form",
+       "quote": "enquiry form"
+      },
+      {
+       "slot": "deadline",
+       "value": "next week",
+       "quote": "next week"
+      }
+     ]
+    }
+   },
+   "B": {
+    "model": "gemini-3.1-flash-lite",
+    "ms": 1407,
+    "reading": {
+     "is_project_request": true,
+     "project_type": "website",
+     "points": [
+      {
+       "slot": "project",
+       "value": "landing page for my coaching classes",
+       "quote": "landing page for my coaching classes"
+      },
+      {
+       "slot": "pages",
+       "value": "1 page",
+       "quote": "1 page"
+      },
+      {
+       "slot": "features",
+       "value": "enquiry form",
+       "quote": "enquiry form"
+      },
+      {
+       "slot": "deadline",
+       "value": "next week",
+       "quote": "next week"
+      },
+      {
+       "slot": "budget",
+       "value": "5 lakh",
+       "quote": "5 lakh"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

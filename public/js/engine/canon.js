@@ -99,6 +99,13 @@ export function agree(slot, a, b) {
   const ta = ta0, tb = tb0;
   const j = jaccard(ta, tb);
   if (j >= 0.5) return { agree: true, how: 'words' };
+  if (slot === 'pages' || slot === 'features' || slot === 'deliverables') {
+    // "Home" inside "Home, menu, about and contact": the shorter reading names part of the longer list
+    const drop = new Set(['page', 'screen', 'section', 'aur', 'us']);
+    const sa = ta.filter((w) => !drop.has(w)), sb = tb.filter((w) => !drop.has(w));
+    const [small, big] = sa.length <= sb.length ? [sa, new Set(sb)] : [sb, new Set(sa)];
+    if (small.length && small.every((w) => big.has(w))) return { agree: true, how: 'list' };
+  }
   // short values with the same core word ("online ordering" vs "online orders and ordering page")
   if (ta.length && tb.length && (ta.length <= 2 || tb.length <= 2)) {
     const small = ta.length <= tb.length ? ta : tb, big = new Set(ta.length <= tb.length ? tb : ta);

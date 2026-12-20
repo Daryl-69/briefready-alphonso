@@ -18,7 +18,7 @@ export function compose(analysis, d = newDecisions(), unmask = (s) => s) {
   const items = [];
   for (const base of analysis.items) {
     if (removed.has(base.id)) continue;
-    const it = { ...base, quote: base.quote != null ? unmask(base.quote) : null };
+    const it = { ...base, quote: base.quote != null ? unmask(base.quote) : null, value: unmask(base.value), alt: base.alt != null ? unmask(base.alt) : base.alt };
     if (it.label === 'check') {
       const c = d.checks[it.id];
       if (c === 'drop') continue;

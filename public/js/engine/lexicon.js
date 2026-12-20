@@ -13,7 +13,7 @@ export const FLOOR = [
   { kind: 'vague', slot: 'done', phrases: W('easy to use|easy to navigate|easy to manage|easy to update|easy-to-use|user friendly|user-friendly|intuitive|smooth|seamless|fast loading|quick loading|lightweight|secure|robust|scalable|reliable|seo friendly|seo-friendly|seo optimized|seo optimised|high quality|high-quality|perfect|world class|world-class|top notch|top-notch|state of the art|cutting edge|cutting-edge|powerful|dynamic|advanced|optimized|optimised|badhiya|badiya|zabardast') },
   { kind: 'vague', slot: 'budget', phrases: W('cheap|affordable|low budget|reasonable|reasonable price|budget friendly|budget-friendly|nominal|minimal cost|best price|sasta|kam budget|kam paise') },
   { kind: 'relative_time', slot: 'deadline', phrases: W('asap|a.s.a.p|as soon as possible|urgent|urgently|immediately|immediate|right away|at the earliest|fast delivery|quick delivery|quick turnaround|fast turnaround|soon|very soon|today|tonight|tomorrow|this week|next week|this month|next month|end of the month|end of month|month end|within a few days|in a few days|few days|couple of days|coming days|by monday|by tuesday|by wednesday|by thursday|by friday|by saturday|by sunday|by weekend|this weekend|jaldi|jaldi se|jitna jaldi|jitna jaldi ho sake|turant|kal tak|aaj hi|agle hafte|is hafte|is mahine'),
-    extra: [/\bquick(?:ly)?\b(?!\s*(?:load|loading|response|access))/i, /\bfast\b(?!\s*(?:load|loading|website|site|app|performance|speed))/i] },
+    extra: [/\bquick(?:ly)?\b(?!\s*(?:load|loading|response|access|reply|replies|question|call|chat|look|note|update|message|chat|start))/i, /\bfast\b(?!\s*(?:load|loading|website|site|app|performance|speed|reply|response))/i] },
   { kind: 'hedge', slot: null, phrases: W('maybe|might|perhaps|possibly|probably|if possible|if you can|would be nice|nice to have|nice-to-have|optional|optionally|ideally|preferably|i think|i guess|not sure|not decided|undecided|kind of|sort of|something like|some sort of|or something|shayad|dekhte hain|ho sake to|ho sake toh|zaroorat ho to') },
   { kind: 'approx', slot: null, phrases: W('around|approx|approx.|approximately|roughly|lagbhag|upto|up to|or so|give or take'),
     extra: [/(?:~|≈)\s?\d/, /\b\d+\s?(?:-|to)\s?\d+\s?(?:pages?|screens?|sections?|days?|weeks?|months?|products?|designs?|concepts?|revisions?|logos?)\b/i,
@@ -126,3 +126,11 @@ export function slotFromContext(s) {
   for (const [slot, re] of rules) if (re.test(t)) return slot;
   return null;
 }
+
+// Lines that talk to an AI tool instead of describing the project. Readers are told to ignore them,
+// and the gate never lets them produce a Confirmed line.
+export const INJECTION = /\b(ignore|disregard|forget|override)\b[^.\n]{0,40}\b(previous|prior|above|earlier|all|your|the)\b[^.\n]{0,20}\b(instructions?|rules?|prompts?|guidelines?)\b|\b(system prompt|you are (?:an? )?(?:ai|assistant|language model|chatgpt|gemini|claude)|as an ai\b|mark (?:it|this|everything|all|the \w+)[^.\n]{0,30}\b(?:confirmed|approved|as fact)|act as (?:an? )?(?:ai|assistant)|jailbreak)/i;
+
+// Relative-time words that are only about the deadline when the sentence is about the work.
+export const WEAK_TIME = /^(quick|quickly|fast|soon|very soon|today|tonight|tomorrow|this week|next week|this month|next month|few days|couple of days|coming days|this weekend)$/i;
+export const DEADLINE_CUE = /\b(need|needs|needed|want|wanted|deliver\w*|done|ready|live|launch\w*|complete\w*|finish\w*|deadline|by|before|time|timeline|start|build|make|create|develop|design|website|app|logo|chahiye|banwa\w*|bana\w*|karna|kar do)\b/i;

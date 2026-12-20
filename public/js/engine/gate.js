@@ -6,7 +6,7 @@
 import { mask } from './mask.js';
 import { parseThread, clientRanges, inRanges, guessMine } from './thread.js';
 import { findQuote } from './quotes.js';
-import { findFloor, WHY, isBidder, keywordType, looksLikeProject, slotFromContext } from './lexicon.js';
+import { findFloor, WHY, isBidder, keywordType, looksLikeProject, slotFromContext, INJECTION, WEAK_TIME, DEADLINE_CUE } from './lexicon.js';
 import { agree, singleValueKey } from './canon.js';
 import { PACKS, TYPE_LABEL, SLOT_LABEL } from './packs.js';
 import { sanitizeReading } from './contract.js';
@@ -18,6 +18,10 @@ export const ENGINE_VERSION = '2.0.0';
 const CONTAMINATING = new Set(['relative_time', 'hedge', 'approx', 'alternative', 'delegation']);
 const SINGLE_VALUED = ['budget', 'deadline', 'pages', 'revisions'];
 const NOT_SCOPE = new Set(['bidder']);
+const LIST_SLOTS = new Set(['pages', 'features', 'deliverables']);
+// words that carry no requirement once a vague word is removed ("modern sa design" -> "sa design")
+const GENERIC = new Set(['design', 'look', 'feel', 'style', 'sa', 'si', 'se', 'type', 'wala', 'wali', 'ui', 'theme', 'layout', 'vibe', 'kind', 'chahiy', 'chahiye', 'hona', 'hai']);
+const LIST_GENERIC = new Set(['page', 'screen', 'section', 'aur', 'and', 'us']);
 const APP_WORD = /\bapps?\b|\bapplication\b/i;
 const PLATFORM_WORDS = /\b(android|ios|iphone|ipad|play ?store|app ?store|mobile|phone|smartphones?|web ?apps?|webapp|web application|website|web ?site|browser|pwa|flutter|react native|kotlin|swift|desktop|windows|macos)\b/i;
 
@@ -43,21 +47,21 @@ function scopeSlotFor(type) {
   return 'features';
 }
 
-/** Expand a span to a readable quote: up to `n` words either side, inside one sentence/line. */
-function contextQuote(t, s, e, n = 3) {
+/** Expand a span to a readable quote: up to `n` words either side, inside one sentence/line and one client message. */
+function contextQuote(t, s, e, n = 3, accept = () => true) {
   let a = s, b = e;
   const sentStart = Math.max(t.lastIndexOf('.', s - 1), t.lastIndexOf('\n', s - 1), t.lastIndexOf('!', s - 1), t.lastIndexOf('?', s - 1)) + 1;
   const nextStop = t.slice(e).search(/[.!?\n]/);
   const sentEnd = nextStop === -1 ? t.length : e + nextStop;
   for (let k = 0; k < n; k++) {
     const prev = t.slice(sentStart, a).search(/\S+\s*$/);
-    if (prev === -1) break;
+    if (prev === -1 || !accept(sentStart + prev, b)) break;
     a = sentStart + prev;
   }
   for (let k = 0; k < n; k++) {
     const rest = t.slice(b, sentEnd);
     const mm = rest.match(/^\s*\S+/);
-    if (!mm) break;
+    if (!mm || !accept(a, b + mm[0].length)) break;
     b += mm[0].length;
   }
   while (a < s && /\s/.test(t[a])) a++;
@@ -180,6 +184,7 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
   // --- verify and pair
   const items = [];
   const push = (it) => {
+    it.value0 = it.value;
     it.id = hash(`${it.label}|${it.slot}|${it.ms?.[0]}|${it.ms?.[1]}|${it.value}|${items.length}`);
     if (it.ms) it.span = prep.m.toOriginal(it.ms[0], it.ms[1]);
     items.push(it);
@@ -212,7 +217,23 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
           why: `The two readings differ: "${x.value}" vs "${y.value}".` });
       }
     }
-    let leftovers = [...onlyX, ...onlyY];
+    // Lists: one reader may give "Home, menu, about" as one point and the other as three.
+    // A point inside the other reader's list point, saying nothing the list does not say, agrees with it.
+    const contained = (p, others) => others.find((o) => LIST_SLOTS.has(p.slot) && o.slot === p.slot &&
+      spanOverlap(p.ms, o.ms) >= 0.5 && (p.ms[1] - p.ms[0]) <= (o.ms[1] - o.ms[0]) + 8 &&
+      contentTokens(p.value).filter((w) => !LIST_GENERIC.has(w)).every((w) => contentTokens(o.value).includes(w) || contentTokens(o.quote).includes(w)));
+    const keepX = [], keepY = [];
+    for (const p of onlyX) {
+      const o = contained(p, Y);
+      if (o) { stats.agreed++; push({ label: 'confirmed', slot: p.slot, value: p.value, quote: p.quote, ms: p.ms, readers: [xKey, yKey], tag: 'client' }); }
+      else keepX.push(p);
+    }
+    for (const p of onlyY) {
+      const o = contained(p, X);
+      if (o) { stats.agreed++; push({ label: 'confirmed', slot: p.slot, value: p.value, quote: p.quote, ms: p.ms, readers: [xKey, yKey], tag: 'client' }); }
+      else keepY.push(p);
+    }
+    let leftovers = [...keepX, ...keepY];
     if (yKey !== 'R') {
       // A point only one AI reader found can still be confirmed if the rule reader read the same thing
       // from an exact pattern (a number, an amount, a date, a named platform or feature).
@@ -265,26 +286,30 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
       if (it.label !== 'confirmed') continue;
       const near = (it.ms[1] - it.ms[0] <= 60) || valueHas;
       if (CONTAMINATING.has(h.kind) && near) {
-        it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true;
+        it.value = it.value0; it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true;
       } else if (valueHas) {
         // phrase-level split: "modern website" -> "website" stays, "modern" becomes its own Unclear item
-        const rest = it.value.replace(new RegExp(h.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '').replace(/\s{2,}/g, ' ').trim();
-        if (contentTokens(rest).length) it.value = rest;
-        else { it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true; }
+        const rest = it.value.replace(new RegExp(h.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), ' ')
+          .replace(/\s{2,}/g, ' ').trim().replace(/^(?:and|or|aur|ya|&|,|with|sa|si)\b\s*|\s*\b(?:and|or|aur|ya|&|,|with|sa|si)$/gi, '').trim();
+        const meaningful = contentTokens(rest).filter((w) => it.slot === 'project' || !GENERIC.has(w));
+        if (meaningful.length) it.value = rest;
+        else { it.value = it.value0; it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true; }
       }
     }
     if (used) continue;
     const sentence = sentenceAround(t, h.start, h.end);
     let slot = h.slot || covering[0]?.slot || slotFromContext(sentence) || 'other';
     if (h.kind === 'relative_time') {
-      const ctx = slotFromContext(sentence.replace(h.phrase, ' '));
-      const deadlineCue = /\b(need|needs|want|deliver\w*|done|ready|live|launch|complete\w*|finish\w*|deadline|by|before|time|timeline|start)\b/i.test(sentence);
+      const rest = sentence.replace(h.phrase, ' ');
+      const ctx = slotFromContext(rest);
+      const deadlineCue = DEADLINE_CUE.test(rest);
+      if (WEAK_TIME.test(h.phrase.trim()) && !deadlineCue && !ctx) continue; // "thanks for the quick reply"
       if (ctx && ctx !== 'deadline' && !deadlineCue) slot = ctx;
     }
     if (slot === 'scope') slot = scopeSlot;
     const key = `${slot}|${phraseN}`;
     if (seen.has(key)) { seen.get(key).count++; continue; }
-    const [a, b] = contextQuote(t, h.start, h.end);
+    const [a, b] = contextQuote(t, h.start, h.end, 3, prep.acceptMasked);
     const it = push({ label: 'unclear', slot, value: h.phrase, quote: t.slice(a, b), ms: [a, b], phraseMs: [h.start, h.end], phrase: h.phrase,
       kind: h.kind, why: WHY[h.kind](h.phrase), readers: ['rules'], count: 1 });
     it.phraseSpan = prep.m.toOriginal(h.start, h.end);
@@ -324,6 +349,23 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
       const [a, b] = [...keys.values()];
       for (const it of group) { it.label = 'unclear'; it.kind = 'contradiction'; it.why = WHY.contradiction(a.quote, b.quote); }
     }
+  }
+
+  // --- instructions aimed at an AI tool are text, never project facts
+  let injection = false;
+  for (const it of items) {
+    if (!it.ms) continue;
+    const sent = sentenceAround(t, it.ms[0], it.ms[1]);
+    if (INJECTION.test(sent)) {
+      injection = true;
+      if (it.label !== 'bidder') {
+        it.label = 'check'; it.tag = undefined;
+        it.why = 'This line reads like an instruction to an AI tool, not a project detail. It was not confirmed.';
+      }
+    }
+  }
+  if (injection || INJECTION.test(clientText)) {
+    banners.push({ level: 'warn', text: 'This request contains text that looks like instructions to an AI tool. BriefReady treats it as plain text and confirms nothing from it.' });
   }
 
   // --- vague words map onto pack slots
