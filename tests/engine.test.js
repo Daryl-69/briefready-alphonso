@@ -220,3 +220,14 @@ test('a bare "app" asks phone or web early', () => {
   assert.equal(v.status.platform, 'unclear');
   assert.ok(v.questions.slice(0, 5).some((q) => q.key === 'platform'));
 });
+
+test('a Confirmed deadline must be a date; "X or Y" is not a choice; the current platform is not the plan', () => {
+  const text = 'Need it before spring. Use Shopify, WooCommerce or whatever you suggest. Our current website platform is old.';
+  const pts = [
+    { slot: 'deadline', value: 'before spring', quote: 'before spring' },
+    { slot: 'platform', value: 'Shopify, WooCommerce or whatever you suggest', quote: 'Shopify, WooCommerce or whatever you suggest' },
+    { slot: 'platform', value: 'current website platform', quote: 'current website platform' },
+  ];
+  const an = analyze({ text, mode: 'ai', readings: two(R(pts), R(pts)) });
+  assert.equal(an.items.filter((i) => i.label === 'confirmed').length, 0, labels(an).join(' | '));
+});

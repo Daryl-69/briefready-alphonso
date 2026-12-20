@@ -2,9 +2,9 @@
   "date": "2026-12-20",
   "requests": 60,
   "labels": {
-    "confirmed": 161,
-    "unclear": 73,
-    "check": 139,
+    "confirmed": 157,
+    "unclear": 76,
+    "check": 140,
     "bidder": 6
   },
   "overReads": {
@@ -15,7 +15,7 @@
   "agreedValues": {
     "supported": {
       "total": 78,
-      "confirmed": 68
+      "confirmed": 65
     },
     "partly": {
       "total": 4,

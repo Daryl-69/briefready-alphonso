@@ -7,7 +7,7 @@ import { mask } from './mask.js';
 import { parseThread, clientRanges, inRanges, guessMine } from './thread.js';
 import { findQuote } from './quotes.js';
 import { findFloor, WHY, isBidder, keywordType, looksLikeProject, slotFromContext, INJECTION, WEAK_TIME, DEADLINE_CUE } from './lexicon.js';
-import { agree, singleValueKey } from './canon.js';
+import { agree, singleValueKey, parseTime } from './canon.js';
 import { PACKS, TYPE_LABEL, SLOT_LABEL } from './packs.js';
 import { sanitizeReading } from './contract.js';
 import { rulesRead } from './rules_reader.js';
@@ -348,6 +348,20 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
     if (keys.size >= 2) {
       const [a, b] = [...keys.values()];
       for (const it of group) { it.label = 'unclear'; it.kind = 'contradiction'; it.why = WHY.contradiction(a.quote, b.quote); }
+    }
+  }
+
+  // --- rules a Confirmed line must also pass
+  for (const it of items) {
+    if (it.label !== 'confirmed') continue;
+    if (it.slot === 'deadline' && !parseTime(it.value) && !parseTime(it.quote)) {
+      // "before spring", "before its first Play Store release": a Confirmed deadline must be a date or a duration
+      it.label = 'unclear'; it.kind = 'relative_time'; it.phrase = it.value; it.why = WHY.relative_time(it.value);
+    } else if (!['bidder', 'other', 'constraints', 'content'].includes(it.slot) && /[\p{L}\p{N}.]\s+(?:or|ya|either)\s+(?!so\b|more\b|less\b)[\p{L}\p{N}]/iu.test(it.value)) {
+      // "Shopify, WooCommerce or whatever you suggest": the client has not chosen
+      it.label = 'unclear'; it.kind = 'alternative'; it.phrase = it.value; it.why = WHY.alternative(it.value);
+    } else if (it.slot === 'platform' && /\b(current|existing|old|previous|present)\b/i.test(`${it.value} ${it.quote}`)) {
+      it.label = 'check'; it.tag = undefined; it.why = 'This names the platform they have now, which may not be the one to build on.';
     }
   }
 

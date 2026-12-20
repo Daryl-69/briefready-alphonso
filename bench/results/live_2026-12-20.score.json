@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-20",
+  "engine": "2.0.0",
+  "requests": 60,
+  "runs": 2,
+  "models": {
+    "A": [
+      "gemini-3.5-flash-lite"
+    ],
+    "B": [
+      "gemini-3.1-flash-lite"
+    ]
+  },
+  "reliability": {
+    "bothReaders": 119,
+    "reads": 120,
+    "pct": 99.2
+  },
+  "latencyMs": {
+    "p50": 1203,
+    "p90": 1797,
+    "max": 2446
+  },
+  "labels": {
+    "confirmed": 183,
+    "unclear": 87,
+    "check": 83,
+    "bidder": 31,
+    "missing": 548
+  },
+  "perRequest": {
+    "confirmed": 3,
+    "unclear": 1.4,
+    "check": 1.4,
+    "missing": 9.1
+  },
+  "agreement": {
+    "agreed": 212,
+    "differ": 9,
+    "single": 78,
+    "agreedPct": 70.9
+  },
+  "quotes": {
+    "verified": 554,
+    "unverified": 1,
+    "notClientLine": 0,
+    "unverifiedPct": 0.2
+  },
+  "singleReadingLines": 74,
+  "rerun": {
+    "slotsCompared": 667,
+    "slotFlips": 27,
+    "slotFlipPct": 4,
+    "confirmedCompared": 82,
+    "confirmedFlips": 17,
+    "confirmedFlipPct": 20.7
+  },
+  "vsAudit": {
+    "deadline_concrete": {
+      "slot": "deadline",
+      "n": 60,
+      "agreement": 93.3,
+      "auditNotStated": 56,
+      "confirmedAnyway": 0,
+      "auditStated": 4,
+      "foundByBriefReady": 0
+    },
+    "content_owner_stated": {
+      "slot": "content",
+      "n": 60,
+      "agreement": 76.7,
+      "auditNotStated": 43,
+      "confirmedAnyway": 0,
+      "auditStated": 17,
+      "foundByBriefReady": 4
+    },
+    "done_criteria_stated": {
+      "slot": "done",
+      "n": 60,
+      "agreement": 76.7,
+      "auditNotStated": 51,
+      "confirmedAnyway": 0,
+      "auditStated": 9,
+      "foundByBriefReady": 3
+    },
+    "platform_tech_stated": {
+      "slot": "platform",
+      "n": 52,
+      "agreement": 69.2,
+      "auditNotStated": 23,
+      "confirmedAnyway": 1,
+      "auditStated": 29,
+      "foundByBriefReady": 16
+    },
+    "features_stated": {
+      "slot": "features",
+      "n": 52,
+      "agreement": 73.1,
+      "auditNotStated": 19,
+      "confirmedAnyway": 8,
+      "auditStated": 33,
+      "foundByBriefReady": 29
+    }
+  }
+}

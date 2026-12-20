@@ -1,0 +1,1628 @@
+[
+ {
+  "id": "R42",
+  "text": "I have a Wordpress website that my friend kindly created. I think it requires coding. I’m not tech savvy. I was advised to use you to get the website ‘dynamic’’ so I can update and access the website myself. It also needs SEO, no black hat techniques. Not sure which of these to address first if…",
+  "claims": [
+   {
+    "n": 3,
+    "field": "Other constraints",
+    "claim": "no black hat techniques",
+    "quote": "no black hat techniques"
+   },
+   {
+    "n": 212,
+    "field": "Features",
+    "claim": "update and access the website myself",
+    "quote": "get the website ‘dynamic’’ so I can update and access the website myself"
+   },
+   {
+    "n": 234,
+    "field": "Requirement",
+    "claim": "Needs SEO without black hat techniques",
+    "quote": "It also needs SEO, no black hat techniques"
+   },
+   {
+    "n": 284,
+    "field": "Platform and tech",
+    "claim": "Wordpress",
+    "quote": "Wordpress"
+   },
+   {
+    "n": 293,
+    "field": "Requirement",
+    "claim": "Current platform is WordPress",
+    "quote": "I have a Wordpress website"
+   },
+   {
+    "n": 344,
+    "field": "Requirement",
+    "claim": "Goal to make website dynamic for self-updates and access",
+    "quote": "get the website ‘dynamic’’ so I can update and access the website myself"
+   },
+   {
+    "n": 374,
+    "field": "Project",
+    "claim": "Wordpress website",
+    "quote": "Wordpress website"
+   }
+  ]
+ },
+ {
+  "id": "R48",
+  "text": "I have a wordpress web application, and I have already installed the Job Board plugin, unfortunately it is not working perfectly and getting me necessary to enter the complete details manually on both Plugin and Theme page. I need somebody to fix the Plugin, so that I will add the Job details in…",
+  "claims": [
+   {
+    "n": 4,
+    "field": "Features",
+    "claim": "fix the Plugin, so that I will add the Job details in",
+    "quote": "fix the Plugin, so that I will add the Job details in"
+   },
+   {
+    "n": 199,
+    "field": "Requirement",
+    "claim": "Platform is WordPress",
+    "quote": "I have a wordpress web application"
+   },
+   {
+    "n": 215,
+    "field": "Platform and tech",
+    "claim": "wordpress",
+    "quote": "wordpress"
+   },
+   {
+    "n": 238,
+    "field": "Requirement",
+    "claim": "Current issue with manual data entry on both plugin and theme pages",
+    "quote": "getting me necessary to enter the complete details manually on both Plugin and Theme page"
+   },
+   {
+    "n": 366,
+    "field": "Requirement",
+    "claim": "Job Board plugin is already installed",
+    "quote": "I have already installed the Job Board plugin"
+   },
+   {
+    "n": 393,
+    "field": "Project",
+    "claim": "wordpress web application",
+    "quote": "wordpress web application"
+   }
+  ]
+ },
+ {
+  "id": "R36",
+  "text": "THIS JOB IS A FIXED BUDGET - NO HOLDING PLACEMENTS. THE BUYER SETS THE PRICE. THE SELLER HAS THE CHOICE WHETHER TO ACCEPT. I have a custom coded CMS website which needs to have an SEO tool to be added. So content, videos etc can be SEOed. The site also needs an SEO upgrade itself.",
+  "claims": [
+   {
+    "n": 5,
+    "field": "Budget",
+    "claim": "FIXED BUDGET",
+    "quote": "FIXED BUDGET"
+   },
+   {
+    "n": 130,
+    "field": "Requirement",
+    "claim": "SEO tool functionality for content and videos",
+    "quote": "So content, videos etc can be SEOed."
+   },
+   {
+    "n": 207,
+    "field": "Project",
+    "claim": "custom coded CMS website",
+    "quote": "custom coded CMS website"
+   },
+   {
+    "n": 256,
+    "field": "Requirement",
+    "claim": "Custom coded CMS website requires a new SEO tool added",
+    "quote": "I have a custom coded CMS website which needs to have an SEO tool to be added."
+   },
+   {
+    "n": 335,
+    "field": "Features",
+    "claim": "an SEO upgrade itself",
+    "quote": "an SEO upgrade itself"
+   },
+   {
+    "n": 386,
+    "field": "Features",
+    "claim": "an SEO tool to be added",
+    "quote": "an SEO tool to be added"
+   },
+   {
+    "n": 403,
+    "field": "Requirement",
+    "claim": "Website requires an SEO upgrade",
+    "quote": "The site also needs an SEO upgrade itself."
+   }
+  ]
+ },
+ {
+  "id": "R34",
+  "text": "I need a unique logo that presents my brand clearly and leaves a lasting impression. The design should feature a memorable symbol or icon that can become recognizable as part of my brand identity. Please create an original, polished logo suitable for representing my brand across relevant platforms…",
+  "claims": [
+   {
+    "n": 8,
+    "field": "Project",
+    "claim": "logo",
+    "quote": "unique logo"
+   },
+   {
+    "n": 14,
+    "field": "Features",
+    "claim": "memorable symbol or icon",
+    "quote": "memorable symbol or icon"
+   },
+   {
+    "n": 27,
+    "field": "Look and feel",
+    "claim": "original, polished",
+    "quote": "original, polished"
+   },
+   {
+    "n": 53,
+    "field": "Requirement",
+    "claim": "Logo needs to be original and polished",
+    "quote": "Please create an original, polished logo suitable for representing my brand across relevant platforms"
+   },
+   {
+    "n": 126,
+    "field": "Requirement",
+    "claim": "Needs a logo",
+    "quote": "I need a unique logo"
+   },
+   {
+    "n": 184,
+    "field": "Deliverables",
+    "claim": "original, polished logo suitable for representing my brand across relevant platforms",
+    "quote": "original, polished logo suitable for representing my brand across relevant platforms"
+   },
+   {
+    "n": 300,
+    "field": "Features",
+    "claim": "presents my brand clearly and leaves a lasting impression",
+    "quote": "presents my brand clearly and leaves a lasting impression"
+   },
+   {
+    "n": 343,
+    "field": "Look and feel",
+    "claim": "feature a memorable symbol or icon that can become recognizable as part of my brand identity",
+    "quote": "feature a memorable symbol or icon that can become recognizable as part of my brand identity"
+   },
+   {
+    "n": 355,
+    "field": "Requirement",
+    "claim": "Logo should feature a memorable symbol or icon",
+    "quote": "The design should feature a memorable symbol or icon that can become recognizable as part of my brand identity"
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "text": "I need improvements to the website at [login to view URL] so it clearly promotes my marketing and promotional services. The site should feel professional, attractive, and easy to navigate, with messaging that encourages visitors to contact me or request my services.",
+  "claims": [
+   {
+    "n": 9,
+    "field": "Project",
+    "claim": "improvements to the website",
+    "quote": "improvements to the website"
+   },
+   {
+    "n": 69,
+    "field": "Requirement",
+    "claim": "Primary goal to promote marketing and promotional services",
+    "quote": "clearly promotes my marketing and promotional services"
+   },
+   {
+    "n": 76,
+    "field": "Features",
+    "claim": "promotes my marketing and promotional services",
+    "quote": "promotes my marketing and promotional services"
+   },
+   {
+    "n": 80,
+    "field": "Requirement",
+    "claim": "Desired call-to-action",
+    "quote": "encourages visitors to contact me or request my services"
+   },
+   {
+    "n": 350,
+    "field": "Requirement",
+    "claim": "Desired aesthetic and usability",
+    "quote": "feel professional, attractive, and easy to navigate"
+   },
+   {
+    "n": 439,
+    "field": "Requirement",
+    "claim": "Target website URL",
+    "quote": "[login to view URL]"
+   },
+   {
+    "n": 452,
+    "field": "Look and feel",
+    "claim": "professional, ,",
+    "quote": "professional, attractive, and easy to navigate"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "text": "Migrate WooCommerce store and build new website for Ritz Fashion Trendz India We want to migrate our store [login to view URL] into a new website under the brand Ritz Fashion Trendz India. We sell blouses, sarees, jewellery and shapewear. Scope New mobile-friendly design and branding Migrate…",
+  "claims": [
+   {
+    "n": 11,
+    "field": "Project",
+    "claim": "new website under the brand Ritz Fashion Trendz India",
+    "quote": "new website under the brand Ritz Fashion Trendz India"
+   },
+   {
+    "n": 38,
+    "field": "Requirement",
+    "claim": "New mobile-friendly design and branding requirement",
+    "quote": "Scope New mobile-friendly design and branding"
+   },
+   {
+    "n": 58,
+    "field": "Requirement",
+    "claim": "New brand/website name",
+    "quote": "new website under the brand Ritz Fashion Trendz India"
+   },
+   {
+    "n": 175,
+    "field": "Other details",
+    "claim": "We sell blouses, sarees, jewellery and shapewear.",
+    "quote": "We sell blouses, sarees, jewellery and shapewear."
+   },
+   {
+    "n": 237,
+    "field": "Features",
+    "claim": "Migrate…",
+    "quote": "Migrate"
+   },
+   {
+    "n": 245,
+    "field": "Project",
+    "claim": "Migrate WooCommerce store and build new website for Ritz Fashion Trendz India",
+    "quote": "Migrate WooCommerce store and build new website for Ritz Fashion Trendz India"
+   },
+   {
+    "n": 261,
+    "field": "Look and feel",
+    "claim": "design and branding",
+    "quote": "design and branding"
+   },
+   {
+    "n": 359,
+    "field": "Requirement",
+    "claim": "Products sold",
+    "quote": "We sell blouses, sarees, jewellery and shapewear."
+   },
+   {
+    "n": 377,
+    "field": "Requirement",
+    "claim": "Current store URL to migrate",
+    "quote": "migrate our store [login to view URL]"
+   }
+  ]
+ },
+ {
+  "id": "R40",
+  "text": "Hi We require a 1 Page wordpress website with the following sections (we also have a User interface for from one of our other sites for you to kind of replicate): WORDPRESS WEBSITE Hero Section (we already have the visuals) Client Logos just laid out left to right Sectors we Specialise in (this…",
+  "claims": [
+   {
+    "n": 12,
+    "field": "Features",
+    "claim": "Hero Section",
+    "quote": "Hero Section"
+   },
+   {
+    "n": 48,
+    "field": "Requirement",
+    "claim": "Reference UI available from another site",
+    "quote": "we also have a User interface for from one of our other sites for you to kind of replicate"
+   },
+   {
+    "n": 57,
+    "field": "Pages and sections",
+    "claim": "Hero Section",
+    "quote": "Hero Section"
+   },
+   {
+    "n": 64,
+    "field": "Requirement",
+    "claim": "Number of pages is 1",
+    "quote": "1 Page"
+   },
+   {
+    "n": 77,
+    "field": "Pages and sections",
+    "claim": "Sectors we Specialise in",
+    "quote": "Sectors we Specialise in"
+   },
+   {
+    "n": 106,
+    "field": "Requirement",
+    "claim": "Client logos section layout",
+    "quote": "Client Logos just laid out left to right"
+   },
+   {
+    "n": 180,
+    "field": "Features",
+    "claim": "Sectors we Specialise in",
+    "quote": "Sectors we Specialise in"
+   },
+   {
+    "n": 203,
+    "field": "Platform and tech",
+    "claim": "wordpress",
+    "quote": "wordpress"
+   },
+   {
+    "n": 241,
+    "field": "Pages and sections",
+    "claim": "Client Logos",
+    "quote": "Client Logos"
+   },
+   {
+    "n": 265,
+    "field": "Requirement",
+    "claim": "Sectors we specialise in section",
+    "quote": "Sectors we Specialise in"
+   },
+   {
+    "n": 276,
+    "field": "Content (text, photos)",
+    "claim": "visuals",
+    "quote": "we already have the visuals"
+   },
+   {
+    "n": 291,
+    "field": "Features",
+    "claim": "Client Logos just laid out left to right",
+    "quote": "Client Logos just laid out left to right"
+   },
+   {
+    "n": 307,
+    "field": "Pages and sections",
+    "claim": "1 Page",
+    "quote": "1 Page"
+   },
+   {
+    "n": 346,
+    "field": "Requirement",
+    "claim": "Hero section has existing visuals",
+    "quote": "Hero Section (we already have the visuals)"
+   },
+   {
+    "n": 360,
+    "field": "Requirement",
+    "claim": "Platform is WordPress",
+    "quote": "1 Page wordpress website"
+   },
+   {
+    "n": 364,
+    "field": "Project",
+    "claim": "1 Page wordpress website",
+    "quote": "1 Page wordpress website"
+   }
+  ]
+ },
+ {
+  "id": "R44",
+  "text": "I need a developer to build a new e-commerce website for a small UK retail business. It should be mobile-friendly and have product listings, a cart, secure checkout (Stripe/PayPal) and an easy admin area for managing products and stock. I'm happy to use Shopify, WooCommerce or whatever you…",
+  "claims": [
+   {
+    "n": 13,
+    "field": "Other constraints",
+    "claim": "small UK retail business",
+    "quote": "small UK retail business"
+   },
+   {
+    "n": 55,
+    "field": "Project",
+    "claim": "new e-commerce website for a UK retail business",
+    "quote": "new e-commerce website for a small UK retail business"
+   },
+   {
+    "n": 67,
+    "field": "Features",
+    "claim": "product listings",
+    "quote": "product listings"
+   },
+   {
+    "n": 73,
+    "field": "Requirement",
+    "claim": "Mobile-friendly design",
+    "quote": "mobile-friendly"
+   },
+   {
+    "n": 82,
+    "field": "Requirement",
+    "claim": "New e-commerce website for a small UK retail business",
+    "quote": "build a new e-commerce website for a small UK retail business"
+   },
+   {
+    "n": 125,
+    "field": "Look and feel",
+    "claim": "mobile-friendly",
+    "quote": "mobile-friendly"
+   },
+   {
+    "n": 134,
+    "field": "Requirement",
+    "claim": "Secure checkout with Stripe or PayPal",
+    "quote": "secure checkout (Stripe/PayPal)"
+   },
+   {
+    "n": 137,
+    "field": "Features",
+    "claim": "checkout (Stripe/PayPal)",
+    "quote": "secure checkout (Stripe/PayPal)"
+   },
+   {
+    "n": 200,
+    "field": "Requirement",
+    "claim": "Product listings and a cart",
+    "quote": "product listings, a cart"
+   },
+   {
+    "n": 282,
+    "field": "Features",
+    "claim": "mobile-friendly",
+    "quote": "mobile-friendly"
+   },
+   {
+    "n": 311,
+    "field": "Requirement",
+    "claim": "Easy admin area for managing products and stock",
+    "quote": "easy admin area for managing products and stock"
+   },
+   {
+    "n": 398,
+    "field": "Features",
+    "claim": "a cart",
+    "quote": "a cart"
+   },
+   {
+    "n": 421,
+    "field": "Features",
+    "claim": "an easy admin area for managing products and stock",
+    "quote": "an easy admin area for managing products and stock"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "text": "I want to build the first version of a professional networking community designed to connect professionals worldwide. The platform should include: - Job listings and job applications - Employer profiles and job posting tools - Professional search by job title, skills, and location The experience…",
+  "claims": [
+   {
+    "n": 18,
+    "field": "Project",
+    "claim": "professional networking community",
+    "quote": "professional networking community"
+   },
+   {
+    "n": 110,
+    "field": "Requirement",
+    "claim": "Employer profiles and job posting tools",
+    "quote": "- Employer profiles and job posting tools"
+   },
+   {
+    "n": 118,
+    "field": "Features",
+    "claim": "Professional search by job title, skills, and location",
+    "quote": "Professional search by job title, skills, and location"
+   },
+   {
+    "n": 142,
+    "field": "Features",
+    "claim": "Job listings and job applications",
+    "quote": "Job listings and job applications"
+   },
+   {
+    "n": 185,
+    "field": "Requirement",
+    "claim": "First version of a professional networking community to connect professionals worldwide",
+    "quote": "I want to build the first version of a professional networking community designed to connect professionals worldwide."
+   },
+   {
+    "n": 218,
+    "field": "Features",
+    "claim": "Employer profiles and job posting tools",
+    "quote": "Employer profiles and job posting tools"
+   },
+   {
+    "n": 236,
+    "field": "Requirement",
+    "claim": "Job listings and job applications",
+    "quote": "- Job listings and job applications"
+   },
+   {
+    "n": 322,
+    "field": "Other constraints",
+    "claim": "worldwide",
+    "quote": "worldwide"
+   },
+   {
+    "n": 409,
+    "field": "Requirement",
+    "claim": "Professional search by job title, skills, and location",
+    "quote": "- Professional search by job title, skills, and location"
+   }
+  ]
+ },
+ {
+  "id": "R30",
+  "text": "BUDGET: Under A$500 fixed price for the first version (MVP). Please only bid if you can deliver the core app within this budget. Data/API subscription costs are separate and paid by me directly – please state those monthly costs clearly in your bid. I want an experienced iOS developer to build an…",
+  "claims": [
+   {
+    "n": 21,
+    "field": "Project",
+    "claim": "core app",
+    "quote": "core app"
+   },
+   {
+    "n": 220,
+    "field": "Budget",
+    "claim": "Under A$500 fixed price",
+    "quote": "Under A$500 fixed price for the first version (MVP)"
+   },
+   {
+    "n": 392,
+    "field": "Requirement",
+    "claim": "Platform requirement is iOS",
+    "quote": "I want an experienced iOS developer to build an…"
+   },
+   {
+    "n": 447,
+    "field": "Requirement",
+    "claim": "Data and API subscription costs are separate and paid directly by the client",
+    "quote": "Data/API subscription costs are separate and paid by me directly"
+   },
+   {
+    "n": 496,
+    "field": "Requirement",
+    "claim": "Budget is under A$500 fixed price for the first version (MVP)",
+    "quote": "BUDGET: Under A$500 fixed price for the first version (MVP)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "text": "I need a user-friendly eCommerce website for selling toys and learning products for kids. Customers should be able to browse products, add items to their cart, complete purchases online, create an account, and track their orders. The website should support Credit or debit cards, PayPal or digital…",
+  "claims": [
+   {
+    "n": 28,
+    "field": "Project",
+    "claim": "eCommerce website for selling toys and learning products for kids",
+    "quote": "user-friendly eCommerce website for selling toys and learning products for kids"
+   },
+   {
+    "n": 31,
+    "field": "Requirement",
+    "claim": "Product browsing",
+    "quote": "browse products"
+   },
+   {
+    "n": 34,
+    "field": "Requirement",
+    "claim": "User accounts",
+    "quote": "create an account"
+   },
+   {
+    "n": 163,
+    "field": "Requirement",
+    "claim": "Product type",
+    "quote": "selling toys and learning products for kids"
+   },
+   {
+    "n": 164,
+    "field": "Requirement",
+    "claim": "Partial payment methods",
+    "quote": "Credit or debit cards, PayPal or digital…"
+   },
+   {
+    "n": 167,
+    "field": "Requirement",
+    "claim": "Online checkout",
+    "quote": "complete purchases online"
+   },
+   {
+    "n": 194,
+    "field": "Features",
+    "claim": "browse products",
+    "quote": "browse products"
+   },
+   {
+    "n": 216,
+    "field": "Features",
+    "claim": "complete purchases online",
+    "quote": "complete purchases online"
+   },
+   {
+    "n": 217,
+    "field": "Features",
+    "claim": "create an account",
+    "quote": "create an account"
+   },
+   {
+    "n": 244,
+    "field": "Features",
+    "claim": "add items to their cart",
+    "quote": "add items to their cart"
+   },
+   {
+    "n": 287,
+    "field": "Features",
+    "claim": "track their orders",
+    "quote": "track their orders"
+   },
+   {
+    "n": 323,
+    "field": "Requirement",
+    "claim": "Shopping cart",
+    "quote": "add items to their cart"
+   },
+   {
+    "n": 379,
+    "field": "Requirement",
+    "claim": "User-friendly design",
+    "quote": "user-friendly eCommerce website"
+   },
+   {
+    "n": 420,
+    "field": "Requirement",
+    "claim": "Order tracking",
+    "quote": "track their orders"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "text": "I need a polished, mobile-friendly website or landing page for my cookie brand that allows customers to order cookies online. The site should showcase my brand and make it easy for customers to select from ready-made cookie boxes, add them to their order, and complete checkout.",
+  "claims": [
+   {
+    "n": 29,
+    "field": "Features",
+    "claim": "select from ready-made cookie boxes",
+    "quote": "make it easy for customers to select from ready-made cookie boxes, add them to their order, and complete checkout"
+   },
+   {
+    "n": 30,
+    "field": "Other constraints",
+    "claim": "mobile-friendly",
+    "quote": "mobile-friendly"
+   },
+   {
+    "n": 81,
+    "field": "Requirement",
+    "claim": "Online ordering capability for cookies",
+    "quote": "allows customers to order cookies online"
+   },
+   {
+    "n": 144,
+    "field": "Requirement",
+    "claim": "Brand showcase",
+    "quote": "showcase my brand"
+   },
+   {
+    "n": 240,
+    "field": "Features",
+    "claim": "add them to their order",
+    "quote": "add them to their order"
+   },
+   {
+    "n": 267,
+    "field": "Features",
+    "claim": "showcase my brand",
+    "quote": "showcase my brand"
+   },
+   {
+    "n": 283,
+    "field": "Features",
+    "claim": "order cookies online",
+    "quote": "allows customers to order cookies online"
+   },
+   {
+    "n": 326,
+    "field": "Requirement",
+    "claim": "Polished, mobile-friendly design",
+    "quote": "polished, mobile-friendly website or landing page"
+   },
+   {
+    "n": 368,
+    "field": "Features",
+    "claim": "complete checkout",
+    "quote": "complete checkout"
+   },
+   {
+    "n": 390,
+    "field": "Requirement",
+    "claim": "Checkout functionality",
+    "quote": "complete checkout"
+   },
+   {
+    "n": 486,
+    "field": "Requirement",
+    "claim": "Selection of ready-made cookie boxes",
+    "quote": "select from ready-made cookie boxes, add them to their order"
+   }
+  ]
+ },
+ {
+  "id": "R58",
+  "text": "We are looking for a skilled website builder to create a Model United Nations (MUN) registration website. The website should include a user-friendly registration system and integrate a secure payment gateway for processing fees. The final deliverable should be a fully functional website ready for…",
+  "claims": [
+   {
+    "n": 41,
+    "field": "Features",
+    "claim": "integrate a payment gateway for processing fees",
+    "quote": "integrate a secure payment gateway for processing fees"
+   },
+   {
+    "n": 168,
+    "field": "Project",
+    "claim": "Model United Nations (MUN) registration website",
+    "quote": "Model United Nations (MUN) registration website"
+   },
+   {
+    "n": 179,
+    "field": "Deliverables",
+    "claim": "fully functional website",
+    "quote": "fully functional website ready for"
+   },
+   {
+    "n": 235,
+    "field": "Requirement",
+    "claim": "Project type: Model United Nations (MUN) registration website",
+    "quote": "create a Model United Nations (MUN) registration website"
+   },
+   {
+    "n": 251,
+    "field": "Requirement",
+    "claim": "User-friendly registration system",
+    "quote": "include a user-friendly registration system"
+   },
+   {
+    "n": 468,
+    "field": "Requirement",
+    "claim": "Final deliverable: fully functional website",
+    "quote": "The final deliverable should be a fully functional website ready for…"
+   },
+   {
+    "n": 470,
+    "field": "Features",
+    "claim": "registration system",
+    "quote": "user-friendly registration system"
+   },
+   {
+    "n": 481,
+    "field": "Requirement",
+    "claim": "Secure payment gateway integration",
+    "quote": "integrate a secure payment gateway for processing fees"
+   }
+  ]
+ },
+ {
+  "id": "R54",
+  "text": "I am looking for an experienced developer for a confidential web application involving third-party APi integration, secure user accounts and privacy- focused verification. We will discuss suitable existing technologies and development costs. Please share examples of your similar work.",
+  "claims": [
+   {
+    "n": 42,
+    "field": "Features",
+    "claim": "third-party APi integration",
+    "quote": "third-party APi integration"
+   },
+   {
+    "n": 123,
+    "field": "Requirement",
+    "claim": "Type of project is a web application",
+    "quote": "confidential web application"
+   },
+   {
+    "n": 221,
+    "field": "Features",
+    "claim": "user accounts",
+    "quote": "secure user accounts"
+   },
+   {
+    "n": 243,
+    "field": "Requirement",
+    "claim": "Requires third-party API integration",
+    "quote": "third-party APi integration"
+   },
+   {
+    "n": 247,
+    "field": "Project",
+    "claim": "confidential web application",
+    "quote": "confidential web application"
+   },
+   {
+    "n": 262,
+    "field": "Requirement",
+    "claim": "Requires secure user accounts",
+    "quote": "secure user accounts"
+   },
+   {
+    "n": 423,
+    "field": "Requirement",
+    "claim": "Requires privacy-focused verification",
+    "quote": "privacy-focused verification"
+   },
+   {
+    "n": 429,
+    "field": "Features",
+    "claim": "privacy- focused verification",
+    "quote": "privacy- focused verification"
+   },
+   {
+    "n": 445,
+    "field": "Requirement",
+    "claim": "Development costs are to be discussed",
+    "quote": "development costs"
+   },
+   {
+    "n": 485,
+    "field": "Requirement",
+    "claim": "Technology stack is to be discussed",
+    "quote": "We will discuss suitable existing technologies"
+   }
+  ]
+ },
+ {
+  "id": "R26",
+  "text": "I need my Android app tested before its first Google Play release. Please test it on a mix of Android phones and tablets, with the main focus on checking that all app features work correctly. I need clear feedback on any issues you find, including the device used, steps to reproduce the problem,…",
+  "claims": [
+   {
+    "n": 51,
+    "field": "Requirement",
+    "claim": "Device types include both phones and tablets",
+    "quote": "Android phones and tablets"
+   },
+   {
+    "n": 72,
+    "field": "Requirement",
+    "claim": "Primary testing focus is functional testing of all features",
+    "quote": "checking that all app features work correctly"
+   },
+   {
+    "n": 268,
+    "field": "Features",
+    "claim": "checking that all app features work correctly",
+    "quote": "checking that all app features work correctly"
+   },
+   {
+    "n": 357,
+    "field": "Project",
+    "claim": "Android app tested",
+    "quote": "Android app tested"
+   },
+   {
+    "n": 370,
+    "field": "Requirement",
+    "claim": "Platform is Android",
+    "quote": "Android app"
+   },
+   {
+    "n": 375,
+    "field": "Requirement",
+    "claim": "Timing is before first Google Play release",
+    "quote": "before its first Google Play release"
+   },
+   {
+    "n": 443,
+    "field": "Requirement",
+    "claim": "Feedback requirements include device used and reproduction steps",
+    "quote": "including the device used, steps to reproduce the problem"
+   },
+   {
+    "n": 498,
+    "field": "Deliverables",
+    "claim": "clear feedback on any issues you find, including the device used, steps to reproduce the problem",
+    "quote": "clear feedback on any issues you find, including the device used, steps to reproduce the problem"
+   }
+  ]
+ },
+ {
+  "id": "R60",
+  "text": "We are seeking an experienced WordPress developer to update two WordPress websites with basic data such as image and text updates. The developer will be responsible for making the sites live on cPanel with the provided data.Project Scope & Key Tasks:Update images and text content on two WordPress…",
+  "claims": [
+   {
+    "n": 59,
+    "field": "Features",
+    "claim": "Update images and text content on two WordPress",
+    "quote": "Update images and text content on two WordPress"
+   },
+   {
+    "n": 101,
+    "field": "Content (text, photos)",
+    "claim": "provided data",
+    "quote": "provided data"
+   },
+   {
+    "n": 143,
+    "field": "Features",
+    "claim": "making the sites live on cPanel",
+    "quote": "making the sites live on cPanel"
+   },
+   {
+    "n": 183,
+    "field": "Project",
+    "claim": "update two WordPress websites",
+    "quote": "update two WordPress websites"
+   },
+   {
+    "n": 230,
+    "field": "Platform and tech",
+    "claim": "cPanel",
+    "quote": "cPanel"
+   },
+   {
+    "n": 419,
+    "field": "Platform and tech",
+    "claim": "WordPress",
+    "quote": "WordPress"
+   },
+   {
+    "n": 422,
+    "field": "Features",
+    "claim": "image and text updates",
+    "quote": "basic data such as image and text updates"
+   },
+   {
+    "n": 438,
+    "field": "Requirement",
+    "claim": "Task types include image and text updates",
+    "quote": "basic data such as image and text updates"
+   },
+   {
+    "n": 459,
+    "field": "Requirement",
+    "claim": "Scope includes two websites",
+    "quote": "update two WordPress websites"
+   },
+   {
+    "n": 475,
+    "field": "Requirement",
+    "claim": "Deployment task includes making sites live on cPanel",
+    "quote": "making the sites live on cPanel with the provided data"
+   },
+   {
+    "n": 476,
+    "field": "Requirement",
+    "claim": "Platform is WordPress",
+    "quote": "experienced WordPress developer to update two WordPress websites"
+   }
+  ]
+ },
+ {
+  "id": "R32",
+  "text": "I need a bold, eye-catching logo that combines a symbol or icon with my brand name. The design will be used primarily on my website and social media, so it should be clear, memorable, and visually strong across digital formats. Please provide the final logo in high-resolution, web-ready formats,…",
+  "claims": [
+   {
+    "n": 61,
+    "field": "Look and feel",
+    "claim": "clear, memorable, and visually strong",
+    "quote": "clear, memorable, and visually strong across digital formats"
+   },
+   {
+    "n": 92,
+    "field": "Requirement",
+    "claim": "Primary usage platforms",
+    "quote": "used primarily on my website and social media"
+   },
+   {
+    "n": 96,
+    "field": "Look and feel",
+    "claim": "bold",
+    "quote": "bold, eye-catching"
+   },
+   {
+    "n": 149,
+    "field": "Project",
+    "claim": "bold, logo",
+    "quote": "bold, eye-catching logo"
+   },
+   {
+    "n": 263,
+    "field": "Deliverables",
+    "claim": "high-resolution, web-ready formats",
+    "quote": "high-resolution, web-ready formats"
+   },
+   {
+    "n": 270,
+    "field": "Requirement",
+    "claim": "Logo style",
+    "quote": "bold, eye-catching logo"
+   },
+   {
+    "n": 309,
+    "field": "Requirement",
+    "claim": "Design requirements",
+    "quote": "clear, memorable, and visually strong across digital formats"
+   },
+   {
+    "n": 351,
+    "field": "Requirement",
+    "claim": "Logo type",
+    "quote": "combines a symbol or icon with my brand name"
+   },
+   {
+    "n": 371,
+    "field": "Requirement",
+    "claim": "Deliverable formats",
+    "quote": "high-resolution, web-ready formats"
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "text": "I need an existing four-page website recreated on my current website platform. The finished site should closely reflect studio design and branding structure while working properly within the existing platform. Please ensure all four pages are built cleanly, are responsive across desktop and mobile…",
+  "claims": [
+   {
+    "n": 65,
+    "field": "Pages and sections",
+    "claim": "four-page",
+    "quote": "four-page"
+   },
+   {
+    "n": 97,
+    "field": "Features",
+    "claim": "responsive across desktop and mobile",
+    "quote": "responsive across desktop and mobile"
+   },
+   {
+    "n": 214,
+    "field": "Requirement",
+    "claim": "Reflect studio design and branding structure",
+    "quote": "closely reflect studio design and branding structure"
+   },
+   {
+    "n": 233,
+    "field": "Pages and sections",
+    "claim": "four pages",
+    "quote": "all four pages"
+   },
+   {
+    "n": 302,
+    "field": "Requirement",
+    "claim": "Use the current website platform",
+    "quote": "on my current website platform"
+   },
+   {
+    "n": 381,
+    "field": "Other details",
+    "claim": "responsive across desktop and mobile",
+    "quote": "responsive across desktop and mobile"
+   },
+   {
+    "n": 428,
+    "field": "Requirement",
+    "claim": "Ensure responsive design across desktop and mobile",
+    "quote": "responsive across desktop and mobile"
+   },
+   {
+    "n": 440,
+    "field": "Project",
+    "claim": "four-page website recreated",
+    "quote": "four-page website recreated"
+   },
+   {
+    "n": 461,
+    "field": "Requirement",
+    "claim": "Recreate an existing four-page website",
+    "quote": "I need an existing four-page website recreated"
+   },
+   {
+    "n": 462,
+    "field": "Look and feel",
+    "claim": "studio design and branding structure",
+    "quote": "studio design and branding structure"
+   }
+  ]
+ },
+ {
+  "id": "R38",
+  "text": "We are a London air conditioning and heat pump installer working with homes and commercial buildings. Our WordPress site needs a careful clean-up and improvement before spring. The site: WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus.",
+  "claims": [
+   {
+    "n": 68,
+    "field": "Requirement",
+    "claim": "Platform and core plugins",
+    "quote": "WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus."
+   },
+   {
+    "n": 95,
+    "field": "Requirement",
+    "claim": "Business type and location",
+    "quote": "London air conditioning and heat pump installer working with homes and commercial buildings."
+   },
+   {
+    "n": 324,
+    "field": "Project",
+    "claim": "WordPress site -up and improvement",
+    "quote": "WordPress site needs a careful clean-up and improvement"
+   },
+   {
+    "n": 356,
+    "field": "Requirement",
+    "claim": "Project timing",
+    "quote": "before spring"
+   },
+   {
+    "n": 365,
+    "field": "Platform and tech",
+    "claim": "WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus",
+    "quote": "WordPress, Elementor and Elementor Pro, ElementsKit Lite and Pro, Yoast SEO and UpdraftPlus"
+   }
+  ]
+ },
+ {
+  "id": "R20",
+  "text": "I need a skilled developer to create an ecommerce website for selling physical products directly to customers. Key Requirements: - Product search and filters - Customer accounts with order tracking - Product reviews and ratings Ideal Skills and Experience: - Proven experience in building ecommerce…",
+  "claims": [
+   {
+    "n": 71,
+    "field": "Features",
+    "claim": "Customer accounts with order tracking",
+    "quote": "Customer accounts with order tracking"
+   },
+   {
+    "n": 156,
+    "field": "Features",
+    "claim": "Product reviews and ratings",
+    "quote": "Product reviews and ratings"
+   },
+   {
+    "n": 187,
+    "field": "Features",
+    "claim": "Product search and filters",
+    "quote": "Product search and filters"
+   },
+   {
+    "n": 198,
+    "field": "Project",
+    "claim": "ecommerce website for selling physical products directly to customers",
+    "quote": "ecommerce website for selling physical products directly to customers"
+   },
+   {
+    "n": 295,
+    "field": "Requirement",
+    "claim": "Product search and filters",
+    "quote": "Product search and filters"
+   },
+   {
+    "n": 353,
+    "field": "Requirement",
+    "claim": "Product reviews and ratings",
+    "quote": "Product reviews and ratings"
+   },
+   {
+    "n": 449,
+    "field": "Requirement",
+    "claim": "Type of website",
+    "quote": "ecommerce website for selling physical products directly to customers"
+   },
+   {
+    "n": 482,
+    "field": "Requirement",
+    "claim": "Customer accounts and order tracking",
+    "quote": "Customer accounts with order tracking"
+   }
+  ]
+ },
+ {
+  "id": "R52",
+  "text": "I need a full redevelopment of [login to view URL] with a completely new, modern, eye-catching look that strengthens the brand and creates a better customer experience. The new website should allow customers to browse the menu, view restaurant details, order food online for delivery or collection,…",
+  "claims": [
+   {
+    "n": 75,
+    "field": "Look and feel",
+    "claim": "completely new, , look",
+    "quote": "completely new, modern, eye-catching look that strengthens the brand and creates a better customer experience"
+   },
+   {
+    "n": 146,
+    "field": "Project",
+    "claim": "full redevelopment of [login to view URL]",
+    "quote": "full redevelopment of [login to view URL]"
+   },
+   {
+    "n": 153,
+    "field": "Features",
+    "claim": "browse the menu",
+    "quote": "browse the menu"
+   },
+   {
+    "n": 204,
+    "field": "Requirement",
+    "claim": "Order food online for delivery or collection",
+    "quote": "order food online for delivery or collection"
+   },
+   {
+    "n": 339,
+    "field": "Requirement",
+    "claim": "Allow customers to browse the menu",
+    "quote": "allow customers to browse the menu"
+   },
+   {
+    "n": 349,
+    "field": "Requirement",
+    "claim": "View restaurant details",
+    "quote": "view restaurant details"
+   },
+   {
+    "n": 397,
+    "field": "Features",
+    "claim": "view restaurant details",
+    "quote": "view restaurant details"
+   },
+   {
+    "n": 489,
+    "field": "Requirement",
+    "claim": "Full redevelopment of an existing website",
+    "quote": "I need a full redevelopment of [login to view URL]"
+   }
+  ]
+ },
+ {
+  "id": "R24",
+  "text": "I need a finished website or digital product completed and ready to use. Please create a functional, polished result with a clear layout, reliable performance, and a smooth user experience.",
+  "claims": [
+   {
+    "n": 78,
+    "field": "Definition of done",
+    "claim": "ready to use",
+    "quote": "ready to use"
+   },
+   {
+    "n": 195,
+    "field": "Features",
+    "claim": "performance",
+    "quote": "reliable performance"
+   },
+   {
+    "n": 205,
+    "field": "Features",
+    "claim": "user experience",
+    "quote": "smooth user experience"
+   },
+   {
+    "n": 280,
+    "field": "Deliverables",
+    "claim": "completed and ready to use",
+    "quote": "completed and ready to use"
+   },
+   {
+    "n": 288,
+    "field": "Features",
+    "claim": "polished result",
+    "quote": "polished result"
+   },
+   {
+    "n": 410,
+    "field": "Features",
+    "claim": "functional",
+    "quote": "functional"
+   },
+   {
+    "n": 454,
+    "field": "Look and feel",
+    "claim": "clear layout",
+    "quote": "clear layout"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "text": "We are looking for an experienced and reliable freelance WordPress Developer to design and develop a professional, modern and fully responsive website for Swankiz Limited. The project involves creating a clean, well-structured website with an attractive design, smooth navigation and a consistent…",
+  "claims": [
+   {
+    "n": 91,
+    "field": "Platform and tech",
+    "claim": "WordPress",
+    "quote": "WordPress"
+   },
+   {
+    "n": 111,
+    "field": "Requirement",
+    "claim": "Platform",
+    "quote": "WordPress Developer"
+   },
+   {
+    "n": 112,
+    "field": "Features",
+    "claim": "navigation",
+    "quote": "smooth navigation"
+   },
+   {
+    "n": 117,
+    "field": "Project",
+    "claim": "website for Swankiz Limited",
+    "quote": "website for Swankiz Limited"
+   },
+   {
+    "n": 155,
+    "field": "Look and feel",
+    "claim": "attractive design",
+    "quote": "attractive design"
+   },
+   {
+    "n": 213,
+    "field": "Requirement",
+    "claim": "Design and functionality goals",
+    "quote": "design and develop a professional, modern and fully responsive website for Swankiz Limited. The project involves creating a clean, well-structured website with an attractive design, smooth navigation and a consistent"
+   },
+   {
+    "n": 255,
+    "field": "Requirement",
+    "claim": "Company Name",
+    "quote": "Swankiz Limited"
+   },
+   {
+    "n": 318,
+    "field": "Look and feel",
+    "claim": "professional, and fully responsive",
+    "quote": "professional, modern and fully responsive"
+   },
+   {
+    "n": 389,
+    "field": "Look and feel",
+    "claim": "clean, well-structured",
+    "quote": "clean, well-structured"
+   }
+  ]
+ },
+ {
+  "id": "R56",
+  "text": "WordPress Website Redesign – Music Studio & Talent Agency I am looking for an experienced WordPress designer and developer to complete my recording and rehearsal studio and music agency website. Website: [url] The website is already set up with WordPress, Astra and Spectra.",
+  "claims": [
+   {
+    "n": 98,
+    "field": "Platform and tech",
+    "claim": "WordPress, Astra and Spectra",
+    "quote": "WordPress, Astra and Spectra"
+   },
+   {
+    "n": 162,
+    "field": "Project",
+    "claim": "recording and rehearsal studio and music agency website",
+    "quote": "recording and rehearsal studio and music agency website"
+   },
+   {
+    "n": 289,
+    "field": "Requirement",
+    "claim": "Project type",
+    "quote": "WordPress Website Redesign – Music Studio & Talent Agency"
+   },
+   {
+    "n": 347,
+    "field": "Requirement",
+    "claim": "Platform and theme setup",
+    "quote": "The website is already set up with WordPress, Astra and Spectra."
+   },
+   {
+    "n": 455,
+    "field": "Project",
+    "claim": "WordPress Website Redesign – Music Studio & Talent Agency",
+    "quote": "WordPress Website Redesign – Music Studio & Talent Agency"
+   }
+  ]
+ },
+ {
+  "id": "R22",
+  "text": "We are looking for an experienced full-stack developer to develop and improve a professional B2B/B2C website for a peptide and research products distribution company. Our goal is to develop a modern, secure, scalable, and mobile-friendly platform with a private client portal and a comprehensive…",
+  "claims": [
+   {
+    "n": 105,
+    "field": "Features",
+    "claim": "private client portal",
+    "quote": "private client portal"
+   },
+   {
+    "n": 177,
+    "field": "Features",
+    "claim": "mobile-friendly",
+    "quote": "mobile-friendly"
+   },
+   {
+    "n": 231,
+    "field": "Requirement",
+    "claim": "Required features",
+    "quote": "private client portal and a comprehensive"
+   },
+   {
+    "n": 274,
+    "field": "Project",
+    "claim": "professional B2B/B2C website for a peptide and research products distribution company",
+    "quote": "professional B2B/B2C website for a peptide and research products distribution company"
+   },
+   {
+    "n": 408,
+    "field": "Requirement",
+    "claim": "Project role and type",
+    "quote": "full-stack developer to develop and improve a professional B2B/B2C website for a peptide and research products distribution company"
+   },
+   {
+    "n": 433,
+    "field": "Requirement",
+    "claim": "Platform qualities",
+    "quote": "modern, secure, scalable, and mobile-friendly platform"
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "text": "I need a website or online page that clearly presents information about my business or service. The site should be easy to navigate, professional in appearance, and structured so visitors can quickly understand what I offer. Please create a clean, responsive website that works well across desktop…",
+  "claims": [
+   {
+    "n": 114,
+    "field": "Requirement",
+    "claim": "Clean, responsive website working well across desktops",
+    "quote": "clean, responsive website that works well across desktop"
+   },
+   {
+    "n": 242,
+    "field": "Requirement",
+    "claim": "Clearly presents information about business or service",
+    "quote": "clearly presents information about my business or service"
+   },
+   {
+    "n": 399,
+    "field": "Platform and tech",
+    "claim": "works well across desktop",
+    "quote": "works well across desktop"
+   },
+   {
+    "n": 435,
+    "field": "Features",
+    "claim": "responsive",
+    "quote": "responsive"
+   },
+   {
+    "n": 463,
+    "field": "Look and feel",
+    "claim": "in appearance",
+    "quote": "professional in appearance"
+   },
+   {
+    "n": 477,
+    "field": "Requirement",
+    "claim": "Easy to navigate and professional in appearance",
+    "quote": "easy to navigate, professional in appearance"
+   }
+  ]
+ },
+ {
+  "id": "R50",
+  "text": "We need a developer to build a very simple, clean web application to store and manage our client list (Phase 1 of a custom CRM). Minimum requirements for this step: • Simple login page for admin/managers. • Ability to add, edit, search, and delete client records (Name, Phone, Email, Notes, Status).",
+  "claims": [
+   {
+    "n": 145,
+    "field": "Features",
+    "claim": "login page for admin/managers",
+    "quote": "Simple login page for admin/managers."
+   },
+   {
+    "n": 182,
+    "field": "Requirement",
+    "claim": "Build a very simple, clean web application to store and manage a client list (Phase 1 of a custom CRM)",
+    "quote": "We need a developer to build a very simple, clean web application to store and manage our client list (Phase 1 of a custom CRM)."
+   },
+   {
+    "n": 316,
+    "field": "Requirement",
+    "claim": "Simple login page for admin/managers",
+    "quote": "Simple login page for admin/managers."
+   },
+   {
+    "n": 354,
+    "field": "Requirement",
+    "claim": "Ability to add, edit, search, and delete client records including Name, Phone, Email, Notes, and Status",
+    "quote": "Ability to add, edit, search, and delete client records (Name, Phone, Email, Notes, Status)."
+   },
+   {
+    "n": 378,
+    "field": "Features",
+    "claim": "Ability to add, edit, search, and delete client records",
+    "quote": "Ability to add, edit, search, and delete client records (Name, Phone, Email, Notes, Status)."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "text": "Due to the word-count limitation, I wasn’t able to include the full project description. I’ll be happy to share the complete version later, should there be interest!!!!! Website Development Requirements Specification & Request for Proposal Phased Development Approach",
+  "claims": [
+   {
+    "n": 227,
+    "field": "Project",
+    "claim": "Website Development",
+    "quote": "Website Development"
+   },
+   {
+    "n": 269,
+    "field": "Requirement",
+    "claim": "Website Development Requirements Specification & Request for Proposal",
+    "quote": "Website Development Requirements Specification & Request for Proposal"
+   },
+   {
+    "n": 487,
+    "field": "Requirement",
+    "claim": "Phased Development Approach",
+    "quote": "Phased Development Approach"
+   }
+  ]
+ },
+ {
+  "id": "R46",
+  "text": "I need a freelancer with years of experience and UK based to speed up my website.",
+  "claims": [
+   {
+    "n": 253,
+    "field": "Project",
+    "claim": "website",
+    "quote": "website"
+   },
+   {
+    "n": 312,
+    "field": "Requirement",
+    "claim": "Goal is to speed up the website",
+    "quote": "speed up my website"
+   },
+   {
+    "n": 411,
+    "field": "Requirement",
+    "claim": "Location is UK based",
+    "quote": "UK based"
+   }
+  ]
+ },
+ {
+  "id": "R28",
+  "text": "I'm looking for a skilled app developer to create a shopping or booking app focused on booking appointments or services. Key Features: - Users can choose a date and time from available slots - Integrated payment system to pay for appointments within the app - Booking reminders and notifications",
+  "claims": [
+   {
+    "n": 314,
+    "field": "Requirement",
+    "claim": "Date and time selection",
+    "quote": "Users can choose a date and time from available slots"
+   },
+   {
+    "n": 402,
+    "field": "Features",
+    "claim": "Booking reminders and notifications",
+    "quote": "Booking reminders and notifications"
+   },
+   {
+    "n": 404,
+    "field": "Requirement",
+    "claim": "Payment integration",
+    "quote": "Integrated payment system to pay for appointments within the app"
+   },
+   {
+    "n": 415,
+    "field": "Features",
+    "claim": "Integrated payment system to pay for appointments within the app",
+    "quote": "Integrated payment system to pay for appointments within the app"
+   },
+   {
+    "n": 417,
+    "field": "Requirement",
+    "claim": "Notifications",
+    "quote": "Booking reminders and notifications"
+   },
+   {
+    "n": 430,
+    "field": "Features",
+    "claim": "Users can choose a date and time from available slots",
+    "quote": "Users can choose a date and time from available slots"
+   },
+   {
+    "n": 491,
+    "field": "Requirement",
+    "claim": "App type",
+    "quote": "shopping or booking app focused on booking appointments or services"
+   }
+  ]
+ }
+]
