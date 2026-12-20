@@ -69,6 +69,20 @@ export function agree(slot, a, b) {
   const sameQualifiers = qa.size === qb.size && [...qa].every((x) => qb.has(x));
   if (!sameQualifiers) return { agree: false, how: 'qualifier' };
 
+  const ta0 = contentTokens(a.value), tb0 = contentTokens(b.value);
+  if (!ta0.length || !tb0.length) {
+    // one reader gave an empty value ("I"): fall back to "same quote"
+    const qa0 = norm(a.quote).replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), qb0 = norm(b.quote).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    return { agree: !!qa0 && qa0 === qb0, how: 'quote' };
+  }
+  if (slot === 'project') {
+    const ka = typeWords(a.value), kb = typeWords(b.value);
+    if (ka.size && kb.size) return { agree: [...ka].some((x) => kb.has(x)), how: 'type' };
+  }
+  if (slot === 'content') {
+    const ca = contentCanon(a), cb = contentCanon(b);
+    if (ca.who && cb.who && ca.what.size && cb.what.size) return { agree: ca.who === cb.who && [...ca.what].some((x) => cb.what.has(x)), how: 'content' };
+  }
   if (slot === 'budget') {
     const ma = parseMoney(a.value) || parseMoney(a.quote), mb = parseMoney(b.value) || parseMoney(b.quote);
     if (ma && mb) return { agree: ma.amount === mb.amount && ma.cur === mb.cur, how: 'money' };
@@ -82,7 +96,7 @@ export function agree(slot, a, b) {
     if (na != null && nb != null) return { agree: na === nb, how: 'number' };
     if ((na == null) !== (nb == null)) return { agree: false, how: 'number' };
   }
-  const ta = contentTokens(a.value), tb = contentTokens(b.value);
+  const ta = ta0, tb = tb0;
   const j = jaccard(ta, tb);
   if (j >= 0.5) return { agree: true, how: 'words' };
   // short values with the same core word ("online ordering" vs "online orders and ordering page")
@@ -91,6 +105,27 @@ export function agree(slot, a, b) {
     if (small.every((x) => big.has(x)) && big.size - small.length <= 1) return { agree: true, how: 'words' };
   }
   return { agree: false, how: 'words' };
+}
+
+const TYPE_WORDS = { website: /\b(website|web ?site|site|landing page|web ?page|online (?:store|shop)|e-?commerce|store|shop)\b/i,
+  app: /\b(app|application|apk)\b/i, webapp: /\b(web ?app|portal|dashboard|saas|crm|erp|system|software|platform)\b/i,
+  logo: /\b(logo|branding|brand identity|visiting card|business card|flyer|poster|brochure|banner)\b/i };
+function typeWords(v) { return new Set(Object.keys(TYPE_WORDS).filter((k) => TYPE_WORDS[k].test(v))); }
+
+/** Content: who supplies it, and what (photos, text, logo, product data, menu, video). */
+export function contentCanon({ value, quote }) {
+  const s = `${value} || ${quote}`.toLowerCase();
+  let who = null;
+  if (/\b(client|customer|owner)\b.*\b(provid|send|give|shar|suppl|upload)|\b(i|we|i'll|we'll|i will|we will|i can|we can|my team)\b[^.]{0,30}\b(send|provide|give|share|supply|upload|arrange)\b|\bmain (bhej|de)\b/.test(s)) who = 'client';
+  else if (/\b(freelancer|developer|designer|builder|you)\b[^.]{0,30}\b(writ|creat|arrang|sourc|provid|design|shoot)/.test(s)) who = 'freelancer';
+  const what = new Set();
+  if (/photo|image|picture|pic\b|pics\b/.test(s)) what.add('photos');
+  if (/\btext\b|content|copy\b|copywrit|descriptions?/.test(s)) what.add('text');
+  if (/\blogo\b/.test(s)) what.add('logo');
+  if (/product (?:data|details|list|info)|catalog/.test(s)) what.add('products');
+  if (/\bmenu\b/.test(s)) what.add('menu');
+  if (/video/.test(s)) what.add('video');
+  return { who, what };
 }
 
 /** A value for "same slot, different values" contradiction checks (single-valued slots only). */

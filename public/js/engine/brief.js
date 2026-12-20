@@ -62,7 +62,7 @@ export function compose(analysis, d = newDecisions(), unmask = (s) => s) {
     const w = (WEIGHT[slot] ?? 0.1) * (status[slot] === 'unclear' ? 1.25 : status[slot] === 'check' ? 0.8 : 1);
     const lead = !unclear ? null
       : unclear.kind === 'contradiction' ? unclear.why.replace('The request says both', 'You mentioned both')
-      : unclearLead(unclear.phrase || unclear.value);
+      : unclearLead(unclear.quote && unclear.quote.length <= 50 ? unclear.quote : (unclear.phrase || unclear.value));
     return { key: slot, slots: [slot], w, phrase: unclear ? (unclear.phrase || unclear.value) : null, lead, status: status[slot] };
   });
   const bi = cands.findIndex((c) => c.key === 'budget'), pi = cands.findIndex((c) => c.key === 'payment');

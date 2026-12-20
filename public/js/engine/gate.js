@@ -115,6 +115,16 @@ function pairUp(X, Y) {
 
 const READER_NAME = { A: 'Reader A', B: 'Reader B', R: 'the rule reader' };
 
+/** Which of two agreeing values to show: never an empty one; the more specific one for the project;
+ *  otherwise the shorter one; an AI reader's wording over the rule reader's. */
+function pickValue(x, y, yKey) {
+  const cx = contentTokens(x.value).length, cy = contentTokens(y.value).length;
+  if (!cx) return y.value;
+  if (!cy || yKey === 'R') return x.value;
+  if (x.slot === 'project') return cx >= cy ? x.value : y.value;
+  return cx <= cy ? x.value : y.value;
+}
+
 /**
  * @param {object} args
  * @param {string} args.text original pasted text
@@ -188,12 +198,13 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
     const { pairs, onlyX, onlyY } = pairUp(X, Y);
     for (const [x, y] of pairs) {
       const a = agree(x.slot, x, y);
-      const short = x.quote.length <= y.quote.length ? x : y;
-      const value = contentTokens(x.value).length <= contentTokens(y.value).length || yKey === 'R' ? x.value : y.value;
-      if (NOT_SCOPE.has(x.slot)) { push({ label: 'bidder', slot: x.slot, value: x.value, quote: short.quote, ms: short.ms, readers: [xKey, yKey] }); continue; }
+      // the quote shown is the union of both quotes, so a vague word next to the value is never cut off
+      const ums = [Math.min(x.ms[0], y.ms[0]), Math.max(x.ms[1], y.ms[1])];
+      const value = pickValue(x, y, yKey);
+      if (NOT_SCOPE.has(x.slot)) { push({ label: 'bidder', slot: x.slot, value, quote: t.slice(ums[0], ums[1]), ms: ums, readers: [xKey, yKey] }); continue; }
       if (a.agree) {
         stats.agreed++;
-        push({ label: 'confirmed', slot: x.slot, value, quote: short.quote, ms: short.ms, readers: [xKey, yKey], tag: 'client' });
+        push({ label: 'confirmed', slot: x.slot, value, quote: t.slice(ums[0], ums[1]), ms: ums, readers: [xKey, yKey], tag: 'client' });
       } else {
         stats.differ++;
         const ms = [Math.min(x.ms[0], y.ms[0]), Math.max(x.ms[1], y.ms[1])];
@@ -234,15 +245,21 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
   const seen = new Map();
   for (const h of floorHits) {
     const phraseN = norm(h.phrase);
-    const covering = items.filter((it) => it.ms && it.label !== 'bidder' && it.ms[0] <= h.start && it.ms[1] >= h.end);
+    const covering = items.filter((it) => it.ms && it.label !== 'bidder' && (
+      (it.ms[0] <= h.start && it.ms[1] >= h.end) ||
+      // the value itself carries the word ("around 15k") and the word sits right next to the quote
+      (norm(it.value).includes(phraseN) && h.end >= it.ms[0] - 30 && h.start <= it.ms[1] + 30)));
     if (items.some((it) => it.label === 'bidder' && it.ms && it.ms[0] <= h.start && it.ms[1] >= h.end)) continue;
     let used = false;
     for (const it of covering) {
       const valueHas = norm(it.value).includes(phraseN);
       if (it.label === 'check') {
-        // a lone vague word is Unclear whether or not the readers agreed on it
+        // a lone vague word, or a hedged/approximate line, is Unclear whether or not the readers agreed on it
         const rest = norm(it.value).replace(phraseN, ' ');
-        if (valueHas && !contentTokens(rest).length) { it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true; }
+        const nearCheck = (it.ms[1] - it.ms[0] <= 60) || valueHas;
+        if ((valueHas && !contentTokens(rest).length) || (CONTAMINATING.has(h.kind) && nearCheck)) {
+          it.label = 'unclear'; it.why = WHY[h.kind](h.phrase); it.phrase = h.phrase; it.kind = h.kind; used = true;
+        }
         continue;
       }
       if (it.label !== 'confirmed') continue;
