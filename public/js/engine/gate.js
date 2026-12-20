@@ -19,6 +19,8 @@ const CONTAMINATING = new Set(['relative_time', 'hedge', 'approx', 'alternative'
 const SINGLE_VALUED = ['budget', 'deadline', 'pages', 'revisions'];
 const NOT_SCOPE = new Set(['bidder']);
 const LIST_SLOTS = new Set(['pages', 'features', 'deliverables']);
+const NEG_BEFORE = /\b(?:no|not|don'?t|doesn'?t|never|without|except|instead of|nahi|nahin|mat)\b[^.,;!?\n]{0,25}$/i;
+const NEG_WORD = /\b(?:no|not|don'?t|doesn'?t|never|without|except|nahi|nahin|mat)\b/i;
 // words that carry no requirement once a vague word is removed ("modern sa design" -> "sa design")
 const GENERIC = new Set(['design', 'look', 'feel', 'style', 'sa', 'si', 'se', 'type', 'wala', 'wali', 'ui', 'theme', 'layout', 'vibe', 'kind', 'chahiy', 'chahiye', 'hona', 'hai', 'appearance', 'appear', 'quality', 'overall', 'experience', 'website', 'site', 'app']);
 const LIST_GENERIC = new Set(['page', 'pag', 'screen', 'section', 'aur', 'and', 'us']);
@@ -240,7 +242,10 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
     // A point inside the other reader's list point, saying nothing the list does not say, agrees with it.
     const contained = (p, others) => others.find((o) => LIST_SLOTS.has(p.slot) && o.slot === p.slot &&
       spanOverlap(p.ms, o.ms) >= 0.5 && (p.ms[1] - p.ms[0]) <= (o.ms[1] - o.ms[0]) + 8 &&
-      contentTokens(p.value).filter((w) => !LIST_GENERIC.has(w)).every((w) => contentTokens(o.value).includes(w) || contentTokens(o.quote).includes(w)));
+      contentTokens(p.value).filter((w) => !LIST_GENERIC.has(w)).every((w) => contentTokens(o.value).includes(w) || contentTokens(o.quote).includes(w)) &&
+      // "No online payments, cash on delivery only" must not confirm "online payments"
+      agree(p.slot, p, { value: t.slice(Math.min(o.ms[0], p.ms[0]), p.ms[1]), quote: '' }).how !== 'qualifier' &&
+      !NEG_BEFORE.test(t.slice(Math.max(o.ms[0], p.ms[0] - 30), p.ms[0])));
     const keepX = [], keepY = [];
     for (const p of onlyX) {
       const o = contained(p, Y);
@@ -383,7 +388,19 @@ export function analyze({ text, readings = {}, mode = 'ai', mine, force = false 
 
   // --- rules a Confirmed line must also pass
   for (const it of items) {
-    if (it.label !== 'confirmed') continue;
+    if (it.label !== 'confirmed' || !it.ms) continue;
+    // "We do not need a login page" read as "login page" by both readers: look at the words just before the value
+    if (!NEG_WORD.test(it.value)) {
+      const key = contentTokens(it.value)[0];
+      const span = t.slice(it.ms[0], it.ms[1]).toLowerCase();
+      const at = key ? span.search(new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`)) : -1;
+      const pos = at === -1 ? it.ms[0] : it.ms[0] + at;
+      if (NEG_BEFORE.test(t.slice(Math.max(0, pos - 30), pos))) {
+        it.label = 'check'; it.tag = undefined;
+        it.why = 'The words just before it may negate it ("no", "not", "without"). Check what the client meant.';
+        continue;
+      }
+    }
     if (it.slot === 'deadline' && !parseTime(it.value) && !parseTime(it.quote)) {
       // "before spring", "before its first Play Store release": a Confirmed deadline must be a date or a duration
       it.label = 'unclear'; it.kind = 'relative_time'; it.phrase = it.value; it.why = WHY.relative_time(it.value);

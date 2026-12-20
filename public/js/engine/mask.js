@@ -8,7 +8,8 @@ const PATTERNS = [
   { kind: 'email', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g },
   { kind: 'UPI', re: new RegExp(`\\b[A-Za-z0-9._-]{2,64}@(?:${UPI_HANDLES})\\b`, 'gi') },
   { kind: 'link', re: /\b(?:https?:\/\/|www\.)[^\s<>"'()]+[^\s<>"'().,!?;:]/gi },
-  { kind: 'link', re: /\b[a-z0-9][a-z0-9-]{1,62}\.(?:com|in|net|org|co\.in|co|io|app|dev|shop|store|site|online|xyz|info|biz|me|ai)\b(?:\/[^\s<>"'()]*[^\s<>"'().,!?;:])?/gi },
+  // bare domains: lowercase TLD only (so "ASP.NET" and "Hi.Me" stay text), and not a known library name
+  { kind: 'link', re: /\b(?!(?:socket|asp|node|vue|next|nuxt|chart|three|d3|express|react|ember|backbone|angular|deno|bun)\.)[A-Za-z0-9][A-Za-z0-9-]{1,62}\.(?:com|in|net|org|co\.in|co|io|app|dev|shop|store|site|online|xyz|info|biz|me|ai)\b(?:\/[^\s<>"'()]*[^\s<>"'().,!?;:])?/g },
   { kind: 'phone', re: /(?<![\d₹$])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/g },
   { kind: 'phone', re: /(?<![\d₹$])\+\d{1,3}[\s-]?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)/g },
 ];

@@ -2,9 +2,9 @@
   "date": "2026-12-20",
   "requests": 60,
   "labels": {
-    "confirmed": 152,
+    "confirmed": 151,
     "unclear": 73,
-    "check": 141,
+    "check": 142,
     "bidder": 11
   },
   "overReads": {

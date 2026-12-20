@@ -20,9 +20,11 @@ const FEATURES = [
 ];
 const PLATFORMS = 'wordpress|woocommerce|shopify|wix|webflow|squarespace|magento|opencart|react|next\\.?js|angular|vue|laravel|php|django|node\\.?js|mern|flutter|react native|kotlin|swift|android|ios|iphone|firebase|supabase|figma|canva|framer|bubble|html|css';
 
+const NEGATED = /\b(?:no|not|don'?t|doesn'?t|never|without|except|instead of|nahi|nahin|mat)\b[^.,;!?\n]{0,25}$/i;
+
 const RULES = [
   // pages
-  { slot: 'pages', re: /\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:-|to)?\s*(\d{1,2})?\s*(pages?|screens?|sections?)\b/gi, value: (m) => `${m[1]}${m[2] ? '-' + m[2] : ''} ${m[3].toLowerCase()}` },
+  { slot: 'pages', re: /\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)(?:\s*(?:-|to)\s*(\d{1,2}))?\s*(pages?|screens?|sections?)\b/gi, value: (m) => `${m[1]}${m[2] ? '-' + m[2] : ''} ${m[3].toLowerCase()}` },
   { slot: 'pages', re: new RegExp(`\\b(${PAGE_NAMES})(?:\\s+page)?\\s*(?:,|and|&)\\s*(${PAGE_NAMES})(?:(?:\\s*(?:,|and|&)\\s*(?:${PAGE_NAMES}))*)(?:\\s+pages?)?`, 'gi'), value: (m) => m[0].replace(/\s+/g, ' ') },
   // money
   { slot: 'budget', re: /(?:₹|rs\.?|inr|\$|usd)\s?\d[\d,]*(?:\.\d+)?\s?(?:k|lakh|lakhs|l|lac)?(?:\s?(?:-|to)\s?(?:₹|rs\.?|inr|\$)?\s?\d[\d,]*(?:\.\d+)?\s?(?:k|lakh|lakhs|l|lac)?)?\b|\b\d[\d,]*(?:\.\d+)?\s?(?:k|lakh|lakhs|lac)?\s?(?:rupees|rs|inr|usd|dollars)\b|\bbudget\s*(?:is|of|:|-)?\s*(?:around\s)?\d[\d,]*(?:\.\d+)?\s?(?:k|lakh|lakhs|l|lac)?\b/gi, value: (m) => m[0] },
@@ -62,6 +64,8 @@ export function rulesRead(text, accept = () => true) {
       const s = m.index, e = m.index + m[0].length;
       if (!accept(s, e)) continue;
       if (r.skipIf && r.skipIf.test(text.slice(Math.max(0, s - 40), s))) continue;
+      // "no login", "do not use WordPress", "we will not pay": a negated pattern is never a requirement
+      if (NEGATED.test(text.slice(Math.max(0, s - 30), s))) continue;
       if (taken.some(([a, b, slot]) => slot === r.slot && s < b && e > a)) continue;
       // sentence around the match: bidder requirements are not scope
       const sentStart = Math.max(text.lastIndexOf('.', s), text.lastIndexOf('\n', s)) + 1;

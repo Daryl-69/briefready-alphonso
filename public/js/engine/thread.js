@@ -79,7 +79,8 @@ export function parseThread(text) {
   // 3) email quoting: lines starting with ">" are earlier messages
   if (!format) {
     const quoted = lines.filter((l) => /^\s*>/.test(l.raw)).length;
-    if (quoted >= 1 && quoted < lines.length) {
+    const nonBlank = lines.filter((l) => l.raw.trim()).length;
+    if (quoted >= 1 && quoted < nonBlank) {
       format = 'email';
       let cur = null;
       for (const l of lines) {

@@ -83,6 +83,9 @@ export function agree(slot, a, b) {
     const ca = contentCanon(a), cb = contentCanon(b);
     if (ca.who && cb.who && ca.what.size && cb.what.size) return { agree: ca.who === cb.who && [...ca.what].some((x) => cb.what.has(x)), how: 'content' };
   }
+  // "₹15,000 - ₹20,000" is not the same reading as "₹15,000"; "2-3 rounds" is not "2 rounds"
+  const isRange = (x) => /\d[\d,.]*\s*(?:k|l|lakh)?\s*(?:-|to)\s*(?:₹|rs\.?|\$)?\s*\d/i.test(x);
+  if (['budget', 'pages', 'revisions', 'deadline'].includes(slot) && isRange(a.value) !== isRange(b.value)) return { agree: false, how: 'range' };
   if (slot === 'budget') {
     const ma = parseMoney(a.value) || parseMoney(a.quote), mb = parseMoney(b.value) || parseMoney(b.quote);
     if (ma && mb) return { agree: ma.amount === mb.amount && ma.cur === mb.cur, how: 'money' };

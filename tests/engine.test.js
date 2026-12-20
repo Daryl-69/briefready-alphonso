@@ -250,3 +250,30 @@ test('adjudication fixes: no holes after a split, clean-up is not vague, list he
   assert.ok(v.items.some((i) => i.value === 'WordPress' && i.label === 'check'));
   assert.ok(v.items.some((i) => i.value === 'Flutter' && i.label === 'bidder'));
 });
+
+test('review fixes: negation, list over-reads, ranges, ReDoS, masking', () => {
+  const neg = analyze({ text: 'No login needed, no blog, and please do not use WordPress. We will not pay ₹50,000.', mode: 'rules' });
+  assert.equal(neg.items.filter((i) => i.label === 'confirmed').length, 0, labels(neg).join(' | '));
+
+  const text = 'No online payments, cash on delivery only.';
+  const an = analyze({ text, mode: 'ai', readings: two(
+    R([{ slot: 'features', value: 'cash on delivery', quote: 'cash on delivery' }, { slot: 'features', value: 'online payments', quote: 'online payments' }]),
+    R([{ slot: 'features', value: 'cash on delivery only', quote: 'No online payments, cash on delivery only' }]),
+  ) });
+  assert.ok(!an.items.some((i) => i.label === 'confirmed' && i.value === 'online payments'), labels(an).join(' | '));
+
+  const both = analyze({ text: 'We do not need a login page.', mode: 'ai', readings: two(
+    R([{ slot: 'features', value: 'login page', quote: 'login page' }]), R([{ slot: 'features', value: 'login page', quote: 'login page' }])) });
+  assert.equal(both.items.filter((i) => i.label === 'confirmed').length, 0, labels(both).join(' | '));
+
+  const range = analyze({ text: 'Budget is ₹15,000 - ₹20,000.', mode: 'ai', readings: two(
+    R([{ slot: 'budget', value: '₹15,000', quote: '₹15,000' }]), R([{ slot: 'budget', value: '₹15,000 - ₹20,000', quote: '₹15,000 - ₹20,000' }])) });
+  assert.ok(!range.items.some((i) => i.label === 'confirmed' && i.value === '₹15,000'), labels(range).join(' | '));
+
+  const t0 = Date.now();
+  analyze({ text: '5' + ' '.repeat(11000) + 'x', mode: 'rules' });
+  assert.ok(Date.now() - t0 < 1500, `slow: ${Date.now() - t0} ms`);
+
+  const m = mask('Built on ASP.NET with socket.io. Hi.Me here. Visit mybakery.in');
+  assert.match(m.masked, /ASP\.NET/); assert.match(m.masked, /socket\.io/); assert.match(m.masked, /\[link 1\]/);
+});

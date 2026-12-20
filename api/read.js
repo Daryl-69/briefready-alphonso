@@ -11,12 +11,12 @@ function rateLimited(ip) {
   list.push(now);
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
-  return list.length > 40;
+  return list.length > 30;
 }
 
 function sameOrigin(req) {
   const origin = req.headers.origin;
-  if (!origin) return true; // non-browser clients (curl, tests)
+  if (!origin) return false; // browsers always send Origin on POST; scripts without one are refused
   try {
     const o = new URL(origin);
     return o.host === req.headers.host || o.hostname === 'localhost' || o.hostname === '127.0.0.1';
@@ -53,7 +53,7 @@ export default async function handler(req, res) {
   if (!text.trim()) return send(res, 400, { error: 'empty' });
   if (text.length > MAX_CHARS) return send(res, 413, { error: 'too_long', max: MAX_CHARS });
   const speakers = b.speakers && Array.isArray(b.speakers.client)
-    ? { client: b.speakers.client.slice(0, 10).map((s) => String(s).slice(0, 40)), mine: (b.speakers.mine || []).slice(0, 10).map((s) => String(s).slice(0, 40)) }
+    ? { client: b.speakers.client.slice(0, 10).map((s) => String(s).slice(0, 40)), mine: (Array.isArray(b.speakers.mine) ? b.speakers.mine : []).slice(0, 10).map((s) => String(s).slice(0, 40)) }
     : null;
   const avoidModel = typeof b.avoidModel === 'string' ? b.avoidModel.slice(0, 60) : undefined;
 

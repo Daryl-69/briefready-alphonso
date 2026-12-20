@@ -5,7 +5,7 @@ const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export const READER_MODELS = {
   A: (process.env.READER_A_MODELS || 'gemini-3.5-flash-lite,gemini-2.5-flash-lite').split(',').map((s) => s.trim()).filter(Boolean),
-  B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemma-4-26b-a4b-it,gemini-flash-lite-latest').split(',').map((s) => s.trim()).filter(Boolean),
+  B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemma-4-26b-a4b-it,gemini-2.5-flash').split(',').map((s) => s.trim()).filter(Boolean),
 };
 
 const keys = () => (process.env.GEMINI_API_KEY || '').split(',').map((k) => k.trim()).filter(Boolean);
@@ -58,13 +58,19 @@ export async function readWith(reader, text, speakers, opts = {}) {
         });
         const status = r.status;
         if (status === 429 || status === 503 || status === 500) { attempts.push({ model, status, ms: Date.now() - t0 }); continue; }
-        if (!r.ok) { attempts.push({ model, status, ms: Date.now() - t0 }); break; } // bad model or request: next model
+        if (!r.ok) {
+          const msg = await r.text().catch(() => '');
+          attempts.push({ model, status, ms: Date.now() - t0 });
+          if ((status === 400 || status === 403) && /api key|API_KEY|permission/i.test(msg)) continue; // bad key: try the next key
+          break; // bad model or request: next model
+        }
         const j = await r.json();
         const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') ?? '';
         const reading = sanitizeReading(txt);
         if (!reading) { attempts.push({ model, status: 'bad_json', ms: Date.now() - t0 }); break; }
         attempts.push({ model, status, ms: Date.now() - t0 });
-        return { ok: true, model, reading, ms: Date.now() - started, attempts };
+        // report the model that actually answered, so the gate can tell when A and B are the same model
+        return { ok: true, model: j.modelVersion || model, reading, ms: Date.now() - started, attempts };
       } catch (e) {
         attempts.push({ model, status: e.name === 'TimeoutError' ? 'timeout' : 'network', ms: Date.now() - t0 });
       }

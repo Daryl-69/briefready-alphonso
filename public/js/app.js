@@ -79,7 +79,7 @@ function initCompose() {
     class: 'chip', type: 'button', 'aria-pressed': 'false', dataset: { sample: s.id },
     onclick: (e) => {
       input.value = s.text;
-      state.mine = s.mine || null;
+      state.mine = s.mine || null; state.minePicked = !!s.mine;
       document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === e.currentTarget)));
       onInput();
       input.focus();
@@ -107,13 +107,18 @@ function initCompose() {
   $('#back').addEventListener('click', () => { history.length > 1 && location.hash === '#brief' ? history.back() : showCompose(); });
   renderDisclosure();
 
-  const saved = store.get(SESSION_KEY);
+  let saved = store.get(SESSION_KEY);
+  if (saved && (!saved.at || Date.now() - saved.at > 7 * 864e5)) { try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(CACHE_KEY); } catch { /* ignore */ } saved = null; }
   if (saved?.text && saved.v === ENGINE_VERSION) {
     input.value = saved.text;
     state.mine = saved.mine || null;
     if (saved.mode) { state.mode = saved.mode; const r = $(`input[name="mode"][value="${saved.mode}"]`); if (r) r.checked = true; renderDisclosure(); }
     $('#resume-row').hidden = false;
   }
+  $('#forget').addEventListener('click', () => {
+    try { localStorage.removeItem(SESSION_KEY); localStorage.removeItem(CACHE_KEY); } catch { /* ignore */ }
+    $('#resume-row').hidden = true; input.value = ''; onInput(); toast('Removed from this device');
+  });
   $('#resume').addEventListener('click', () => {
     if (state.view) { showResult(); renderAll(false); }
     else if (saved?.text) resume(saved);
@@ -144,21 +149,32 @@ function onInput() {
   box.hidden = !show;
   if (!show) { state.mine = null; return; }
   const names = th.speakers.map((s) => s.name);
-  if (!state.mine || !state.mine.every((n) => names.includes(n))) state.mine = guessMine(th);
+  if (state.mine && !state.mine.every((n) => names.includes(n))) state.mine = null;
+  // emails: the quoted part is usually the freelancer's earlier message; chats: the user must say who they are
+  if (!state.mine && th.format === 'email') { state.mine = guessMine(th); state.minePicked = true; }
+  if (!state.mine) { state.mine = th.speakers.filter((sp) => /^(me|you|freelancer)$/i.test(sp.name)).map((sp) => sp.name); state.minePicked = state.mine.length > 0; }
   $('#speakers p').textContent = th.format === 'email'
     ? 'Email with quoted text detected. Tick the parts written by you, so only the client\'s words count.'
     : 'Chat detected. Tick your own name, so only the client\'s lines count.';
   fill($('#speaker-list'), ...th.speakers.map((s) => h('label', null,
     h('input', { type: 'checkbox', checked: state.mine.includes(s.name), onchange: (e) => {
       state.mine = e.target.checked ? [...new Set([...state.mine, s.name])] : state.mine.filter((n) => n !== s.name);
+      state.minePicked = true; $('#compose-error').textContent = '';
     } }),
-    `${s.name} is me`, h('span', { class: 'count' }, ` (${s.count} ${s.count === 1 ? 'message' : 'messages'})`))));
+    `${s.name} is me`, h('span', { class: 'count' }, ` (${s.count} ${s.count === 1 ? 'message' : 'messages'})`))),
+    th.format === 'email' ? null : h('button', { class: 'btn link', type: 'button', onclick: () => {
+      state.mine = []; state.minePicked = true; $('#compose-error').textContent = '';
+      document.querySelectorAll('#speaker-list input').forEach((c) => { c.checked = false; });
+      toast('All lines count as the client\'s');
+    } }, 'None of these is me'));
 }
 
 function showError(msg) { $('#compose-error').textContent = msg; input.focus(); }
 
 // ---------- run ----------
+let runSeq = 0;
 async function run(opts = {}) {
+  const myRun = ++runSeq;
   const text = input.value;
   if (!text.trim()) return showError('Paste a client message first, or pick a sample.');
   if (text.length > MAX) return showError(`That is ${text.length.toLocaleString('en-IN')} characters. Trim it to 12,000 or fewer; keep the client's messages.`);
@@ -167,7 +183,10 @@ async function run(opts = {}) {
   state.focus = null; state.editing = null; state.force = !!opts.force; state.errors = {};
   state.mode = $('input[name="mode"]:checked')?.value || 'ai';
   const th = parseThread(text);
-  const mine = th.isThread || th.format === 'email' ? (state.mine ?? guessMine(th)) : [];
+  if (th.isThread && th.format !== 'email' && th.speakers.length >= 2 && !state.minePicked) {
+    return showError('Tick your own name in the chat first, so your lines are not counted as the client\'s.');
+  }
+  const mine = th.isThread || th.format === 'email' ? (state.mine ?? []) : [];
   state.mineUsed = mine;
   state.readings = {}; state.source = '';
   showResult();
@@ -177,15 +196,19 @@ async function run(opts = {}) {
     const { masked, speakers } = maskedForReaders(text, mine);
     const key = `${ENGINE_VERSION}:${hash(masked + '|' + JSON.stringify(speakers))}`;
     const sample = SAMPLES.find((s) => s.text === text);
-    const sampleMine = sample ? (sample.mine ?? guessMine(parseThread(sample.text))) : null;
+    const sampleMine = sample ? (sample.mine ?? (parseThread(sample.text).format === 'email' ? guessMine(parseThread(sample.text)) : [])) : null;
     const rec = sample && !opts.live && JSON.stringify(mine) === JSON.stringify(sampleMine) ? await loadRecorded(sample.id) : null;
     const cached = !opts.live && cacheGet(key);
+    if (myRun !== runSeq) return; // a newer run started while this one waited
     if (rec) { state.readings = rec.readings; state.source = 'recorded'; state.recordedAt = rec.at; }
     else if (cached) { state.readings = cached; state.source = 'cache'; }
     else {
       state.busy = true;
       renderLoading();
-      state.readings = await readBoth(masked, speakers);
+      if (masked.length > MAX) { state.busy = false; showCompose(); return showError('After masking, the text is over 12,000 characters. Trim it a little.'); }
+      const readings = await readBoth(masked, speakers);
+      if (myRun !== runSeq) return; // the user started something else meanwhile
+      state.readings = readings;
       state.busy = false;
       if (state.readings.A && state.readings.B) cacheSet(key, state.readings);
       state.source = 'live';
@@ -244,7 +267,7 @@ let saveTimer = 0;
 function saveSession() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => store.set(SESSION_KEY, {
-    v: ENGINE_VERSION, text: state.text, mode: state.mode, mine: state.mine, mineUsed: state.mineUsed,
+    v: ENGINE_VERSION, at: Date.now(), text: state.text, mode: state.mode, mine: state.mine, mineUsed: state.mineUsed,
     readings: state.readings, source: state.source, d: state.d, force: state.force,
   }), 250);
 }
@@ -617,7 +640,7 @@ function addDetail() {
 
 function currentMarkdown() {
   const md = briefMarkdown(state.view, state.text);
-  return state.d.headline ? md.replace(/^# .*$/m, `# ${state.d.headline}`) : md;
+  return state.d.headline ? md.replace(/^# .*$/m, () => `# ${state.d.headline}`) : md;
 }
 
 function downloadBrief() {
@@ -658,7 +681,7 @@ function renderQuestions() {
   });
 
   const msg = h('textarea', { class: 'message', id: 'message', value: v.clientMessage, 'aria-label': 'Message to the client',
-    oninput: (e) => { state.d.clientMessage = e.target.value; $('#reset-msg').hidden = false; saveSession(); } });
+    oninput: (e) => { state.d.clientMessage = e.target.value; $('#reset-msg').hidden = false; refreshLinks(e.target.value); saveSession(); } });
   const waHref = `https://wa.me/?text=${encodeURIComponent(v.clientMessage)}`;
   const mailHref = `mailto:?subject=${encodeURIComponent('A few questions before I quote')}&body=${encodeURIComponent(v.clientMessage)}`;
   fill($('#tab-questions'), 
@@ -689,6 +712,12 @@ function autosize(el) {
 function autosizeAll(root) {
   if (fieldSizing) return;
   requestAnimationFrame(() => root.querySelectorAll('textarea.q-text, textarea.opt').forEach(autosize));
+}
+
+function refreshLinks(m) {
+  const wa = $('#wa'), mail = $('#mail');
+  if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(m)}`;
+  if (mail) mail.href = `mailto:?subject=${encodeURIComponent('A few questions before I quote')}&body=${encodeURIComponent(m)}`;
 }
 
 // Update the generated message while the user types in a question, without re-rendering the input they are in.
@@ -772,8 +801,10 @@ const params = new URLSearchParams(location.search);
 const demo = SAMPLES.find((s) => s.id === params.get('sample'));
 if (demo) {
   input.value = demo.text;
-  state.mine = demo.mine || null;
+  state.mine = demo.mine || null; state.minePicked = !!demo.mine;
   if (params.get('mode') === 'rules') { state.mode = 'rules'; $('input[name="mode"][value="rules"]').checked = true; renderDisclosure(); }
   onInput();
-  run().then(() => { const t = params.get('tab'); if (t) setTab(t); });
+  history.replaceState(null, '', location.pathname); // a later reload must not re-run the sample over your own work
+  const t = params.get('tab');
+  run().then(() => { if (['review', 'brief', 'questions', 'original'].includes(t)) setTab(t); });
 }

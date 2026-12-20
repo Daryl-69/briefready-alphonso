@@ -22,7 +22,7 @@ In our Round 1 pilot on 60 real requests, one AI reader made 8 claims the text d
 Measured on the same 60 requests with the live readers (details on the [Trust report](https://briefready-alphonso.vercel.app/trust.html)):
 
 - Lines shown as agreed that a blind reviewer judged **not supported**: BriefReady Confirmed **1.1%** (2 of 183) vs a one-prompt AI brief **2.9%** (7 of 241). Lines only one reader found were 6.8% not supported; BriefReady shows those as Check.
-- After fixing the patterns that review found, the same 60 give 0.6% not supported and 4.0% partly (optimistic: the fixes came from those requests).
+- After fixing the patterns that review found, the same 60 give 0.6% not supported and 4.1% partly (optimistic: the fixes came from those requests).
 - Both readers answered on 119 of 120 reads; median time to result 1.2 s.
 - 3.9% of decisions changed status on a second run. Confirmed lines are less stable (about 1 in 5 changed), so the app keeps a paste's readings on your device: same paste, same labels.
 
@@ -65,7 +65,7 @@ paste ──► mask (browser) ──► Reader A ┐                      ┌�
 | API | One Vercel Node function, `api/read.js`: input limits (12,000 characters), same-origin check, soft rate limit, bodies never logged. |
 | AI models | Gemini 3.5 Flash-Lite (Reader A) and Gemini 3.1 Flash-Lite (Reader B), Google AI Studio free tier, temperature 0, JSON schema output. Fallbacks: Gemini 2.5 Flash-Lite, Gemma 4. |
 | Hosting | Vercel Hobby, deployed from `main`. Strict Content-Security-Policy (no third-party scripts, styles or fonts). |
-| Tests | `node --test` (29 tests), GitHub Actions on every push. |
+| Tests | `node --test` (30 tests), GitHub Actions on every push. |
 | Data | `bench/data/`: 60 real public requests (300-character excerpts, names redacted), the Round 1 pilot readings and adjudication, the 60-request audit codes. |
 
 ## Changes from the Round 1 plan

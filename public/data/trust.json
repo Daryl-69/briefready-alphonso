@@ -5,9 +5,9 @@
     "date": "2026-12-20",
     "requests": 60,
     "labels": {
-      "confirmed": 152,
+      "confirmed": 151,
       "unclear": 73,
-      "check": 141,
+      "check": 142,
       "bidder": 11
     },
     "overReads": {
@@ -54,9 +54,9 @@
       "max": 2446
     },
     "labels": {
-      "confirmed": 173,
+      "confirmed": 172,
       "unclear": 92,
-      "check": 81,
+      "check": 82,
       "bidder": 34,
       "missing": 552
     },
@@ -67,10 +67,10 @@
       "missing": 9.2
     },
     "agreement": {
-      "agreed": 211,
+      "agreed": 210,
       "differ": 9,
-      "single": 74,
-      "agreedPct": 71.8
+      "single": 75,
+      "agreedPct": 71.4
     },
     "quotes": {
       "verified": 554,
@@ -78,7 +78,7 @@
       "notClientLine": 0,
       "unverifiedPct": 0.2
     },
-    "singleReadingLines": 70,
+    "singleReadingLines": 71,
     "rerun": {
       "slotsCompared": 667,
       "slotFlips": 26,
@@ -170,13 +170,13 @@
     }
   },
   "afterFix": {
-    "confirmed": 173,
-    "judged": 173,
-    "supported": 165,
+    "confirmed": 172,
+    "judged": 172,
+    "supported": 164,
     "partly": 7,
     "not_supported": 1,
     "notSupportedPct": 0.6,
-    "partlyPct": 4
+    "partlyPct": 4.1
   },
   "notes": {
     "data": "60 real public client requests from Freelancer.com, PeoplePerHour, Guru and Truelancer (collected 17-18 Dec 2026), first ~300 characters of each, names redacted.",

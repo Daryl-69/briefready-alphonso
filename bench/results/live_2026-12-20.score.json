@@ -22,9 +22,9 @@
     "max": 2446
   },
   "labels": {
-    "confirmed": 173,
+    "confirmed": 172,
     "unclear": 92,
-    "check": 81,
+    "check": 82,
     "bidder": 34,
     "missing": 552
   },
@@ -35,10 +35,10 @@
     "missing": 9.2
   },
   "agreement": {
-    "agreed": 211,
+    "agreed": 210,
     "differ": 9,
-    "single": 74,
-    "agreedPct": 71.8
+    "single": 75,
+    "agreedPct": 71.4
   },
   "quotes": {
     "verified": 554,
@@ -46,7 +46,7 @@
     "notClientLine": 0,
     "unverifiedPct": 0.2
   },
-  "singleReadingLines": 70,
+  "singleReadingLines": 71,
   "rerun": {
     "slotsCompared": 667,
     "slotFlips": 26,
