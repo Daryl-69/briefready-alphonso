@@ -10,6 +10,26 @@ export const READER_MODELS = {
 
 const keys = () => (process.env.GEMINI_API_KEY || '').split(',').map((k) => k.trim()).filter(Boolean);
 
+// Per-instance memory of exhausted keys, so later requests go straight to a key that still has quota.
+// Free-tier quotas are per model, so a 429 rests that key for that model only; a rejected key rests for every model.
+const restUntil = new Map(); // `${key}|${model}` or `${key}|*` -> timestamp
+export const resting = (key, model, now = Date.now()) => (restUntil.get(`${key}|${model}`) || 0) > now || (restUntil.get(`${key}|*`) || 0) > now;
+export function rest(key, model, ms) { restUntil.set(`${key}|${model}`, Date.now() + ms); if (restUntil.size > 500) restUntil.clear(); }
+
+// Gemini puts the wait in the 429 body (RetryInfo "retryDelay": "37s"); a daily quota says "PerDay".
+export function restMs(msg) {
+  if (/PerDay|per day/i.test(msg)) return 60 * 60 * 1000;
+  const m = /"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/.exec(msg);
+  return m ? Math.min(Math.max(Number(m[1]) * 1000, 5000), 10 * 60 * 1000) : 60 * 1000;
+}
+
+// Keys that are not resting for this model, starting at a random one; if all are resting, try them all anyway.
+export function keyOrder(ks, model, start) {
+  const ring = ks.map((_, i) => ks[(start + i) % ks.length]);
+  const fresh = ring.filter((k) => !resting(k, model));
+  return fresh.length ? fresh : ring;
+}
+
 // Gemma on the Gemini API takes no system instruction and no JSON mode: send it all as one user turn.
 const isGemma = (m) => /^gemma/i.test(m);
 
@@ -40,14 +60,12 @@ export async function readWith(reader, text, speakers, opts = {}) {
   const started = Date.now();
   const deadline = started + (opts.deadlineMs ?? 24000);
   const attempts = [];
-  let k = Math.floor(Math.random() * ks.length);
+  const start = Math.floor(Math.random() * ks.length);
   for (const model of READER_MODELS[reader]) {
     if (model === opts.avoidModel) continue;
-    for (let tries = 0; tries < Math.min(ks.length, 3); tries++) {
+    for (const key of keyOrder(ks, model, start)) {
       const left = deadline - Date.now();
       if (left < 1500) return { ok: false, error: 'timeout', attempts };
-      const key = ks[k % ks.length];
-      k++;
       const t0 = Date.now();
       try {
         const r = await fetch(`${ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
@@ -57,11 +75,12 @@ export async function readWith(reader, text, speakers, opts = {}) {
           signal: AbortSignal.timeout(Math.min(left, 18000)),
         });
         const status = r.status;
-        if (status === 429 || status === 503 || status === 500) { attempts.push({ model, status, ms: Date.now() - t0 }); continue; }
+        if (status === 429) { rest(key, model, restMs(await r.text().catch(() => ''))); attempts.push({ model, status, ms: Date.now() - t0 }); continue; } // quota used up: next key
+        if (status === 503 || status === 500) { attempts.push({ model, status, ms: Date.now() - t0 }); continue; }
         if (!r.ok) {
           const msg = await r.text().catch(() => '');
           attempts.push({ model, status, ms: Date.now() - t0 });
-          if ((status === 400 || status === 403) && /api key|API_KEY|permission/i.test(msg)) continue; // bad key: try the next key
+          if ((status === 400 || status === 403) && /api key|API_KEY|permission/i.test(msg)) { rest(key, '*', 60 * 60 * 1000); continue; } // bad key: rest it, try the next key
           break; // bad model or request: next model
         }
         const j = await r.json();
