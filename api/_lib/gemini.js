@@ -4,8 +4,8 @@ import { READER_INSTRUCTIONS, READER_SCHEMA, buildUserPrompt, sanitizeReading } 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export const READER_MODELS = {
-  A: (process.env.READER_A_MODELS || 'gemini-3.5-flash-lite,gemini-2.5-flash-lite').split(',').map((s) => s.trim()).filter(Boolean),
-  B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemma-4-26b-a4b-it,gemini-2.5-flash').split(',').map((s) => s.trim()).filter(Boolean),
+  A: (process.env.READER_A_MODELS || 'gemini-3.5-flash-lite,gemma-4-31b-it').split(',').map((s) => s.trim()).filter(Boolean),
+  B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemma-4-26b-a4b-it,gemini-3-flash-preview').split(',').map((s) => s.trim()).filter(Boolean),
 };
 
 const keys = () => (process.env.GEMINI_API_KEY || '').split(',').map((k) => k.trim()).filter(Boolean);
@@ -80,7 +80,7 @@ export async function readWith(reader, text, speakers, opts = {}) {
         if (!r.ok) {
           const msg = await r.text().catch(() => '');
           attempts.push({ model, status, ms: Date.now() - t0 });
-          if ((status === 400 || status === 403) && /api key|API_KEY|permission/i.test(msg)) { rest(key, '*', 60 * 60 * 1000); continue; } // bad key: rest it, try the next key
+          if (status === 403 || (status === 400 && /api key|API_KEY|permission/i.test(msg))) { rest(key, '*', 60 * 60 * 1000); continue; } // bad key: rest it, try the next key
           break; // bad model or request: next model
         }
         const j = await r.json();
