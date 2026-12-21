@@ -44,3 +44,15 @@ test('rest length follows the quota message', () => {
   assert.equal(restMs('GenerateRequestsPerDayPerProjectPerModel'), 3600000);
   assert.equal(restMs(''), 60000);
 });
+
+test('an overloaded model is left after two 503s', async () => {
+  const seen = [];
+  globalThis.fetch = async (url) => {
+    seen.push(url);
+    if (url.includes('gemini-3.5-flash-lite')) return new Response('{}', { status: 503 });
+    return new Response(good, { status: 200 });
+  };
+  const r = await readWith('A', 'need a website', null);
+  assert.equal(r.ok, true);
+  assert.equal(seen.filter((u) => u.includes('gemini-3.5-flash-lite')).length, 2);
+});

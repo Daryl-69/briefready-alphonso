@@ -65,7 +65,7 @@ paste ──► mask (browser) ──► Reader A ┐                      ┌�
 | API | One Vercel Node function, `api/read.js`: input limits (12,000 characters), same-origin check, soft rate limit, bodies never logged. |
 | AI models | Gemini 3.5 Flash-Lite (Reader A) and Gemini 3.1 Flash-Lite (Reader B), Google AI Studio free tier, temperature 0, JSON schema output. Fallbacks: Gemini 2.5 Flash-Lite, Gemma 4. |
 | Hosting | Vercel Hobby, deployed from `main`. Strict Content-Security-Policy (no third-party scripts, styles or fonts). |
-| Tests | `node --test` (33 tests), GitHub Actions on every push. |
+| Tests | `node --test` (34 tests), GitHub Actions on every push. |
 | Data | `bench/data/`: 60 real public requests (300-character excerpts, names redacted), the Round 1 pilot readings and adjudication, the 60-request audit codes. |
 
 ## Changes from the Round 1 plan

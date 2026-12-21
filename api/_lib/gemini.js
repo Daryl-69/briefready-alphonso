@@ -5,7 +5,7 @@ const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export const READER_MODELS = {
   A: (process.env.READER_A_MODELS || 'gemini-3.5-flash-lite,gemma-4-31b-it').split(',').map((s) => s.trim()).filter(Boolean),
-  B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemma-4-26b-a4b-it,gemini-3-flash-preview').split(',').map((s) => s.trim()).filter(Boolean),
+  B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemini-3-flash-preview,gemma-4-26b-a4b-it').split(',').map((s) => s.trim()).filter(Boolean),
 };
 
 const keys = () => (process.env.GEMINI_API_KEY || '').split(',').map((k) => k.trim()).filter(Boolean);
@@ -63,7 +63,9 @@ export async function readWith(reader, text, speakers, opts = {}) {
   const start = Math.floor(Math.random() * ks.length);
   for (const model of READER_MODELS[reader]) {
     if (model === opts.avoidModel) continue;
+    let busy = 0; // 503/500 means the model itself is overloaded, so other keys rarely help
     for (const key of keyOrder(ks, model, start)) {
+      if (busy >= 2) break;
       const left = deadline - Date.now();
       if (left < 1500) return { ok: false, error: 'timeout', attempts };
       const t0 = Date.now();
@@ -76,7 +78,7 @@ export async function readWith(reader, text, speakers, opts = {}) {
         });
         const status = r.status;
         if (status === 429) { rest(key, model, restMs(await r.text().catch(() => ''))); attempts.push({ model, status, ms: Date.now() - t0 }); continue; } // quota used up: next key
-        if (status === 503 || status === 500) { attempts.push({ model, status, ms: Date.now() - t0 }); continue; }
+        if (status === 503 || status === 500) { busy++; attempts.push({ model, status, ms: Date.now() - t0 }); continue; }
         if (!r.ok) {
           const msg = await r.text().catch(() => '');
           attempts.push({ model, status, ms: Date.now() - t0 });
