@@ -63,7 +63,7 @@ paste ──► mask (browser) ──► Reader A ┐                      ┌�
 | Front end | Static HTML, CSS and JavaScript ES modules. No framework, no build step, no runtime dependencies. Fonts: Martel and Mukta (Indian type foundries), self-hosted. |
 | Engine | `public/js/engine/*.js`, about 1,500 lines of plain JS shared by the browser, the Vercel function and the tests. |
 | API | One Vercel Node function, `api/read.js`: input limits (12,000 characters), same-origin check, soft rate limit, bodies never logged. |
-| AI models | Gemini 3.5 Flash-Lite (Reader A) and Gemini 3.1 Flash-Lite (Reader B), Google AI Studio free tier, temperature 0, JSON schema output. Fallbacks: Gemini 2.5 Flash-Lite, Gemma 4. |
+| AI models | Gemini 3.5 Flash-Lite (Reader A) and Gemini 3.1 Flash-Lite (Reader B), Google AI Studio free tier, temperature 0, JSON schema output. Fallbacks: Gemma 4, then Gemini 3 Flash (minimal thinking). |
 | Hosting | Vercel Hobby, deployed from `main`. Strict Content-Security-Policy (no third-party scripts, styles or fonts). |
 | Tests | `node --test` (35 tests), GitHub Actions on every push. |
 | Data | `bench/data/`: 60 real public requests (300-character excerpts, names redacted), the Round 1 pilot readings and adjudication, the 60-request audit codes. |
