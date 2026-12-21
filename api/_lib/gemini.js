@@ -4,7 +4,7 @@ import { READER_INSTRUCTIONS, READER_SCHEMA, buildUserPrompt, sanitizeReading } 
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 export const READER_MODELS = {
-  A: (process.env.READER_A_MODELS || 'gemini-3.5-flash-lite,gemma-4-31b-it').split(',').map((s) => s.trim()).filter(Boolean),
+  A: (process.env.READER_A_MODELS || 'gemini-3.5-flash-lite,gemma-4-31b-it,gemini-3-flash-preview').split(',').map((s) => s.trim()).filter(Boolean),
   B: (process.env.READER_B_MODELS || 'gemini-3.1-flash-lite,gemini-3-flash-preview,gemma-4-26b-a4b-it').split(',').map((s) => s.trim()).filter(Boolean),
 };
 
