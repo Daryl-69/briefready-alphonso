@@ -56,3 +56,14 @@ test('an overloaded model is left after two 503s', async () => {
   assert.equal(r.ok, true);
   assert.equal(seen.filter((u) => u.includes('gemini-3.5-flash-lite')).length, 2);
 });
+
+test('full Gemini 3 Flash gets minimal thinking, lite models are left alone', async () => {
+  const bodies = {};
+  globalThis.fetch = async (url, init) => {
+    bodies[url.split('/models/')[1].split(':')[0]] = JSON.parse(init.body);
+    return new Response(url.includes('gemini-3-flash-preview') ? good : '{}', { status: url.includes('gemini-3-flash-preview') ? 200 : 503 });
+  };
+  await readWith('B', 'need a website', null);
+  assert.equal(bodies['gemini-3-flash-preview'].generationConfig.thinkingConfig.thinkingLevel, 'minimal');
+  assert.equal(bodies['gemini-3.1-flash-lite'].generationConfig.thinkingConfig, undefined);
+});

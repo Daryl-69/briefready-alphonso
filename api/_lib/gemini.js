@@ -32,6 +32,8 @@ export function keyOrder(ks, model, start) {
 
 // Gemma on the Gemini API takes no system instruction and no JSON mode: send it all as one user turn.
 const isGemma = (m) => /^gemma/i.test(m);
+// Full Gemini 3 Flash models think by default and spend the output budget on it (MAX_TOKENS, cut-off JSON, ~17 s).
+export const thinksByDefault = (m) => /^gemini-3/i.test(m) && !/lite/i.test(m);
 
 function body(model, text, speakers) {
   const user = buildUserPrompt(text, speakers);
@@ -44,7 +46,8 @@ function body(model, text, speakers) {
   return {
     systemInstruction: { parts: [{ text: READER_INSTRUCTIONS }] },
     contents: [{ role: 'user', parts: [{ text: user }] }],
-    generationConfig: { temperature: 0, maxOutputTokens: 4096, responseMimeType: 'application/json', responseSchema: READER_SCHEMA },
+    generationConfig: { temperature: 0, maxOutputTokens: 4096, responseMimeType: 'application/json', responseSchema: READER_SCHEMA,
+      ...(thinksByDefault(model) ? { thinkingConfig: { thinkingLevel: 'minimal' } } : {}) },
   };
 }
 
