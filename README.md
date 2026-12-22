@@ -1,6 +1,6 @@
 # BriefReady: read twice, ask once
 
-**Live:** https://briefready-alphonso.vercel.app · **Trust report:** https://briefready-alphonso.vercel.app/trust.html · Team Alphonso (Deep Dasgupta, team leader; Gaurav Tripathi)
+**Live:** https://briefready-alphonso.vercel.app · **Trust report:** https://briefready-alphonso.vercel.app/trust.html · **Demo video (2:43):** https://drive.google.com/file/d/1mKsqhygUNJtxEal1n-ahIx8C0EU8ZMl7/view?usp=sharing · Team Alphonso (Deep Dasgupta, team leader; Gaurav Tripathi)
 
 Paste a client's project request (one message, an email, or a whole WhatsApp chat) and get an editable draft brief:
 
@@ -61,7 +61,7 @@ paste ──► mask (browser) ──► Reader A ┐                      ┌�
 | Part | Choice |
 |---|---|
 | Front end | Static HTML, CSS and JavaScript ES modules. No framework, no build step, no runtime dependencies. Fonts: Martel and Mukta (Indian type foundries), self-hosted. |
-| Engine | `public/js/engine/*.js`, about 1,500 lines of plain JS shared by the browser, the Vercel function and the tests. |
+| Engine | `public/js/engine/*.js`, about 1,700 lines of plain JS shared by the browser, the Vercel function and the tests. |
 | API | One Vercel Node function, `api/read.js`: input limits (12,000 characters), same-origin check, soft rate limit, bodies never logged. |
 | AI models | Gemini 3.5 Flash-Lite (Reader A) and Gemini 3.1 Flash-Lite (Reader B), Google AI Studio free tier, temperature 0, JSON schema output. Fallbacks: Gemma 4, then Gemini 3 Flash (minimal thinking). |
 | Hosting | Vercel Hobby, deployed from `main`. Strict Content-Security-Policy (no third-party scripts, styles or fonts). |
@@ -85,7 +85,7 @@ paste ──► mask (browser) ──► Reader A ┐                      ┌�
 2. **Promise Check, two-way:** checks the freelancer's draft quote against the client's words in both directions. It flags skipped asks, extras, values the client never set, silent terms and payment tied to an undefined "done".
 3. **Trust Report, final:** human double-coding of 60 fresh requests, receipts per label and field on the review screen, a comparison of one prompt, one reader and two readers, and a non-Google Reader B.
 
-Chosen from 18 candidates after a scan of about 850 rival repos and three rounds of independent critique. Two earlier picks were dropped because rival teams already ship them.
+Chosen from 18 candidates after a scan of about 850 rival repos and two rounds of critique by separate AI reviewers. Two earlier picks were dropped because rival teams already ship them.
 
 ## Run it locally
 
