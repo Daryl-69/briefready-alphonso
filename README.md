@@ -113,7 +113,7 @@ flowchart TB
     P["Paste a message,<br/>email or WhatsApp chat"] --> S["Tick your own name<br/>(chats only)"] --> M["Mask emails, phones,<br/>UPI IDs and links"]
   end
   subgraph Fn["Vercel function /api/read: two free-tier models, read separately"]
-    direction LR
+    direction TB
     A["Reader A<br/>Gemini 3.5 Flash-Lite"]
     B["Reader B<br/>Gemini 3.1 Flash-Lite"]
   end
