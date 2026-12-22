@@ -1,0 +1,73 @@
+
+The list of features you completed
+1. Paste a client message, an email or a whole WhatsApp chat (Android and iPhone exports)
+2. In a chat you tick your own name, so only the client's lines count
+3. Emails, phone numbers, UPI IDs and links are masked in the browser
+4. Two different AI models read each request separately
+5. A line is Confirmed only when its quote exists and both readings agree
+6. Vague words are flagged Unclear, Hinglish included ("jaldi", "around 15k")
+7. Unsettled decisions become Missing items and questions (website, app and logo packs)
+8. Points the readings disagree on become Check items: keep, swap or discard
+9. Hidden instructions to the AI can never become Confirmed
+10. Editable brief and checklist, with every line tagged by its source
+11. Top 5 client questions, ready to copy, send on WhatsApp or email
+12. Brief as Markdown, to copy or download
+13. Rules only mode: nothing leaves the browser
+14. Keeps working if one AI reader fails (a rule reader stands in)
+15. Five demo samples that open instantly
+16. Phone layout with four tabs
+17. Trust report page with our measured error rates
+18. 35 automated tests on every push
+
+Technology and implementation details
+1. Front end: plain HTML, CSS and JavaScript, no framework and no build step
+2. Engine: about 1,700 lines of JavaScript, shared by the browser, the server and the tests
+3. API: one Vercel function (api/read.js) with an origin check, a rate limit and a 12,000-character cap
+4. AI: Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite on the free tier, temperature 0, JSON output
+5. Reliability: rotation across several free keys, with Gemma 4 and Gemini 3 Flash as fallbacks
+6. The gate: plain code, no AI, that checks each quote and compares both readings on amounts, dates and counts
+7. Hardest part: catching real quotes that were read wrongly. All 8 such errors from our pilot are stopped, and that replay runs as a test
+8. Hosting: Vercel, with GitHub Actions running 35 tests on every push
+9. Result on 60 real requests: 1.1% of our Confirmed lines unsupported, against 2.9% for a one-prompt AI brief
+
+What changed from your original proposal, and why?
+1. Next.js and TypeScript became plain JavaScript, so one engine runs everywhere with nothing to build
+2. Reader B is a second Gemini model instead of Llama on Groq, to use one free quota (Llama moves to Round 3)
+3. If one AI reader fails, a rule reader now stands in
+4. App and logo packs shipped now, though they were planned for Round 3
+5. Trust numbers are AI-judged for now; human checking moves to Round 3
+6. New rules from reviewing our own output: injection guard, "X or Y", deadline must be a date
+7. Changed the fallback models after Google closed Gemini 2.5 to new users
+
+What does NOT work yet?
+1. The free AI tier is sometimes busy: a read can take up to 20 s, and if both readers fail the app switches to Rules only and says so
+2. Sample links show recorded readings; click "Run live" for a fresh read
+3. The same text on the same device reuses saved readings; click "Read again" for a fresh read
+4. Text input only: no screenshots, voice notes or file uploads
+5. Names and addresses are not masked
+6. Contradictions inside free-text lists are not caught
+7. Accuracy numbers are AI-judged; human checks and freelancer tests are not done yet
+
+Improvement 1
+Content Plan (new)
+1. Lists what the client must send for each page and feature, and who sends it
+2. Ties the launch date to the last item arriving ("live 10 working days after")
+3. Runs on rules, no AI needed
+4. Why: late content was behind 5 of the 7 deadline disputes we studied
+5. Done when: 20 briefs fully mapped, nothing invented, tested in CI
+
+Improvement 2
+Promise Check, two-way (from our Round 1 plan)
+1. Paste your draft quote, and BriefReady compares it with what the client asked for
+2. Flags skipped asks, extras nobody asked for, and dates or prices the client never set
+3. Flags missing terms, like payment tied to an undefined "done"
+4. Why: quote mistakes show up before the client sees them
+5. Done when: 40 quote pairs labelled by both of us, zero false "you set this" flags, 80%+ precision
+
+Improvement 3
+Trust Report, final (from our Round 1 plan)
+1. Each label shows how often it has been wrong, checked by people
+2. We double-code 60 fresh requests and publish our agreement per field
+3. Compares one prompt, one reader and two readers
+4. Reader B moves to Llama on Groq, so the two readers come from different providers
+5. Done when: every number shows its sample size and date, and CI fails if errors go up
