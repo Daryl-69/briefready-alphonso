@@ -107,22 +107,27 @@ Measured on the same 60 requests with the live readers (full detail on the [Trus
 ## How it works
 
 ```mermaid
-flowchart LR
-  subgraph Browser
+flowchart TB
+  subgraph Browser["In the browser"]
+    direction LR
     P["Paste a message,<br/>email or WhatsApp chat"] --> S["Tick your own name<br/>(chats only)"] --> M["Mask emails, phones,<br/>UPI IDs and links"]
   end
-  subgraph Fn["Vercel function /api/read"]
+  subgraph Fn["Vercel function /api/read: two free-tier models, read separately"]
+    direction LR
     A["Reader A<br/>Gemini 3.5 Flash-Lite"]
     B["Reader B<br/>Gemini 3.1 Flash-Lite"]
   end
-  subgraph Gate["Browser: the gate, plain code"]
-    G{"Quote exists?<br/>Readings agree?<br/>No vague word?<br/>Choice settled?"}
+  subgraph Gate["The gate: plain code in the browser, no AI"]
+    G["Quote exists? Readings agree?<br/>No vague word? Choice settled?"]
   end
-  M --> A & B
-  A & B --> G
-  G --> R["Review<br/>Confirmed · Unclear · Missing · Check"]
-  R --> BR["Editable brief<br/>and checklist"]
-  R --> Q["Top 5 questions<br/>copy · WhatsApp · email"]
+  subgraph Out["What you get"]
+    direction LR
+    R["Review<br/>Confirmed · Unclear · Missing · Check"] --> BR["Editable brief<br/>and checklist"]
+    R --> Q["Top 5 questions<br/>copy · WhatsApp · email"]
+  end
+  Browser -- masked text --> Fn
+  Fn -- two readings --> Gate
+  Gate --> Out
 ```
 
 Two different models read the masked text separately and fill the same 17 typed slots, each point with a verbatim quote (JSON schema output at temperature 0, validated and clipped on the server and again in the browser). Then the gate, which is plain code with no AI in it, keeps a line Confirmed only if:
